@@ -69,16 +69,16 @@ export const BUILD_CARD = {
   pillBorder: 'rgba(255, 255, 255, 0.16)',
   unlitNode: 'rgba(165, 184, 212, 0.16)',
   unlitLink: 'rgba(165, 184, 212, 0.07)',
-  fontKicker: '700 16px Georgia, serif',
-  fontName: '700 42px Georgia, serif',
-  fontSubtitle: '600 20px system-ui, sans-serif',
-  fontStatLabel: '600 12px system-ui, sans-serif',
-  fontStatValue: '700 24px system-ui, sans-serif',
-  fontSection: '700 13px system-ui, sans-serif',
-  fontWeapon: '600 13px system-ui, sans-serif',
-  fontPill: '600 15px system-ui, sans-serif',
-  fontNotables: '500 15px system-ui, sans-serif',
-  fontFooter: '600 15px system-ui, sans-serif',
+  fontKicker: '700 16px Georgia, "Noto Sans KR Variable", serif',
+  fontName: '700 42px Georgia, "Noto Sans KR Variable", serif',
+  fontSubtitle: '600 20px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontStatLabel: '600 12px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontStatValue: '700 24px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontSection: '700 13px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontWeapon: '600 13px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontPill: '600 15px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontNotables: '500 15px "Noto Sans KR Variable", system-ui, sans-serif',
+  fontFooter: '600 15px "Noto Sans KR Variable", system-ui, sans-serif',
 } as const;
 
 export interface BuildCardStats {
@@ -184,16 +184,16 @@ export function drawBuildCard(canvas: HTMLCanvasElement, content: Content, build
   const x: number = BUILD_CARD.padding;
   ctx.fillStyle = BUILD_CARD.gold;
   ctx.font = BUILD_CARD.fontKicker;
-  ctx.fillText('THE LOST STORM · BUILD CARD', x, BUILD_CARD.kickerY, leftMaxWidth);
+  ctx.fillText('THE LOST STORM · 빌드 카드', x, BUILD_CARD.kickerY, leftMaxWidth);
 
   ctx.fillStyle = BUILD_CARD.text;
   ctx.font = BUILD_CARD.fontName;
-  ctx.fillText(build.name ?? 'Wanderer', x, BUILD_CARD.nameY, leftMaxWidth);
+  ctx.fillText(build.name ?? '방랑자', x, BUILD_CARD.nameY, leftMaxWidth);
 
   const subtitle: string = [
-    `Level ${String(build.level)}`,
-    summary.specialtyName ?? summary.pathName ?? 'Wanderer',
-    `${String(summary.points)} tree points`,
+    `레벨 ${String(build.level)}`,
+    summary.specialtyName ?? summary.pathName ?? '방랑자',
+    `스킬 트리 포인트 ${String(summary.points)}개`,
   ].join('  ·  ');
   ctx.fillStyle = summary.pathTint;
   ctx.font = BUILD_CARD.fontSubtitle;
@@ -225,14 +225,14 @@ export function drawBuildCard(canvas: HTMLCanvasElement, content: Content, build
   if (stats.weaponName !== null) {
     ctx.fillStyle = BUILD_CARD.dim;
     ctx.font = BUILD_CARD.fontWeapon;
-    ctx.fillText(`WEAPON · ${stats.weaponName}`, x, cursorY, leftMaxWidth);
+    ctx.fillText(`무기 · ${stats.weaponName}`, x, cursorY, leftMaxWidth);
     cursorY += BUILD_CARD.weaponStep;
   }
 
   if (summary.skills.length > 0) {
     ctx.fillStyle = BUILD_CARD.gold;
     ctx.font = BUILD_CARD.fontSection;
-    ctx.fillText('SKILLS', x, cursorY);
+    ctx.fillText('스킬', x, cursorY);
     cursorY += BUILD_CARD.skillsLabelStep;
     let pillX: number = x;
     ctx.font = BUILD_CARD.fontPill;
@@ -258,7 +258,7 @@ export function drawBuildCard(canvas: HTMLCanvasElement, content: Content, build
   if (summary.notables.length > 0) {
     ctx.fillStyle = BUILD_CARD.gold;
     ctx.font = BUILD_CARD.fontSection;
-    ctx.fillText('KEYSTONES & NOTABLES', x, cursorY);
+    ctx.fillText('핵심 및 주요 노드', x, cursorY);
     cursorY += BUILD_CARD.notablesLabelStep;
     ctx.fillStyle = BUILD_CARD.dim;
     ctx.font = BUILD_CARD.fontNotables;
@@ -269,7 +269,7 @@ export function drawBuildCard(canvas: HTMLCanvasElement, content: Content, build
 
   ctx.fillStyle = BUILD_CARD.dim;
   ctx.font = BUILD_CARD.fontFooter;
-  ctx.fillText(`${siteLabel}  ·  Free browser ARPG`, x, BUILD_CARD.height - BUILD_CARD.footerOffsetBottom, leftMaxWidth);
+  ctx.fillText(`${siteLabel}  ·  무료 브라우저 액션 RPG`, x, BUILD_CARD.height - BUILD_CARD.footerOffsetBottom, leftMaxWidth);
 }
 
 export function downloadBuildCard(content: Content, build: SharedBuild, stats: BuildCardStats, siteLabel: string): boolean {

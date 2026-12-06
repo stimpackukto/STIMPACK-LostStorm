@@ -30,24 +30,24 @@ const MAP = {
   labelMargin: 3,
   labelClear: 24,
   labelKeep: { here: 4, landmark: 3, named: 2, level: 1 },
-  hintAway: 'Stand on a waypoint to travel',
-  hintReady: 'Choose a lit waypoint to travel',
-  hintNone: 'No other waypoint found yet',
+  hintAway: '이동하려면 순간이동 지점 위에 서세요.',
+  hintReady: '활성화된 순간이동 지점을 선택하세요.',
+  hintNone: '아직 다른 순간이동 지점을 발견하지 못했습니다.',
   ids: { fog: 'atlas-fog-mask', clear: 'atlas-fog-clear', grain: 'atlas-grain' },
-  markNames: { town: 'Town', wild: 'Wilds', boss: 'Boss lair', void: 'Void' },
-  stateNames: { here: 'You are here', travel: 'Travel here', found: 'Waypoint found', unfound: 'Waypoint not yet found', none: 'No waypoint: reached on foot', reachable: 'Unexplored', locked: 'The way is barred', unknown: 'Undiscovered' },
+  markNames: { town: '마을', wild: '야외', boss: '보스 소굴', void: '공허' },
+  stateNames: { here: '현재 위치', travel: '이곳으로 이동', found: '순간이동 지점 발견', unfound: '순간이동 지점 미발견', none: '순간이동 지점 없음: 도보 이동', reachable: '미탐험', locked: '길이 막혀 있습니다.', unknown: '미발견' },
 } as const;
 
 const PLACE_STATES: readonly PlaceState[] = ['here', 'visited', 'reachable', 'locked', 'unknown'];
 const ROAD_STATES: readonly RoadState[] = ['open', 'locked', 'hidden'];
 const LEGEND: readonly { readonly mark: ZoneMark; readonly waypoint: boolean; readonly state: string; readonly text: string }[] = [
-  { mark: 'town', waypoint: false, state: 'visited', text: 'Town' },
-  { mark: 'wild', waypoint: false, state: 'visited', text: 'Wilds' },
-  { mark: 'boss', waypoint: false, state: 'visited', text: 'Boss lair' },
-  { mark: 'void', waypoint: false, state: 'visited', text: 'Void' },
-  { mark: 'wild', waypoint: true, state: 'visited found', text: 'Waypoint' },
-  { mark: 'wild', waypoint: false, state: 'here', text: 'You are here' },
-  { mark: 'wild', waypoint: false, state: 'reachable', text: 'Unexplored' },
+  { mark: 'town', waypoint: false, state: 'visited', text: '마을' },
+  { mark: 'wild', waypoint: false, state: 'visited', text: '야외' },
+  { mark: 'boss', waypoint: false, state: 'visited', text: '보스 소굴' },
+  { mark: 'void', waypoint: false, state: 'visited', text: '공허' },
+  { mark: 'wild', waypoint: true, state: 'visited found', text: '순간이동 지점' },
+  { mark: 'wild', waypoint: false, state: 'here', text: '현재 위치' },
+  { mark: 'wild', waypoint: false, state: 'reachable', text: '미탐험' },
 ];
 
 interface NodeView {
@@ -150,7 +150,7 @@ export function createMapPanel(parent: HTMLElement, context: HudContext, close: 
   const rail: HTMLDivElement = el('div', 'atlas-rail', head);
   const actList: HTMLDivElement = el('div', 'atlas-acts hidden', rail);
   actList.setAttribute('role', 'tablist');
-  actList.setAttribute('aria-label', 'Acts');
+  actList.setAttribute('aria-label', '막 선택');
   const townZone: ZoneDef | undefined = world.content.zones.get(world.content.world.town);
   const townButton: HTMLButtonElement = el('button', 'atlas-town hidden', rail);
   townButton.type = 'button';
@@ -158,7 +158,7 @@ export function createMapPanel(parent: HTMLElement, context: HudContext, close: 
   const townNode: NodeParts = drawNode(townIcon, 'town', true, 0, 0);
   townNode.group.setAttribute('class', 'atlas-node town visited found');
   const townLabel: HTMLSpanElement = el('span', '', townButton);
-  townLabel.textContent = townZone?.name ?? 'Hideout';
+  townLabel.textContent = townZone?.name ?? '은신처';
   rail.addEventListener('pointerdown', (event: PointerEvent): void => event.stopPropagation());
   const legend: HTMLDivElement = el('div', 'atlas-legend', element);
   for (const entry of LEGEND) {
@@ -238,7 +238,7 @@ export function createMapPanel(parent: HTMLElement, context: HudContext, close: 
     const known: boolean = state === 'here' || state === 'visited';
     setText(tipName, node.zone.name, false);
     const shaped: string | null = shapedLine(world, node.zone.id);
-    setText(tipMeta, known ? `${MAP.markNames[node.mark]} · Level ${node.zone.level}${shaped === null ? '' : ` · ${shaped}`}` : '', false);
+    setText(tipMeta, known ? `${MAP.markNames[node.mark]} · 레벨 ${node.zone.level}${shaped === null ? '' : ` · ${shaped}`}` : '', false);
     tipMeta.classList.toggle('empty', !known);
     let line: string = MAP.stateNames.unknown;
     if (state === 'here') line = MAP.stateNames.here;
@@ -365,7 +365,7 @@ export function createMapPanel(parent: HTMLElement, context: HudContext, close: 
     townNode.group.classList.toggle('found', townZone !== undefined && world.player.waypoints.includes(townZone.id));
     if (townZone !== undefined) {
       const homeAct: ActDef | undefined = actOf(world.content, townZone.id);
-      setAttr(townButton, 'aria-label', travelTown ? `Travel to ${townZone.name}` : `View ${homeAct?.title ?? townZone.name}`);
+      setAttr(townButton, 'aria-label', travelTown ? `${townZone.name}으로 이동` : `${homeAct?.title ?? townZone.name} 보기`);
     }
   };
 

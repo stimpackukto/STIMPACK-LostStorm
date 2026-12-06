@@ -9,7 +9,7 @@ export function countChange(shown: number, next: number): CountChange {
 }
 
 export function heldText(count: number, size: number): string {
-  return `${count} held · stacks to ${size}`;
+  return `보유 ${count}개 · 최대 중첩 ${size}개`;
 }
 
 const shownCounts: WeakMap<HTMLElement, number> = new WeakMap<HTMLElement, number>();

@@ -4,12 +4,12 @@ import type { Command } from '../../sim/world/command-types.ts';
 import type { Live, LiveEvent } from '../backend/live.ts';
 
 export const COPY_FLOW = {
-  unsent: 'Not connected. Try again in a moment.',
-  noParty: 'Join a party first.',
-  unsaved: 'Your progress has not reached the server yet. Try again in a moment.',
-  refused: 'The party copy could not be opened.',
-  closed: 'The party copy closed.',
-  returning: 'Returning to your own world.',
+  unsent: '연결되지 않았습니다. 잠시 후 다시 시도하세요.',
+  noParty: '먼저 파티에 가입하세요.',
+  unsaved: '진행 상황이 아직 서버에 저장되지 않았습니다. 잠시 후 다시 시도하세요.',
+  refused: '파티 전용 월드를 열 수 없습니다.',
+  closed: '파티 전용 월드가 종료되었습니다.',
+  returning: '자신의 월드로 돌아갑니다.',
   heldFrames: 600,
 } as const;
 

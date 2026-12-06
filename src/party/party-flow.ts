@@ -5,8 +5,8 @@ import { answered, expireInvites, inParty, NO_PARTY, partyStep } from './party-m
 import { partyAnswerFrame, partyFindFrame, partyInviteFrame, partyJoinFrame, partyKickFrame, partyLeadFrame, partyLeaveFrame, partyOpenFrame, partySayFrame, partyWhereFrame } from './party-protocol.ts';
 
 export const PARTY_FLOW = {
-  unsent: 'Not connected. Try again in a moment.',
-  left: 'You left the party.',
+  unsent: '연결되지 않았습니다. 잠시 후 다시 시도하세요.',
+  left: '파티에서 나갔습니다.',
 } as const;
 
 export interface PartyFlowOptions {

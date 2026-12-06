@@ -24,7 +24,7 @@ function sameName(left: string, right: string): boolean {
 }
 
 export function inviteBannerText(inviter: string): string {
-  return `${inviter} invited you to play together`;
+  return `${inviter} 님이 함께 플레이하도록 초대했습니다`;
 }
 
 export function startInviteJoin(options: InviteJoinOptions): () => void {
@@ -53,7 +53,7 @@ export function startInviteJoin(options: InviteJoinOptions): () => void {
     if (party.invite(target)) {
       sentTo = target;
       clearStoredInvite(store);
-      notify(`Party invite sent to ${target}.`);
+      notify(`${target} 님에게 파티 초대를 보냈습니다.`);
     }
   };
 

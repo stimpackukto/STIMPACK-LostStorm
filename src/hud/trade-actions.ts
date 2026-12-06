@@ -17,28 +17,28 @@ export type BagAction =
   | { readonly kind: 'deny' };
 
 export const INVENTORY_HINTS: Readonly<Record<'equip' | 'stash' | 'read' | 'use', readonly Prompt[]>> = {
-  equip: [use('equip'), alternate('drop')],
-  use: [use('use'), alternate('drop')],
-  stash: [use('stash')],
-  read: [use('read')],
+  equip: [use('장착'), alternate('버리기')],
+  use: [use('사용'), alternate('버리기')],
+  stash: [use('보관')],
+  read: [use('읽기')],
 };
 
 export const IDENTIFY_WORDS = {
-  prompt: (price: number): string => `identify for ${price} gold`,
-  unworn: 'drop',
+  prompt: (price: number): string => `${price} 골드에 감정`,
+  unworn: '버리기',
 } as const;
 
 export const SALE_WORDS = {
-  offer: (price: number): string => `offer for ${price} gold`,
-  button: (price: number): string => `Sell · ${price} gold`,
-  touchEmpty: 'Hold each bag item to select it for sale',
+  offer: (price: number): string => `${price} 골드에 판매 선택`,
+  button: (price: number): string => `판매 · ${price} 골드`,
+  touchEmpty: '가방의 아이템을 길게 눌러 판매할 물건을 선택하세요.',
 } as const;
 
 export function saleEmptyText(touch: boolean): string {
-  return touch ? SALE_WORDS.touchEmpty : 'Shift-click or right-click bag items to select them';
+  return touch ? SALE_WORDS.touchEmpty : 'Shift 키를 누른 채 클릭하거나 우클릭하여 판매할 아이템을 선택하세요.';
 }
 
-const AUCTION_PICK: string = 'pick to sell';
+const AUCTION_PICK: string = '판매할 아이템 선택';
 
 function serviceOf(world: World): ServiceKind | null {
   return world.service === null ? null : world.service.kind;
@@ -90,7 +90,7 @@ function wearPrompts(world: World, item: ItemInstance): readonly Prompt[] {
 }
 
 function vendorPrompts(world: World, item: ItemInstance): readonly Prompt[] {
-  const verbs: readonly Prompt[] = usable(world, item) ? [use('use')] : isUnidentified(item) ? [] : [use('equip')];
+  const verbs: readonly Prompt[] = usable(world, item) ? [use('사용')] : isUnidentified(item) ? [] : [use('장착')];
   return sellable(world, item) ? [...verbs, alternate(SALE_WORDS.offer(sellPrice(world.content, item)))] : verbs;
 }
 

@@ -21,7 +21,8 @@ export function plateTitle(name: string, title: string): string | null {
 }
 
 export function affinityLine(affinity: BossAffinity): string {
-  return `Resists ${affinity.resists} · Weak to ${affinity.weakTo}`;
+  const damageName = (type: string): string => ({ physical: '물리', storm: '폭풍', frost: '냉기', fire: '화염' } as Readonly<Record<string, string>>)[type] ?? type;
+  return `${damageName(affinity.resists)} 저항 · ${damageName(affinity.weakTo)} 취약`;
 }
 
 function fighting(world: World): MonsterState | null {

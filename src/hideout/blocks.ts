@@ -50,17 +50,17 @@ export function blockText(result: BlockResult, name: string, blocking: boolean):
     case 'ok':
       return null;
     case 'unsupported':
-      return 'Blocking is not available here.';
+      return '이곳에서는 차단 기능을 사용할 수 없습니다.';
     case 'failed':
-      return blocking ? `${name} could not be blocked.` : `${name} could not be unblocked.`;
+      return blocking ? `${name} 님을 차단하지 못했습니다.` : `${name} 님의 차단을 해제하지 못했습니다.`;
     case 'refused':
       switch (result.reason) {
         case 'own_name':
-          return 'That is one of your own characters.';
+          return '자신의 캐릭터입니다.';
         case 'no_such_character':
-          return `No one is called ${name}.`;
+          return `${name} 님을 찾을 수 없습니다.`;
         case 'block_limit':
-          return 'Your block list is full.';
+          return '차단 목록이 가득 찼습니다.';
       }
   }
   return null;

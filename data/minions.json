@@ -1,7 +1,7 @@
 [
   {
     "id": "shade",
-    "name": "Shade",
+    "name": "그림자",
     "rise": 0.45,
     "fade": 0.7,
     "speed": 7.2,

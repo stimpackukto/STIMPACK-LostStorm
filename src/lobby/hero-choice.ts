@@ -7,10 +7,10 @@ import type { NameBody } from './name-pool.ts';
 export const HERO_KEY: string = 'lost-storm.hero';
 
 export const HERO_TEXT = {
-  heading: 'Who wakes',
-  fixedHeading: 'Who woke',
-  pick: 'Choose who wakes to enter the storm.',
-  change: 'You can change this until you enter.',
+  heading: '캐릭터 선택',
+  fixedHeading: '선택한 캐릭터',
+  pick: '모험을 시작할 캐릭터를 선택하세요.',
+  change: '게임 시작 전까지 변경할 수 있습니다.',
 } as const;
 
 export interface HeroOption {

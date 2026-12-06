@@ -10,13 +10,13 @@ import type { BuildMeasure } from './measures.ts';
 import { bossAt, levelMinutes } from './pages/measured-view.ts';
 
 export const SLOT_NAMES: Readonly<Record<ItemSlot, string>> = {
-  weapon: 'weapon',
-  head: 'head',
-  chest: 'chest',
-  hands: 'hands',
-  legs: 'legs',
-  feet: 'feet',
-  charm: 'charm',
+  weapon: '무기',
+  head: '머리',
+  chest: '상의',
+  hands: '장갑',
+  legs: '하의',
+  feet: '신발',
+  charm: '부적',
 };
 
 const PERCENT_STATS: ReadonlySet<StatId> = new Set<StatId>(['damagePercent', 'attackSpeed', 'critChance', 'critMultiplier', 'goldFind', 'stormResist', 'frostResist']);
@@ -48,9 +48,9 @@ export function affix(data: GuideData, id: string): AffixDef {
 
 export function affixLine(data: GuideData, id: string): string {
   const entry: AffixDef = affix(data, id);
-  const range: string = `${statAmount(entry.stat, entry.op, entry.min)} to ${statAmount(entry.stat, entry.op, entry.max)}`;
-  const kind: string = entry.op === 'percent' ? `more ${statLabel(entry.stat)}` : statLabel(entry.stat);
-  return `<b>${esc(entry.label)}</b>: +${range} ${esc(kind)}, more on higher-level items (${esc(list(entry.slots.map((slot: ItemSlot): string => SLOT_NAMES[slot])))})`;
+  const range: string = `${statAmount(entry.stat, entry.op, entry.min)}~${statAmount(entry.stat, entry.op, entry.max)}`;
+  const kind: string = entry.op === 'percent' ? `${statLabel(entry.stat)} 증가` : statLabel(entry.stat);
+  return `<b>${esc(entry.label)}</b>: +${range} ${esc(kind)}, 높은 레벨의 아이템일수록 증가 (${esc(list(entry.slots.map((slot: ItemSlot): string => SLOT_NAMES[slot])))})`;
 }
 
 export function statCap(data: GuideData, stat: StatId): number | null {
@@ -72,8 +72,8 @@ export function nextPlaces(data: GuideData, buildId: string, count: number): Ski
 export function afterRouteText(data: GuideData, buildId: string, advice: string): string {
   const next: readonly SkillTreeNodeDef[] = nextPlaces(data, buildId, 4);
   const top: number = topLevel(data.spec);
-  if (next.length === 0) return `Past level ${top} the points keep coming, but this route has nothing left to take. ${advice}`;
-  return `Past level ${top} the points keep coming. The route goes on with ${esc(list(next.map((node: SkillTreeNodeDef): string => node.name)))}. ${advice}`;
+  if (next.length === 0) return `${top}레벨 이후에도 포인트를 얻지만 이 경로에서 선택할 노드는 더 이상 없습니다. ${advice}`;
+  return `${top}레벨 이후에도 포인트를 얻습니다. 다음 성장 노드: ${esc(list(next.map((node: SkillTreeNodeDef): string => node.name)))}. ${advice}`;
 }
 
 export type Metric = (measure: BuildMeasure) => number | null;
@@ -159,7 +159,7 @@ export function manaWeapons(data: GuideData): ItemBaseDef[] {
 export function legendaryLine(data: GuideData, id: string): string {
   const base: ItemBaseDef | undefined = data.content.itemBases.get(id);
   if (base?.power === null || base?.power === undefined) throw new Error(`${id} is not a legendary`);
-  return esc(`The ${base.name}, a legendary: ${base.power.text}`);
+  return esc(`${base.name} (전설): ${base.power.text}`);
 }
 
 export function familyNames(data: GuideData, family: string): string {
@@ -169,7 +169,7 @@ export function familyNames(data: GuideData, family: string): string {
 }
 
 export function weaponNames(bases: readonly ItemBaseDef[]): string {
-  return esc(list(bases.map((base: ItemBaseDef): string => `the ${base.name}`)));
+  return esc(list(bases.map((base: ItemBaseDef): string => base.name)));
 }
 
 export function variantName(data: GuideData, baseId: string, skillId: string): string {
@@ -185,7 +185,7 @@ export function steadyBossShare(data: GuideData, buildId: string, level: number)
 }
 
 export function deathWords(perHour: number): string {
-  return perHour === 0 ? 'never died' : `died about ${decimal(perHour, 1)} times an hour`;
+  return perHour === 0 ? '사망 없음' : `시간당 약 ${decimal(perHour, 1)}회 사망`;
 }
 
 export function steadyDeaths(data: GuideData, buildId: string): number {

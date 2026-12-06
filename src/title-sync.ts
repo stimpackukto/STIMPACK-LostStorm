@@ -3,8 +3,8 @@ import type { Backend, BackendState, Timers } from './backend/backend.ts';
 const TITLE_SYNC: { readonly swapMs: number } = { swapMs: 280 };
 
 const LABELS: Readonly<Record<BackendState, string>> = {
-  offline: 'Offline',
-  cloud: 'Cloud save on',
+  offline: '오프라인',
+  cloud: '클라우드 저장 활성화',
 };
 
 export interface TitleLine {

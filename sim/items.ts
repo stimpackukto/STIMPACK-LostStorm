@@ -13,7 +13,7 @@ export interface ItemLine {
   readonly source: 'implicit' | 'affix';
 }
 
-const FALLBACK_RARITY: RarityDef = { id: 'unknown', name: 'Unknown', color: '#9aa3ad', marker: 'none', weight: 0, affixMin: 0, affixMax: 0, powers: false, wornLimit: null };
+const FALLBACK_RARITY: RarityDef = { id: 'unknown', name: '알 수 없음', color: '#9aa3ad', marker: 'none', weight: 0, affixMin: 0, affixMax: 0, powers: false, wornLimit: null };
 
 export function emptyEquipment(): Equipment {
   return { weapon: null, head: null, chest: null, hands: null, legs: null, feet: null, charm: null };
@@ -83,13 +83,13 @@ function rolledLines(content: Content, item: ItemInstance): { readonly affix: Af
 }
 
 export const SLOT_NAMES: Readonly<Record<ItemSlot, string>> = {
-  weapon: 'Weapon',
-  head: 'Headgear',
-  chest: 'Body Armour',
-  hands: 'Gloves',
-  legs: 'Leggings',
-  feet: 'Boots',
-  charm: 'Charm',
+  weapon: '무기',
+  head: '머리 장비',
+  chest: '몸통 방어구',
+  hands: '장갑',
+  legs: '하의',
+  feet: '장화',
+  charm: '부적',
 };
 
 function veiledName(content: Content, item: ItemInstance, def: ItemBaseDef | null): string {
@@ -112,7 +112,7 @@ export function itemLines(content: Content, item: ItemInstance): ItemLine[] {
   const implicit: StatMod[] = implicitMods(content, item);
   const min: StatMod | undefined = implicit.find((mod: StatMod): boolean => mod.stat === 'damageMin' && mod.op === 'add');
   const max: StatMod | undefined = implicit.find((mod: StatMod): boolean => mod.stat === 'damageMax' && mod.op === 'add');
-  if (min !== undefined && max !== undefined) lines.push({ text: `${min.value}–${max.value} Damage`, source: 'implicit' });
+  if (min !== undefined && max !== undefined) lines.push({ text: `${min.value}–${max.value} 피해량`, source: 'implicit' });
   const rest: StatMod[] = implicit.filter((mod: StatMod): boolean => !(min !== undefined && max !== undefined && (mod === min || mod === max)));
   for (const mod of rest.toSorted((a: StatMod, b: StatMod): number => orderOf(a.stat) - orderOf(b.stat))) lines.push({ text: describeMod(mod), source: 'implicit' });
   for (const line of rolledLines(content, item)) lines.push({ text: describeMod({ stat: line.affix.stat, op: line.affix.op, value: line.value }), source: 'affix' });

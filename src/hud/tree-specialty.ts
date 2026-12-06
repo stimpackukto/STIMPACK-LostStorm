@@ -29,16 +29,10 @@ export function placeHome(content: Content, node: SkillTreeNodeDef): string {
   return pathOf(content, node)?.name ?? node.kind;
 }
 
-const COUNT_WORDS: readonly string[] = ['no', 'one', 'two', 'three', 'four', 'five', 'six'];
-
-function countWord(count: number): string {
-  return COUNT_WORDS[count] ?? String(count);
-}
-
 export function specialtyLine(content: Content, node: SkillTreeNodeDef): string | null {
   const path: ChartPath | undefined = pathOf(content, node);
   if (specialtyFor(content, node) === null || path === undefined) return null;
-  return `A specialty of ${path.name}. Up to ${countWord(content.chart.specialtyLimit)} specialties can be followed across the whole tree.`;
+  return `${path.name} 계열 전문화입니다. 전체 스킬 트리에서 최대 ${content.chart.specialtyLimit}개의 전문화를 선택할 수 있습니다.`;
 }
 
 export function createSpecialtyNames(content: Content, host: HTMLElement, place: (point: ChartPoint) => ChartPoint): SpecialtyName[] {

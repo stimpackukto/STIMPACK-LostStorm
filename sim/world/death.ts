@@ -135,7 +135,7 @@ function recordDeath(world: World, player: PlayerState, event: Extract<WorldEven
   const source: MonsterState | undefined = world.monsters.find((monster: MonsterState): boolean => monster.id === event.sourceId);
   const xpLost: number = world.zone.duel === null ? penaltyFor(world.content.player.deathPenalty, world.content.player.xp, player.level, player.xp) : 0;
   player.xp -= xpLost;
-  player.death = { killer: source?.def.name ?? 'The storm', skill: event.skill.name, elapsed: 0, xpLost };
+  player.death = { killer: source?.def.name ?? '폭풍', skill: event.skill.name, elapsed: 0, xpLost };
   if (othersStand(world, player)) return;
   for (const monster of world.monsters) monster.aggro = false;
 }

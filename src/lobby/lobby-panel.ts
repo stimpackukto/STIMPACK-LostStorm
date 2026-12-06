@@ -28,8 +28,8 @@ export const LOBBY_PANEL: { readonly tickerMs: number; readonly tickerLines: num
   tickerMs: 4200,
   tickerLines: 5,
   swapMs: 260,
-  empty: 'No one has woken yet.',
-  unreachable: 'The ladder is out of reach right now.',
+  empty: '아직 깨어난 플레이어가 없습니다.',
+  unreachable: '현재 순위표에 연결할 수 없습니다.',
 };
 
 interface Ticker {

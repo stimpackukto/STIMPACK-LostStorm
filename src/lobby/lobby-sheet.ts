@@ -8,7 +8,7 @@ import type { SheetRow } from '../hud/character-rows.ts';
 import { wholeText } from './lobby-model.ts';
 
 export const LOBBY_SHEET = {
-  shown: ['Life', 'Mana', 'Armour', 'Weapon damage', DAMAGE_NAME, 'Attack speed', 'Critical chance'],
+  shown: ['생명력', '마나', '방어력', '무기 피해량', DAMAGE_NAME, '공격 속도', '치명타 확률'],
   secondsPerMinute: 60,
   minutesPerHour: 60,
 } as const;
@@ -41,15 +41,15 @@ export function playedText(seconds: number): string | null {
   if (minutes < 1) return null;
   const hours: number = Math.floor(minutes / LOBBY_SHEET.minutesPerHour);
   const rest: number = minutes % LOBBY_SHEET.minutesPerHour;
-  if (hours === 0) return `${minutes} min`;
-  return rest === 0 ? `${hours} h` : `${hours} h ${rest} min`;
+  if (hours === 0) return `${minutes}분`;
+  return rest === 0 ? `${hours}시간` : `${hours}시간 ${rest}분`;
 }
 
 export type LobbySubject = SheetSubject & LadderSubject;
 
 export function lobbyStats(sheet: CharacterSheet, damage: number): LobbyStat[] {
   return LOBBY_SHEET.shown.flatMap((name: string): LobbyStat[] => {
-    if (name === DAMAGE_NAME) return [{ name, value: wholeText(damage) }];
+    if (name === DAMAGE_NAME) return [{ name: '초당 피해량', value: wholeText(damage) }];
     const row: SheetRow | undefined = ROWS.find((candidate: SheetRow): boolean => candidate.name === name);
     return row === undefined ? [] : [{ name, value: row.format(row.read(sheet, 'total')) }];
   });

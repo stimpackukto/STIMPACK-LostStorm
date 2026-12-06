@@ -40,13 +40,13 @@ function buildEntry(notes: BuildNotes): GuidePage {
 }
 
 export const GUIDE_PAGES: readonly GuidePage[] = [
-  { key: 'home', href: '/guide/', label: 'Guide', render: homePage, measured: false },
-  { key: 'start', href: '/guide/start/', label: 'Getting started', render: startPage, measured: false },
-  { key: 'combat', href: '/guide/combat/', label: 'Combat', render: combatPage, measured: false },
-  { key: 'skills', href: '/guide/skills/', label: 'Skills', render: skillsPage, measured: false },
-  { key: 'tree', href: '/guide/tree/', label: 'Skill Tree', render: treePage, measured: false },
-  { key: 'items', href: '/guide/items/', label: 'Items', render: itemsPage, measured: false },
-  { key: 'builds', href: '/guide/builds/', label: 'Builds', render: buildsPage, measured: true },
+  { key: 'home', href: '/guide/', label: '가이드', render: homePage, measured: false },
+  { key: 'start', href: '/guide/start/', label: '시작하기', render: startPage, measured: false },
+  { key: 'combat', href: '/guide/combat/', label: '전투', render: combatPage, measured: false },
+  { key: 'skills', href: '/guide/skills/', label: '스킬', render: skillsPage, measured: false },
+  { key: 'tree', href: '/guide/tree/', label: '스킬 트리', render: treePage, measured: false },
+  { key: 'items', href: '/guide/items/', label: '아이템', render: itemsPage, measured: false },
+  { key: 'builds', href: '/guide/builds/', label: '빌드', render: buildsPage, measured: true },
   ...BUILD_NOTES.map(buildEntry),
 ];
 
@@ -88,11 +88,11 @@ const TITLE: RegExp = /<title>[\s\S]*?<\/title>/;
 
 export function shellHtml(key: string): string {
   return `<!doctype html>
-<html lang="en">
+<html lang="ko">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>The Lost Storm · Guide</title>
+    <title>The Lost Storm · 게임 가이드</title>
     <meta name="theme-color" content="#05070b" />
     <meta name="color-scheme" content="dark" />
     <link rel="icon" href="/favicon.ico" sizes="48x48" />
@@ -123,8 +123,8 @@ export function guideCrumbs(page: GuidePage): readonly Crumb[] {
 }
 
 export function guideTitle(page: GuidePage, heading: string): string {
-  if (page.key === 'home') return `${SITE.name} · Player’s guide`;
-  return `${heading}${isBuild(page) ? ' build' : ''} · ${SITE.name} guide`;
+  if (page.key === 'home') return `${SITE.name} · 플레이어 가이드`;
+  return `${heading}${isBuild(page) ? ' 빌드' : ''} · ${SITE.name} 가이드`;
 }
 
 export function fillShell(html: string, data: GuideData = guideData()): string {

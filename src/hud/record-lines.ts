@@ -6,7 +6,7 @@ export const RECORD = {
   secondsPerMinute: 60,
   minutesPerHour: 60,
   msPerSecond: 1000,
-  under: 'Under a minute',
+  under: '1분 미만',
 } as const;
 
 export type RecordId = 'played' | 'kills' | 'bosses' | 'deaths' | 'level' | 'furthest' | 'gold' | 'found' | 'hit' | 'quests' | 'moments';
@@ -54,8 +54,8 @@ export function playedText(seconds: number): string {
   if (minutes < 1) return RECORD.under;
   const hours: number = Math.floor(minutes / RECORD.minutesPerHour);
   const rest: number = minutes % RECORD.minutesPerHour;
-  if (hours === 0) return `${String(rest)}m`;
-  return `${countText(hours)}h ${String(rest).padStart(2, '0')}m`;
+  if (hours === 0) return `${String(rest)}분`;
+  return `${countText(hours)}시간 ${String(rest).padStart(2, '0')}분`;
 }
 
 export function valueText(value: RecordValue): string {
@@ -84,17 +84,17 @@ export function foundLines(content: Content, found: Readonly<Record<string, numb
 export function recordLines(figures: RecordFigures): readonly RecordLine[] {
   const count = (value: number): RecordValue => ({ kind: 'count', value: whole(value) });
   return [
-    { id: 'played', name: 'Time played', value: { kind: 'time', seconds: whole(figures.playedSeconds) } },
-    { id: 'kills', name: 'Monsters slain', value: count(figures.kills) },
-    { id: 'bosses', name: 'Bosses slain', value: count(figures.bosses) },
-    { id: 'deaths', name: 'Deaths', value: count(figures.deaths) },
-    { id: 'level', name: 'Highest level', value: count(figures.level) },
-    { id: 'furthest', name: 'Furthest reached', value: { kind: 'text', text: figures.furthest } },
-    { id: 'hit', name: 'Biggest hit', value: count(figures.biggestHit) },
-    { id: 'gold', name: 'Gold looted', value: count(figures.goldLooted) },
-    { id: 'found', name: 'Items found', value: count(foundTotal(figures.found)) },
-    { id: 'quests', name: 'Quests done', value: count(figures.quests) },
-    { id: 'moments', name: 'Moments cleared', value: count(figures.moments) },
+    { id: 'played', name: '플레이 시간', value: { kind: 'time', seconds: whole(figures.playedSeconds) } },
+    { id: 'kills', name: '몬스터 처치 수', value: count(figures.kills) },
+    { id: 'bosses', name: '보스 처치 수', value: count(figures.bosses) },
+    { id: 'deaths', name: '사망 횟수', value: count(figures.deaths) },
+    { id: 'level', name: '최고 레벨', value: count(figures.level) },
+    { id: 'furthest', name: '최대 도달 지역', value: { kind: 'text', text: figures.furthest } },
+    { id: 'hit', name: '최대 타격 피해량', value: count(figures.biggestHit) },
+    { id: 'gold', name: '획득 골드', value: count(figures.goldLooted) },
+    { id: 'found', name: '획득 아이템', value: count(foundTotal(figures.found)) },
+    { id: 'quests', name: '완료 퀘스트', value: count(figures.quests) },
+    { id: 'moments', name: '완료한 순간', value: count(figures.moments) },
   ];
 }
 

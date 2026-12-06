@@ -49,7 +49,7 @@ export const BINDING = {
   maxLength: 24,
 } as const;
 
-export const PRIMARY_LABELS: Readonly<Record<Movement, string>> = { click: 'Move / attack', keys: 'Attack' };
+export const PRIMARY_LABELS: Readonly<Record<Movement, string>> = { click: '이동 / 공격', keys: '공격' };
 
 interface MoveDef {
   readonly id: MoveAction;
@@ -58,10 +58,10 @@ interface MoveDef {
 }
 
 const MOVE_DEFS: readonly MoveDef[] = [
-  { id: 'moveUp', label: 'Move up', code: 'KeyW' },
-  { id: 'moveLeft', label: 'Move left', code: 'KeyA' },
-  { id: 'moveDown', label: 'Move down', code: 'KeyS' },
-  { id: 'moveRight', label: 'Move right', code: 'KeyD' },
+  { id: 'moveUp', label: '위로 이동', code: 'KeyW' },
+  { id: 'moveLeft', label: '왼쪽으로 이동', code: 'KeyA' },
+  { id: 'moveDown', label: '아래로 이동', code: 'KeyS' },
+  { id: 'moveRight', label: '오른쪽으로 이동', code: 'KeyD' },
 ];
 
 const MOVE_CODES: ReadonlySet<string> = new Set<string>(MOVE_DEFS.map((def: MoveDef): string => def.code));
@@ -69,20 +69,20 @@ const MOVE_CODES: ReadonlySet<string> = new Set<string>(MOVE_DEFS.map((def: Move
 const RESERVED: ReadonlySet<string> = new Set<string>([BINDING.leftMouse, 'ShiftLeft', 'ShiftRight', 'Enter', 'NumpadEnter']);
 
 const FIXED_DEFS: readonly (Omit<ActionDef, 'locked'> & { readonly group: ActionGroup })[] = [
-  { id: 'flask1', label: 'Flask 1', group: 'Flasks', defaults: ['Digit1'] },
-  { id: 'flask2', label: 'Flask 2', group: 'Flasks', defaults: ['Digit2'] },
-  { id: 'flask3', label: 'Flask 3', group: 'Flasks', defaults: ['Digit3'] },
-  { id: 'flask4', label: 'Flask 4', group: 'Flasks', defaults: ['Digit4'] },
-  { id: 'flask5', label: 'Flask 5', group: 'Flasks', defaults: ['Digit5'] },
-  { id: 'inventory', label: 'Inventory', group: 'Panels', defaults: ['KeyI'] },
-  { id: 'character', label: 'Character', group: 'Panels', defaults: ['KeyC'] },
-  { id: 'tree', label: 'Skill Tree', group: 'Panels', defaults: ['KeyT'] },
-  { id: 'map', label: 'World map', group: 'Panels', defaults: ['KeyM'] },
-  { id: 'minimap', label: 'Minimap', group: 'Panels', defaults: ['Tab'] },
-  { id: 'ladder', label: 'Ladder', group: 'Panels', defaults: ['KeyL'] },
-  { id: 'pause', label: 'Menu', group: 'System', defaults: [BINDING.escape, ...HOST.menuKeys] },
-  { id: 'frameRate', label: 'Frame rate', group: 'System', defaults: ['F3'] },
-  { id: 'names', label: 'Show item names', group: 'System', defaults: ['AltLeft', 'AltRight'] },
+  { id: 'flask1', label: '물약 1', group: 'Flasks', defaults: ['Digit1'] },
+  { id: 'flask2', label: '물약 2', group: 'Flasks', defaults: ['Digit2'] },
+  { id: 'flask3', label: '물약 3', group: 'Flasks', defaults: ['Digit3'] },
+  { id: 'flask4', label: '물약 4', group: 'Flasks', defaults: ['Digit4'] },
+  { id: 'flask5', label: '물약 5', group: 'Flasks', defaults: ['Digit5'] },
+  { id: 'inventory', label: '인벤토리', group: 'Panels', defaults: ['KeyI'] },
+  { id: 'character', label: '캐릭터', group: 'Panels', defaults: ['KeyC'] },
+  { id: 'tree', label: '스킬 트리', group: 'Panels', defaults: ['KeyT'] },
+  { id: 'map', label: '월드 지도', group: 'Panels', defaults: ['KeyM'] },
+  { id: 'minimap', label: '미니맵', group: 'Panels', defaults: ['Tab'] },
+  { id: 'ladder', label: '순위표', group: 'Panels', defaults: ['KeyL'] },
+  { id: 'pause', label: '메뉴', group: 'System', defaults: [BINDING.escape, ...HOST.menuKeys] },
+  { id: 'frameRate', label: '프레임률', group: 'System', defaults: ['F3'] },
+  { id: 'names', label: '아이템 이름 표시', group: 'System', defaults: ['AltLeft', 'AltRight'] },
 ];
 
 export function isSkillAction(action: ActionId): boolean {
@@ -190,9 +190,9 @@ export function resolveKeys(table: readonly ActionDef[], overrides: Overrides): 
 }
 
 const NAMED: ReadonlyMap<string, string> = new Map<string, string>([
-  [BINDING.leftMouse, 'LMB'],
-  [BINDING.rightMouse, 'RMB'],
-  ['mouse_middle', 'MMB'],
+  [BINDING.leftMouse, '좌클릭'],
+  [BINDING.rightMouse, '우클릭'],
+  ['mouse_middle', '휠 클릭'],
   ['Escape', 'Esc'],
   ['Space', 'Space'],
   ['Backquote', '`'],
@@ -206,10 +206,10 @@ const NAMED: ReadonlyMap<string, string> = new Map<string, string>([
   ['Period', '.'],
   ['Slash', '/'],
   ['Backslash', '\\'],
-  ['ArrowUp', 'Up'],
-  ['ArrowDown', 'Down'],
-  ['ArrowLeft', 'Left'],
-  ['ArrowRight', 'Right'],
+  ['ArrowUp', '↑'],
+  ['ArrowDown', '↓'],
+  ['ArrowLeft', '←'],
+  ['ArrowRight', '→'],
   ['AltLeft', 'Alt'],
   ['AltRight', 'Alt'],
 ]);
@@ -224,16 +224,16 @@ export function keyLabel(code: string): string {
 
 export function rebind(table: readonly ActionDef[], overrides: Overrides, action: ActionId, code: string): RebindResult {
   const target: ActionDef | undefined = table.find((def: ActionDef): boolean => def.id === action);
-  if (target === undefined || target.locked) return { kind: 'refused', reason: 'That action cannot be rebound.' };
-  if (!isBindingCode(code)) return { kind: 'refused', reason: 'That key cannot be used.' };
-  if (RESERVED.has(code)) return { kind: 'refused', reason: `${keyLabel(code)} is reserved.` };
-  if (code === BINDING.rightMouse && !isSkillAction(action)) return { kind: 'refused', reason: 'Only skills can use the right mouse button.' };
-  if (code === BINDING.escape && action !== 'pause') return { kind: 'refused', reason: 'Esc is reserved for closing panels and the menu.' };
+  if (target === undefined || target.locked) return { kind: 'refused', reason: '해당 동작의 키는 변경할 수 없습니다.' };
+  if (!isBindingCode(code)) return { kind: 'refused', reason: '해당 키는 사용할 수 없습니다.' };
+  if (RESERVED.has(code)) return { kind: 'refused', reason: `${keyLabel(code)} 키는 예약되어 있습니다.` };
+  if (code === BINDING.rightMouse && !isSkillAction(action)) return { kind: 'refused', reason: '마우스 오른쪽 버튼은 스킬에만 지정할 수 있습니다.' };
+  if (code === BINDING.escape && action !== 'pause') return { kind: 'refused', reason: 'Esc 키는 패널 및 메뉴 닫기 전용입니다.' };
   const owner: ActionDef | undefined = table.find((def: ActionDef): boolean => def.id !== action && bindingsFrom(def, overrides).includes(code));
   if (owner !== undefined) return { kind: 'conflict', with: owner };
   return { kind: 'ok', overrides: { ...overrides, [action]: [code] } };
 }
 
 export function slotName(slot: number): string {
-  return slot === 0 ? 'Move / attack' : `Skill slot ${slot}`;
+  return slot === 0 ? '이동 / 공격' : `스킬 슬롯 ${slot}`;
 }

@@ -1,7 +1,7 @@
 [
   {
     "id": "unfinished_brute",
-    "name": "Echo",
+    "name": "메아리",
     "rig": "unfinished_heavy",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -42,7 +42,7 @@
   },
   {
     "id": "unfinished_taker",
-    "name": "Echo",
+    "name": "메아리",
     "rig": "unfinished_taker",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -79,7 +79,7 @@
   },
   {
     "id": "unfinished_thrower",
-    "name": "Echo",
+    "name": "메아리",
     "rig": "unfinished_thrower",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -121,7 +121,7 @@
   },
   {
     "id": "echo_hexer",
-    "name": "Echo Hexer",
+    "name": "메아리 저주술사",
     "rig": "unfinished_thrower",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -163,7 +163,7 @@
   },
   {
     "id": "echo_healer",
-    "name": "Echo Healer",
+    "name": "메아리 치유사",
     "rig": "unfinished_thrower",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -205,7 +205,7 @@
   },
   {
     "id": "split_thrower",
-    "name": "Split Thrower",
+    "name": "갈래 투척자",
     "rig": "unfinished_thrower",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -247,7 +247,7 @@
   },
   {
     "id": "unfinished_borrower",
-    "name": "Echo",
+    "name": "메아리",
     "rig": "unfinished_heavy",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -295,7 +295,7 @@
   },
   {
     "id": "unfinished_colossus",
-    "name": "Echo",
+    "name": "메아리",
     "rig": "unfinished_heavy",
     "bodyMaterial": "flesh",
     "faction": "unfinished",
@@ -329,7 +329,7 @@
       "mismatched_gloves"
     ],
     "boss": {
-      "title": "Built Too Large",
+      "title": "너무 크게 만들어진 자",
       "phases": [
         {
           "below": 1,
@@ -391,7 +391,7 @@
   },
   {
     "id": "still_standing",
-    "name": "Still",
+    "name": "정지된 자",
     "rig": "still_figure",
     "bodyMaterial": "flesh",
     "faction": "still",
@@ -431,7 +431,7 @@
   },
   {
     "id": "still_waking",
-    "name": "Still",
+    "name": "정지된 자",
     "rig": "still_figure",
     "bodyMaterial": "flesh",
     "faction": "still",
@@ -468,14 +468,14 @@
       "stagger": 0.05
     }
   },
-  {"id": "mist_taken", "name": "Mist-Taken", "rig": "still_mist", "bodyMaterial": "flesh", "faction": "still", "scale": 1, "radius": 0.5, "life": 64, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.5, "xp": 26, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 6.5, "retreatRange": 3}, "skill": "mist_draw", "trail": {"skill": "mist_wake", "every": 1.6, "limit": 3, "retreatOnly": false}, "loot": {"goldChance": 0.5, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": [], "wear": ["still_shroud", "still_hood"], "poise": {"knockback": 0.6, "stagger": 0.6}},
-  {"id": "still_hushed", "name": "Hushed", "rig": "still_mist", "bodyMaterial": "flesh", "faction": "still", "scale": 0.98, "radius": 0.5, "life": 52, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.7, "xp": 24, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5}, "skill": "unsaid_word", "loot": {"goldChance": 0.5, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#c8d4dc", "tint": "#c4c8ca", "gear": [], "wear": ["still_tunic", "still_trousers"], "dormant": {"noiseRadius": 5.5}, "poise": {"knockback": 0.7, "stagger": 0.7}},
-  {"id": "bell_ringer", "name": "Stopped Bell-Ringer", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 1.45, "radius": 0.7, "life": 200, "damageMin": 11, "damageMax": 16, "moveSpeed": 1.5, "xp": 52, "aggroRadius": 9, "behaviour": {"type": "chaser"}, "skill": "bell_toll", "alarm": {"reach": 18, "cry": 3}, "loot": {"goldChance": 0.8, "goldMin": 10, "goldMax": 24, "itemChance": 0.45}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": ["iron_maul"], "wear": ["still_tunic", "still_trousers", "still_hood"], "dormant": {"noiseRadius": 4.5}, "poise": {"knockback": 0.25, "stagger": 0.3, "resolve": 2}},
-  {"id": "lamp_row_ringer", "name": "The Ringer by the Lamps", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 1.6, "radius": 0.75, "life": 340, "damageMin": 12, "damageMax": 17, "moveSpeed": 1.5, "xp": 110, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "bell_toll", "alarm": {"reach": 20, "cry": 4}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": ["iron_maul"], "wear": ["still_tunic", "still_trousers", "still_hood"], "dormant": {"noiseRadius": 4.5}, "poise": {"knockback": 0.15, "stagger": 0.2, "resolve": 3}},
-  {"id": "first_to_stop", "name": "The First to Stop", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 2.1, "radius": 0.95, "life": 2900, "damageMin": 18, "damageMax": 23, "moveSpeed": 2.2, "xp": 420, "aggroRadius": 14, "behaviour": {"type": "chaser"}, "skill": "first_reach", "summon": {"monster": "still_waking", "count": 3, "cooldown": 13, "limit": 6}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": [], "wear": ["still_shroud", "still_trousers", "still_hood"], "boss": {"title": "The Oldest of the Still", "phases": [{"below": 1, "skills": [{"skill": "first_reach", "weight": 3}, {"skill": "first_toll", "weight": 2}, {"skill": "first_step", "weight": 2}], "barks": []}, {"below": 0.66, "skills": [{"skill": "first_reach", "weight": 2}, {"skill": "first_toll", "weight": 2}, {"skill": "first_step", "weight": 2}, {"skill": "first_stillness", "weight": 2}, {"skill": "first_wake", "weight": 2}], "barks": ["first_to_stop_nothing_came"], "opener": "first_everything_stops"}, {"below": 0.33, "skills": [{"skill": "first_reach", "weight": 2}, {"skill": "first_toll", "weight": 3}, {"skill": "first_step", "weight": 3}, {"skill": "first_stillness", "weight": 2}, {"skill": "first_wake", "weight": 1}], "barks": ["first_to_stop_be_still"], "opener": "first_everything_stops"}], "affinity": {"resists": "storm", "resist": 0.3, "weakTo": "fire", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 100, "goldMax": 150}, "firstKill": {"flag": "first_to_stop_defeated", "xpShare": 0.25, "goldMin": 170, "goldMax": 240}, "barks": {"aggro": ["first_to_stop_before_them"], "death": ["first_to_stop_comes_next"]}, "presence": {"color": "#c8d4dc", "radius": 9, "glow": 0.35}}},
+  {"id": "mist_taken", "name": "안개에 사로잡힌 자", "rig": "still_mist", "bodyMaterial": "flesh", "faction": "still", "scale": 1, "radius": 0.5, "life": 64, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.5, "xp": 26, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 6.5, "retreatRange": 3}, "skill": "mist_draw", "trail": {"skill": "mist_wake", "every": 1.6, "limit": 3, "retreatOnly": false}, "loot": {"goldChance": 0.5, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": [], "wear": ["still_shroud", "still_hood"], "poise": {"knockback": 0.6, "stagger": 0.6}},
+  {"id": "still_hushed", "name": "침묵한 자", "rig": "still_mist", "bodyMaterial": "flesh", "faction": "still", "scale": 0.98, "radius": 0.5, "life": 52, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.7, "xp": 24, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5}, "skill": "unsaid_word", "loot": {"goldChance": 0.5, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#c8d4dc", "tint": "#c4c8ca", "gear": [], "wear": ["still_tunic", "still_trousers"], "dormant": {"noiseRadius": 5.5}, "poise": {"knockback": 0.7, "stagger": 0.7}},
+  {"id": "bell_ringer", "name": "멈춰 버린 종지기", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 1.45, "radius": 0.7, "life": 200, "damageMin": 11, "damageMax": 16, "moveSpeed": 1.5, "xp": 52, "aggroRadius": 9, "behaviour": {"type": "chaser"}, "skill": "bell_toll", "alarm": {"reach": 18, "cry": 3}, "loot": {"goldChance": 0.8, "goldMin": 10, "goldMax": 24, "itemChance": 0.45}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": ["iron_maul"], "wear": ["still_tunic", "still_trousers", "still_hood"], "dormant": {"noiseRadius": 4.5}, "poise": {"knockback": 0.25, "stagger": 0.3, "resolve": 2}},
+  {"id": "lamp_row_ringer", "name": "등불 곁의 종지기", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 1.6, "radius": 0.75, "life": 340, "damageMin": 12, "damageMax": 17, "moveSpeed": 1.5, "xp": 110, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "bell_toll", "alarm": {"reach": 20, "cry": 4}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": ["iron_maul"], "wear": ["still_tunic", "still_trousers", "still_hood"], "dormant": {"noiseRadius": 4.5}, "poise": {"knockback": 0.15, "stagger": 0.2, "resolve": 3}},
+  {"id": "first_to_stop", "name": "최초로 멈춘 자", "rig": "still_heavy", "bodyMaterial": "flesh", "faction": "still", "scale": 2.1, "radius": 0.95, "life": 2900, "damageMin": 18, "damageMax": 23, "moveSpeed": 2.2, "xp": 420, "aggroRadius": 14, "behaviour": {"type": "chaser"}, "skill": "first_reach", "summon": {"monster": "still_waking", "count": 3, "cooldown": 13, "limit": 6}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#c8d4dc", "tint": "#b2b6b8", "gear": [], "wear": ["still_shroud", "still_trousers", "still_hood"], "boss": {"title": "정지된 자들 중 가장 오래된 존재", "phases": [{"below": 1, "skills": [{"skill": "first_reach", "weight": 3}, {"skill": "first_toll", "weight": 2}, {"skill": "first_step", "weight": 2}], "barks": []}, {"below": 0.66, "skills": [{"skill": "first_reach", "weight": 2}, {"skill": "first_toll", "weight": 2}, {"skill": "first_step", "weight": 2}, {"skill": "first_stillness", "weight": 2}, {"skill": "first_wake", "weight": 2}], "barks": ["first_to_stop_nothing_came"], "opener": "first_everything_stops"}, {"below": 0.33, "skills": [{"skill": "first_reach", "weight": 2}, {"skill": "first_toll", "weight": 3}, {"skill": "first_step", "weight": 3}, {"skill": "first_stillness", "weight": 2}, {"skill": "first_wake", "weight": 1}], "barks": ["first_to_stop_be_still"], "opener": "first_everything_stops"}], "affinity": {"resists": "storm", "resist": 0.3, "weakTo": "fire", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 100, "goldMax": 150}, "firstKill": {"flag": "first_to_stop_defeated", "xpShare": 0.25, "goldMin": 170, "goldMax": 240}, "barks": {"aggro": ["first_to_stop_before_them"], "death": ["first_to_stop_comes_next"]}, "presence": {"color": "#c8d4dc", "radius": 9, "glow": 0.35}}},
   {
     "id": "mender",
-    "name": "Mender",
+    "name": "봉합사",
     "rig": "mender",
     "bodyMaterial": "bone",
     "faction": "menders",
@@ -514,7 +514,7 @@
   },
   {
     "id": "mended",
-    "name": "Mended",
+    "name": "봉합된 자",
     "rig": "mended",
     "bodyMaterial": "bone",
     "faction": "menders",
@@ -546,20 +546,20 @@
       "stitched_trousers"
     ]
   },
-  {"id": "patchwright", "name": "Patchwright", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.12, "radius": 0.5, "life": 96, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.6, "xp": 17, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "patchwright_needles", "support": "patchwright_raise", "poise": {"knockback": 0.6, "stagger": 0.6}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 15, "itemChance": 0.3}, "color": "#d9cfb0", "tint": "#e6dccb", "gear": ["mender_knife"], "wear": ["mender_coat", "stitched_trousers", "mender_gloves", "mender_hood", "cast_off_boots"]},
-  {"id": "master_patchwright", "name": "Master Patchwright", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.3, "radius": 0.55, "life": 420, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.6, "xp": 120, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "patchwright_needles", "support": "patchwright_raise", "summon": {"monster": "mended", "count": 2, "cooldown": 12, "limit": 4}, "poise": {"knockback": 0.2, "stagger": 0.3}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#d9cfb0", "tint": "#fff4e6", "gear": ["mender_knife"], "wear": ["mender_coat", "stitched_trousers", "mender_gloves", "mender_hood", "cast_off_boots"]},
-  {"id": "stitched_brute", "name": "Stitched Brute", "rig": "unfinished_heavy", "bodyMaterial": "hide", "faction": "menders", "scale": 1.5, "radius": 0.65, "life": 160, "damageMin": 11, "damageMax": 16, "moveSpeed": 2.7, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "seam_slam", "deathSkill": "brute_unstitched", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#d9cfb0", "tint": "#cbbfae", "gear": ["raider_maul"], "wear": ["salvaged_mail", "stitched_trousers", "iron_vambraces", "still_hood", "iron_sabatons"]},
-  {"id": "needle_thrower", "name": "Needle Thrower", "rig": "unfinished_thrower", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.0, "radius": 0.45, "life": 54, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.8, "xp": 12, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 5}, "skill": "needle_fan", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.65, "goldMin": 5, "goldMax": 13, "itemChance": 0.26}, "color": "#d9cfb0", "tint": "#d8ccc0", "gear": [], "wear": ["patched_tunic", "mender_trousers", "mender_gloves", "torn_hood", "cast_off_boots"]},
-  {"id": "loose_seam", "name": "Loose Seam", "rig": "drifter", "bodyMaterial": "hide", "faction": "menders", "scale": 1.05, "radius": 0.55, "life": 64, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.2, "xp": 11, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 5, "retreatRange": 2, "lead": 0}, "skill": "seam_draw", "poise": {"knockback": 0.5, "stagger": 0.6}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d9cfb0", "tint": "#e6dccb", "gear": [], "wear": []},
-  {"id": "the_loom", "name": "The Loom", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.7, "radius": 0.75, "life": 1950, "damageMin": 12, "damageMax": 17, "moveSpeed": 2.4, "xp": 360, "aggroRadius": 15, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4}, "skill": "loom_needles", "support": "loom_take_up", "summon": {"monster": "mended", "count": 2, "cooldown": 14, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d9cfb0", "tint": "#fff4e6", "gear": ["mender_knife"], "wear": ["mender_coat", "mender_trousers", "mender_gloves", "mender_hood", "cast_off_boots"], "boss": {"title": "Oldest of the Menders", "phases": [{"below": 1, "skills": [{"skill": "loom_needles", "weight": 3}, {"skill": "loom_thread", "weight": 2}], "barks": []}, {"opener": "loom_every_thread", "below": 0.66, "skills": [{"skill": "loom_needles", "weight": 2}, {"skill": "loom_thread", "weight": 2}, {"skill": "loom_seam", "weight": 2}], "barks": ["the_loom_whole"], "support": "loom_sew"}, {"opener": "loom_every_thread", "below": 0.33, "skills": [{"skill": "loom_needles", "weight": 2}, {"skill": "loom_seam", "weight": 3}, {"skill": "loom_thread", "weight": 1}], "barks": ["the_loom_not_finished"], "support": "loom_sew_all"}], "affinity": {"resists": "shadow", "resist": 0.3, "weakTo": "storm", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 120, "goldMax": 170}, "firstKill": {"flag": "loom_defeated", "xpShare": 0.25, "goldMin": 200, "goldMax": 260}, "barks": {"aggro": ["the_loom_fell"], "death": ["the_loom_torn"]}}},
-  {"id": "stormcaller", "name": "Stormcaller", "rig": "human_man", "bodyMaterial": "flesh", "faction": "stormcallers", "scale": 1.05, "radius": 0.5, "life": 84, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.7, "xp": 16, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 5}, "skill": "storm_call", "poise": {"knockback": 0.7, "stagger": 0.7}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 15, "itemChance": 0.3}, "color": "#8fdcff", "tint": "#dce8f4", "gear": ["stormcaller_stave"], "wear": ["traveller_coat", "traveller_trousers", "traveller_boots", "traveller_hood"]},
-  {"id": "frayed", "name": "Frayed", "rig": "human_woman", "bodyMaterial": "flesh", "faction": "stormcallers", "scale": 1.0, "radius": 0.45, "life": 62, "damageMin": 7, "damageMax": 10, "moveSpeed": 3.4, "xp": 12, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "fray_blink", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.6, "goldMin": 5, "goldMax": 12, "itemChance": 0.24}, "color": "#8fdcff", "tint": "#f4eedd", "gear": [], "wear": ["leather_vest", "rag_trousers", "worn_boots", "torn_hood"]},
-  {"id": "storm_bound", "name": "Storm-Bound", "rig": "unfinished_heavy", "bodyMaterial": "hide", "faction": "stormcallers", "scale": 1.5, "radius": 0.65, "life": 180, "damageMin": 11, "damageMax": 16, "moveSpeed": 2.6, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "storm_bound_slam", "deathSkill": "storm_bound_burst", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#8fdcff", "tint": "#c8d6e6", "gear": ["raider_maul"], "wear": ["salvaged_mail", "leather_leggings", "iron_vambraces", "iron_sabatons"]},
-  {"id": "gust", "name": "Gust", "rig": "drifter", "bodyMaterial": "hide", "faction": "stormcallers", "scale": 1.05, "radius": 0.55, "life": 60, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.6, "xp": 11, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 4, "retreatRange": 2, "lead": 0}, "skill": "gale_shove", "poise": {"knockback": 0.5, "stagger": 0.6}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#8fdcff", "tint": "#dce8f4", "gear": [], "wear": []},
-  {"id": "the_seeker", "name": "Timekeeper", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.6, "radius": 0.65, "life": 2160, "damageMin": 13, "damageMax": 18, "moveSpeed": 3.4, "xp": 480, "aggroRadius": 18, "behaviour": {"type": "chaser"}, "skill": "gate_replay", "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 14, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade"], "wear": ["keeper_robe", "lens_mask", "keeper_gloves"], "boss": {"title": "the Seeker", "phases": [{"below": 1, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 3}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_bind", "weight": 2}], "barks": []}, {"opener": "seeker_hour_due", "below": 0.66, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 2}, {"skill": "gate_ring", "weight": 3}, {"skill": "keeper_field", "weight": 2}, {"skill": "gate_replay", "weight": 1}], "barks": ["the_seeker_walked_away"]}, {"opener": "seeker_hour_due", "below": 0.33, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 3}, {"skill": "keeper_volley", "weight": 3}, {"skill": "gate_ring", "weight": 2}], "barks": ["the_seeker_every_edge"]}], "affinity": {"resists": "tide", "resist": 0.3, "weakTo": "shadow", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 3, "floor": "rare", "goldMin": 150, "goldMax": 210}, "firstKill": {"flag": "seeker_defeated", "xpShare": 0.25, "goldMin": 260, "goldMax": 340}, "barks": {"aggro": ["the_seeker_early"], "death": ["the_seeker_yours"]}}},
+  {"id": "patchwright", "name": "재봉 장인", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.12, "radius": 0.5, "life": 96, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.6, "xp": 17, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "patchwright_needles", "support": "patchwright_raise", "poise": {"knockback": 0.6, "stagger": 0.6}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 15, "itemChance": 0.3}, "color": "#d9cfb0", "tint": "#e6dccb", "gear": ["mender_knife"], "wear": ["mender_coat", "stitched_trousers", "mender_gloves", "mender_hood", "cast_off_boots"]},
+  {"id": "master_patchwright", "name": "재봉 대장인", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.3, "radius": 0.55, "life": 420, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.6, "xp": 120, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "patchwright_needles", "support": "patchwright_raise", "summon": {"monster": "mended", "count": 2, "cooldown": 12, "limit": 4}, "poise": {"knockback": 0.2, "stagger": 0.3}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#d9cfb0", "tint": "#fff4e6", "gear": ["mender_knife"], "wear": ["mender_coat", "stitched_trousers", "mender_gloves", "mender_hood", "cast_off_boots"]},
+  {"id": "stitched_brute", "name": "봉합된 거한", "rig": "unfinished_heavy", "bodyMaterial": "hide", "faction": "menders", "scale": 1.5, "radius": 0.65, "life": 160, "damageMin": 11, "damageMax": 16, "moveSpeed": 2.7, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "seam_slam", "deathSkill": "brute_unstitched", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#d9cfb0", "tint": "#cbbfae", "gear": ["raider_maul"], "wear": ["salvaged_mail", "stitched_trousers", "iron_vambraces", "still_hood", "iron_sabatons"]},
+  {"id": "needle_thrower", "name": "바늘 투척자", "rig": "unfinished_thrower", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.0, "radius": 0.45, "life": 54, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.8, "xp": 12, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 5}, "skill": "needle_fan", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.65, "goldMin": 5, "goldMax": 13, "itemChance": 0.26}, "color": "#d9cfb0", "tint": "#d8ccc0", "gear": [], "wear": ["patched_tunic", "mender_trousers", "mender_gloves", "torn_hood", "cast_off_boots"]},
+  {"id": "loose_seam", "name": "풀린 봉합선", "rig": "drifter", "bodyMaterial": "hide", "faction": "menders", "scale": 1.05, "radius": 0.55, "life": 64, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.2, "xp": 11, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 5, "retreatRange": 2, "lead": 0}, "skill": "seam_draw", "poise": {"knockback": 0.5, "stagger": 0.6}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d9cfb0", "tint": "#e6dccb", "gear": [], "wear": []},
+  {"id": "the_loom", "name": "직조기", "rig": "human_elder", "bodyMaterial": "flesh", "faction": "menders", "scale": 1.7, "radius": 0.75, "life": 1950, "damageMin": 12, "damageMax": 17, "moveSpeed": 2.4, "xp": 360, "aggroRadius": 15, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4}, "skill": "loom_needles", "support": "loom_take_up", "summon": {"monster": "mended", "count": 2, "cooldown": 14, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d9cfb0", "tint": "#fff4e6", "gear": ["mender_knife"], "wear": ["mender_coat", "mender_trousers", "mender_gloves", "mender_hood", "cast_off_boots"], "boss": {"title": "가장 오래된 봉합사", "phases": [{"below": 1, "skills": [{"skill": "loom_needles", "weight": 3}, {"skill": "loom_thread", "weight": 2}], "barks": []}, {"opener": "loom_every_thread", "below": 0.66, "skills": [{"skill": "loom_needles", "weight": 2}, {"skill": "loom_thread", "weight": 2}, {"skill": "loom_seam", "weight": 2}], "barks": ["the_loom_whole"], "support": "loom_sew"}, {"opener": "loom_every_thread", "below": 0.33, "skills": [{"skill": "loom_needles", "weight": 2}, {"skill": "loom_seam", "weight": 3}, {"skill": "loom_thread", "weight": 1}], "barks": ["the_loom_not_finished"], "support": "loom_sew_all"}], "affinity": {"resists": "shadow", "resist": 0.3, "weakTo": "storm", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 120, "goldMax": 170}, "firstKill": {"flag": "loom_defeated", "xpShare": 0.25, "goldMin": 200, "goldMax": 260}, "barks": {"aggro": ["the_loom_fell"], "death": ["the_loom_torn"]}}},
+  {"id": "stormcaller", "name": "폭풍술사", "rig": "human_man", "bodyMaterial": "flesh", "faction": "stormcallers", "scale": 1.05, "radius": 0.5, "life": 84, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.7, "xp": 16, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 5}, "skill": "storm_call", "poise": {"knockback": 0.7, "stagger": 0.7}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 15, "itemChance": 0.3}, "color": "#8fdcff", "tint": "#dce8f4", "gear": ["stormcaller_stave"], "wear": ["traveller_coat", "traveller_trousers", "traveller_boots", "traveller_hood"]},
+  {"id": "frayed", "name": "해체된 자", "rig": "human_woman", "bodyMaterial": "flesh", "faction": "stormcallers", "scale": 1.0, "radius": 0.45, "life": 62, "damageMin": 7, "damageMax": 10, "moveSpeed": 3.4, "xp": 12, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "fray_blink", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.6, "goldMin": 5, "goldMax": 12, "itemChance": 0.24}, "color": "#8fdcff", "tint": "#f4eedd", "gear": [], "wear": ["leather_vest", "rag_trousers", "worn_boots", "torn_hood"]},
+  {"id": "storm_bound", "name": "폭풍에 묶인 자", "rig": "unfinished_heavy", "bodyMaterial": "hide", "faction": "stormcallers", "scale": 1.5, "radius": 0.65, "life": 180, "damageMin": 11, "damageMax": 16, "moveSpeed": 2.6, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "storm_bound_slam", "deathSkill": "storm_bound_burst", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#8fdcff", "tint": "#c8d6e6", "gear": ["raider_maul"], "wear": ["salvaged_mail", "leather_leggings", "iron_vambraces", "iron_sabatons"]},
+  {"id": "gust", "name": "돌풍", "rig": "drifter", "bodyMaterial": "hide", "faction": "stormcallers", "scale": 1.05, "radius": 0.55, "life": 60, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.6, "xp": 11, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 4, "retreatRange": 2, "lead": 0}, "skill": "gale_shove", "poise": {"knockback": 0.5, "stagger": 0.6}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#8fdcff", "tint": "#dce8f4", "gear": [], "wear": []},
+  {"id": "the_seeker", "name": "시간지기", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.6, "radius": 0.65, "life": 2160, "damageMin": 13, "damageMax": 18, "moveSpeed": 3.4, "xp": 480, "aggroRadius": 18, "behaviour": {"type": "chaser"}, "skill": "gate_replay", "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 14, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade"], "wear": ["keeper_robe", "lens_mask", "keeper_gloves"], "boss": {"title": "추적자", "phases": [{"below": 1, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 3}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_bind", "weight": 2}], "barks": []}, {"opener": "seeker_hour_due", "below": 0.66, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 2}, {"skill": "gate_ring", "weight": 3}, {"skill": "keeper_field", "weight": 2}, {"skill": "gate_replay", "weight": 1}], "barks": ["the_seeker_walked_away"]}, {"opener": "seeker_hour_due", "below": 0.33, "skills": [{"skill": "seeker_step", "weight": 2}, {"skill": "seeker_sight", "weight": 3}, {"skill": "keeper_volley", "weight": 3}, {"skill": "gate_ring", "weight": 2}], "barks": ["the_seeker_every_edge"]}], "affinity": {"resists": "tide", "resist": 0.3, "weakTo": "shadow", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 3, "floor": "rare", "goldMin": 150, "goldMax": 210}, "firstKill": {"flag": "seeker_defeated", "xpShare": 0.25, "goldMin": 260, "goldMax": 340}, "barks": {"aggro": ["the_seeker_early"], "death": ["the_seeker_yours"]}}},
   {
     "id": "lamp_wasp",
-    "name": "Lamp Wasp",
+    "name": "등불 말벌",
     "rig": "beetle",
     "bodyMaterial": "chitin",
     "faction": "beasts",
@@ -589,7 +589,7 @@
   },
   {
     "id": "gutter_hound",
-    "name": "Gutter Hound",
+    "name": "수로 사냥개",
     "rig": "wolf",
     "bodyMaterial": "hide",
     "faction": "beasts",
@@ -619,7 +619,7 @@
   },
   {
     "id": "sluice_leech",
-    "name": "Sluice Leech",
+    "name": "수문 거머리",
     "rig": "silt_ooze",
     "bodyMaterial": "flesh",
     "faction": "beasts",
@@ -653,7 +653,7 @@
   },
   {
     "id": "sluice_spitter",
-    "name": "Sluice Spitter",
+    "name": "수문 독액 투척자",
     "rig": "spined_ooze",
     "bodyMaterial": "flesh",
     "faction": "beasts",
@@ -691,7 +691,7 @@
   },
   {
     "id": "sluice_warden",
-    "name": "Sluice Warden",
+    "name": "수문 수호자",
     "rig": "golem",
     "bodyMaterial": "armour",
     "faction": "beasts",
@@ -719,7 +719,7 @@
     "wear": [],
     "deathSkill": "stone_scatter",
     "boss": {
-      "title": "Warden of the Floodgate",
+      "title": "수문 수호자",
       "phases": [
         {
           "below": 1,
@@ -787,7 +787,7 @@
   },
   {
     "id": "tally_runner",
-    "name": "Timekeeper Runner",
+    "name": "시간지기 전령",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -827,7 +827,7 @@
   },
   {
     "id": "vault_bailiff",
-    "name": "Timekeeper Bailiff",
+    "name": "시간지기 집행관",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -869,7 +869,7 @@
   },
   {
     "id": "crossing_bulwark",
-    "name": "Timekeeper Bulwark",
+    "name": "시간지기 방패병",
     "rig": "timekeeper",
     "bodyMaterial": "armour",
     "faction": "timekeepers",
@@ -917,7 +917,7 @@
   },
   {
     "id": "crossing_marshal",
-    "name": "Crossing Marshal",
+    "name": "통로 원수",
     "rig": "timekeeper",
     "bodyMaterial": "armour",
     "faction": "timekeepers",
@@ -963,7 +963,7 @@
       "iron_helm"
     ],
     "boss": {
-      "title": "The Marshal",
+      "title": "원수",
       "phases": [
         {
           "below": 1,
@@ -1031,7 +1031,7 @@
   },
   {
     "id": "threshold_custodian",
-    "name": "Threshold Custodian",
+    "name": "문턱 관리자",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1070,7 +1070,7 @@
       "lens_mask"
     ],
     "boss": {
-      "title": "The Custodian",
+      "title": "관리자",
       "phases": [
         {
           "below": 1,
@@ -1130,7 +1130,7 @@
   },
   {
     "id": "timekeeper_adept",
-    "name": "Timekeeper Adept",
+    "name": "시간지기 숙련자",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1166,7 +1166,7 @@
   },
   {
     "id": "timekeeper_binder",
-    "name": "Timekeeper Binder",
+    "name": "시간지기 속박술사",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1203,7 +1203,7 @@
   },
   {
     "id": "timekeeper_duelist",
-    "name": "Timekeeper Duelist",
+    "name": "시간지기 결투사",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1242,7 +1242,7 @@
   },
   {
     "id": "timekeeper_gatekeeper",
-    "name": "The Reckoner",
+    "name": "결산자",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1275,7 +1275,7 @@
       "keeper_gloves"
     ],
     "boss": {
-      "title": "Timekeeper",
+      "title": "시간지기",
       "phases": [
         {
           "below": 1,
@@ -1382,7 +1382,7 @@
   },
   {
     "id": "warden_patrol",
-    "name": "Warden Patrol",
+    "name": "수호대 순찰병",
     "rig": "warden",
     "bodyMaterial": "armour",
     "faction": "wardens",
@@ -1424,7 +1424,7 @@
   },
   {
     "id": "stormcaller_rival",
-    "name": "Stormcaller Rival",
+    "name": "폭풍술사 경쟁자",
     "rig": "skeleton_hero",
     "bodyMaterial": "flesh",
     "faction": "stormcallers",
@@ -1453,7 +1453,7 @@
     ],
     "wear": [],
     "boss": {
-      "title": "Coming Apart",
+      "title": "해체되는 자",
       "phases": [
         {
           "below": 1,
@@ -1513,61 +1513,61 @@
       }
     }
   },
-  {"id": "first_brute", "name": "Echo", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.3, "radius": 0.5, "life": 190, "damageMin": 6, "damageMax": 7, "moveSpeed": 2.6, "xp": 18, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "first_haymaker", "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["raider_maul", "scrap_board"], "wear": ["salvaged_mail", "faded_trousers", "mismatched_gloves"], "poise": {"knockback": 0.3, "stagger": 0.35}},
-  {"id": "first_thrower", "name": "Echo", "rig": "unfinished_thrower", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.0, "radius": 0.5, "life": 110, "damageMin": 5, "damageMax": 6, "moveSpeed": 4.0, "xp": 11, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4}, "skill": "first_stone", "loot": {"goldChance": 0.65, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["scrap_javelin"], "wear": ["stolen_jerkin", "faded_trousers", "torn_hood", "cast_off_boots"], "poise": {"knockback": 0.6, "stagger": 0}},
-  {"id": "wolf", "name": "Wolf", "rig": "wolf", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 48, "damageMin": 6, "damageMax": 10, "moveSpeed": 6.2, "xp": 14, "aggroRadius": 11, "behaviour": {"type": "stalker", "orbitRange": 5}, "skill": "wolf_pounce", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#a39a8c", "gear": [], "wear": []},
-  {"id": "rat", "name": "Rat", "rig": "rat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.4, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 4.0, "xp": 2, "aggroRadius": 12, "behaviour": {"type": "swarm", "ring": 2.2}, "skill": "rat_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
-  {"id": "bat", "name": "Bat", "rig": "bat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.35, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 7.2, "xp": 3, "aggroRadius": 11, "behaviour": {"type": "swarm", "ring": 3.8}, "skill": "bat_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
-  {"id": "crackle_bat", "name": "Crackle Bat", "rig": "bat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.35, "radius": 0.42, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 6.2, "xp": 3, "aggroRadius": 11, "behaviour": {"type": "swarm", "ring": 3.8}, "skill": "bat_bite", "deathSkill": "crackle_burst", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
-  {"id": "spider", "name": "Spider", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.8, "life": 60, "damageMin": 9, "damageMax": 14, "moveSpeed": 1.9, "xp": 18, "aggroRadius": 11, "behaviour": {"type": "ambush", "spring": 4.5}, "skill": "spider_leap", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
-  {"id": "weaver", "name": "Weaver", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.68, "radius": 0.6, "life": 40, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.35, "xp": 17, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4, "lead": 0.6}, "skill": "weaver_web", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
-  {"id": "pin_weaver", "name": "Pin Weaver", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.78, "radius": 0.63, "life": 40, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.4, "xp": 17, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 3.7, "lead": 0}, "skill": "silk_pin", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": []},
-  {"id": "spiderling", "name": "Spiderling", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.5, "radius": 0.4, "life": 9, "damageMin": 3, "damageMax": 5, "moveSpeed": 1.0, "xp": 4, "aggroRadius": 12, "behaviour": {"type": "swarm", "ring": 1.8}, "skill": "spiderling_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#a39a8c", "gear": [], "wear": []},
-  {"id": "broodmother", "name": "Broodmother", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.85, "radius": 1.3, "life": 200, "damageMin": 10, "damageMax": 15, "moveSpeed": 1.5, "xp": 60, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "brood_crash", "loot": {"goldChance": 0.85, "goldMin": 8, "goldMax": 24, "itemChance": 0.5}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": [], "summon": {"monster": "spiderling", "count": 2, "cooldown": 9, "limit": 4}, "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 3}},
-  {"id": "crawler", "name": "Crawler", "rig": "crawler", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.7, "life": 80, "damageMin": 10, "damageMax": 15, "moveSpeed": 0.7, "xp": 20, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "crawler_lunge", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": [], "dormant": {"noiseRadius": 6}},
-  {"id": "fissure_crawler", "name": "Fissure Crawler", "rig": "crawler", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.16, "radius": 0.75, "life": 70, "damageMin": 8, "damageMax": 11, "moveSpeed": 0.72, "xp": 20, "aggroRadius": 11, "behaviour": {"type": "ranged", "preferredRange": 6.6, "retreatRange": 2.5}, "skill": "stone_rupture", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": [], "dormant": {"noiseRadius": 6}},
-  {"id": "silt_ooze", "name": "Silt Ooze", "rig": "silt_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 70, "damageMin": 8, "damageMax": 12, "moveSpeed": 1.1, "xp": 18, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "silt_smother", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": [], "poise": {"knockback": 0.6, "stagger": 0.8, "resolve": 1}},
-  {"id": "spined_ooze", "name": "Spined Ooze", "rig": "spined_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.65, "life": 50, "damageMin": 6, "damageMax": 9, "moveSpeed": 0.9, "xp": 20, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4, "lead": 0.4}, "skill": "spine_volley", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
-  {"id": "mire_spitter", "name": "Mire Spitter", "rig": "spined_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.15, "radius": 0.7, "life": 48, "damageMin": 6, "damageMax": 8, "moveSpeed": 1.15, "xp": 20, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4.5, "lead": 0.4}, "skill": "spine_volley", "trail": {"skill": "silt_pool", "every": 1.8, "limit": 2, "retreatOnly": true}, "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": []},
-  {"id": "sporecap", "name": "Sporecap", "rig": "sporecap", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 45, "damageMin": 7, "damageMax": 11, "moveSpeed": 1.0, "xp": 16, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "sporecap_bite", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": [], "dormant": {"noiseRadius": 5}, "deathSkill": "spore_burst"},
-  {"id": "cave_shade", "name": "Shade", "rig": "cave_shade", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 34, "damageMin": 7, "damageMax": 11, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5}, "skill": "shade_dive", "loot": {"goldChance": 0.35, "goldMin": 2, "goldMax": 7, "itemChance": 0.14}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
-  {"id": "rift_shade", "name": "Rift Shade", "rig": "cave_shade", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.15, "radius": 0.59, "life": 34, "damageMin": 7, "damageMax": 10, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "rift_rush", "loot": {"goldChance": 0.35, "goldMin": 2, "goldMax": 7, "itemChance": 0.14}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
-  {"id": "drifter", "name": "Drifter", "rig": "drifter", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 60, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.2, "xp": 20, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 7, "retreatRange": 3.5, "lead": 0}, "skill": "drifter_grasp", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
-  {"id": "risen_thrall", "name": "Risen Thrall", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.0, "radius": 0.45, "life": 40, "damageMin": 6, "damageMax": 10, "moveSpeed": 3.6, "xp": 13, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "thrall_hack", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#9fd8c0", "tint": "#d9d2c0", "gear": ["rusted_blade"], "wear": [], "dormant": {"noiseRadius": 5.5}},
-  {"id": "bone_sentinel", "name": "Bone Sentinel", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.08, "radius": 0.5, "life": 78, "damageMin": 7, "damageMax": 11, "moveSpeed": 2.1, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "sentinel_bash", "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#9fd8c0", "tint": "#cfc6b0", "gear": ["sword_1h", "rank_shield"], "wear": [], "guard": {"arcDegrees": 130, "damageTaken": 0.35, "breakStagger": 0.4, "breakTime": 2}, "poise": {"knockback": 0.5, "stagger": 0.6, "resolve": 1}},
-  {"id": "bone_hurler", "name": "Bone Hurler", "rig": "skeleton_caster", "bodyMaterial": "bone", "faction": "risen", "scale": 0.96, "radius": 0.45, "life": 30, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5, "lead": 0.3}, "skill": "bone_toss", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.17}, "color": "#9fd8c0", "tint": "#e0d8c4", "gear": [], "wear": []},
-  {"id": "grave_hexer", "name": "Grave Hexer", "rig": "skeleton_caster", "bodyMaterial": "bone", "faction": "risen", "scale": 1.05, "radius": 0.45, "life": 58, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.4, "xp": 32, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "grave_hex", "loot": {"goldChance": 0.65, "goldMin": 5, "goldMax": 14, "itemChance": 0.3}, "color": "#9fd8c0", "tint": "#c8c0b0", "gear": ["hex_staff"], "wear": [], "support": "grave_call", "summon": {"monster": "risen_thrall", "count": 2, "cooldown": 12, "limit": 3}},
-  {"id": "ossuary_brute", "name": "Ossuary Brute", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.5, "radius": 0.65, "life": 150, "damageMin": 10, "damageMax": 15, "moveSpeed": 2.5, "xp": 42, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "ossuary_slam", "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#9fd8c0", "tint": "#bdb39c", "gear": ["raider_maul"], "wear": [], "deathSkill": "bone_burst", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}},
-  {"id": "charred_thrall", "name": "Charred Thrall", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "cinders", "scale": 1.0, "radius": 0.45, "life": 46, "damageMin": 7, "damageMax": 11, "moveSpeed": 3.8, "xp": 15, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "cinder_hack", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": ["rusted_blade"], "wear": [], "dormant": {"noiseRadius": 5.5}, "heatproof": true, "crust": {"cells": 6, "seam": 0.03, "strength": 1.6, "rim": 0.2}},
-  {"id": "cave_serpent", "name": "Cave Serpent", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 46, "damageMin": 7, "damageMax": 11, "moveSpeed": 4.0, "xp": 15, "aggroRadius": 11, "behaviour": {"type": "stalker", "orbitRange": 4.5}, "skill": "serpent_strike", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#f3e9d6", "gear": [], "wear": []},
-  {"id": "spitting_serpent", "name": "Spitting Serpent", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 0.9, "radius": 0.5, "life": 34, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.2, "xp": 15, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4, "lead": 0.5}, "skill": "venom_spit", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#d6dfb3", "gear": [], "wear": []},
-  {"id": "old_coil", "name": "Old Coil", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.75, "radius": 0.9, "life": 230, "damageMin": 11, "damageMax": 16, "moveSpeed": 3.0, "xp": 55, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "coil_crush", "loot": {"goldChance": 0.75, "goldMin": 8, "goldMax": 20, "itemChance": 0.4}, "color": "#c9b48a", "tint": "#d1b797", "gear": [], "wear": [], "summon": {"monster": "cave_serpent", "count": 2, "cooldown": 12, "limit": 3}, "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}},
-  {"id": "sundercoil", "name": "Sundercoil", "rig": "sundercoil", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.9, "radius": 1.0, "life": 429, "damageMin": 13, "damageMax": 19, "moveSpeed": 3.4, "xp": 84, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "serpent_strike", "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#c9b48a", "tint": "#f3e9d6", "gear": [], "wear": [], "boss": {"title": "The Forked Adder", "phases": [{"below": 1, "skills": [{"skill": "sundercoil_lunge", "weight": 2}, {"skill": "serpent_strike", "weight": 1}, {"skill": "coil_crush", "weight": 1}], "barks": []}, {"opener": "sundercoil_break", "below": 0.6, "skills": [{"skill": "sundercoil_lunge", "weight": 2}, {"skill": "serpent_strike", "weight": 1}, {"skill": "coil_crush", "weight": 1}, {"skill": "venom_spit", "weight": 2}], "barks": []}], "affinity": {"resists": "fire", "resist": 0.3, "weakTo": "tide", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 1, "floor": "rare", "goldMin": 22, "goldMax": 38}, "barks": {"aggro": [], "death": []}}},
-  {"id": "cave_wasp", "name": "Cave Wasp", "rig": "beetle", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.45, "life": 16, "damageMin": 3, "damageMax": 5, "moveSpeed": 5.2, "xp": 6, "aggroRadius": 13, "behaviour": {"type": "swarm", "ring": 3.2}, "skill": "wasp_sting", "loot": {"goldChance": 0.25, "goldMin": 1, "goldMax": 4, "itemChance": 0.07}, "color": "#c9b48a", "tint": "#c7b48a", "gear": [], "wear": []},
-  {"id": "wasp_queen", "name": "Wasp Queen", "rig": "beetle", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.7, "radius": 0.75, "life": 170, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.6, "xp": 48, "aggroRadius": 14, "behaviour": {"type": "ranged", "preferredRange": 6, "retreatRange": 3}, "skill": "queen_dart", "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.34}, "color": "#c9b48a", "tint": "#a89466", "gear": [], "wear": [], "summon": {"monster": "cave_wasp", "count": 3, "cooldown": 9, "limit": 6}},
-  {"id": "stoneling", "name": "Stoneling", "rig": "golem", "bodyMaterial": "armour", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 72, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.4, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "stoneling_ram", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#c9b48a", "tint": "#a8a094", "gear": [], "wear": [], "guard": {"arcDegrees": 110, "damageTaken": 0.5, "breakStagger": 0.35, "breakTime": 1.6}, "deathSkill": "stone_scatter"},
-  {"id": "echo_shieldbearer", "name": "Echo Shieldbearer", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.18, "radius": 0.5, "life": 72, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.9, "xp": 15, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "brute_haymaker", "guard": {"arcDegrees": 120, "damageTaken": 0.55, "breakStagger": 0.35, "breakTime": 1.8}, "poise": {"knockback": 0.4, "stagger": 0.45, "resolve": 2}, "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.22}, "color": "#d08a5a", "tint": "#e6d8c8", "gear": ["raider_cleaver", "scrap_board"], "wear": ["salvaged_mail", "faded_trousers", "cast_off_boots"]},
-  {"id": "grave_stitcher", "name": "Grave Stitcher", "rig": "mender", "bodyMaterial": "bone", "faction": "unfinished", "scale": 1.08, "radius": 0.5, "life": 32, "damageMin": 4, "damageMax": 7, "moveSpeed": 3.6, "xp": 11, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4}, "skill": "mender_needle", "support": "mender_stitch", "loot": {"goldChance": 0.65, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": [], "wear": ["patched_tunic", "odd_breeches", "mismatched_gloves", "torn_hood", "cast_off_boots"]},
-  {"id": "hall_breaker", "name": "Hall Breaker", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.25, "radius": 0.5, "life": 88, "damageMin": 8, "damageMax": 11, "moveSpeed": 2.8, "xp": 18, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "breaker_fault", "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["raider_maul"], "wear": ["salvaged_mail", "faded_trousers", "mismatched_gloves"], "poise": {"knockback": 0.4, "stagger": 0.45, "resolve": 2}},
-  {"id": "unfinished_crier", "name": "Echo Crier", "rig": "unfinished_taker", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 0.95, "radius": 0.5, "life": 22, "damageMin": 5, "damageMax": 8, "moveSpeed": 4.6, "xp": 13, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "taker_snatch", "poise": {"knockback": 0.3, "stagger": 0.3}, "alarm": {"reach": 17, "cry": 3}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 8, "itemChance": 0.18}, "color": "#d08a5a", "tint": "#e6d8c8", "gear": [], "wear": ["torn_hood", "odd_breeches", "cast_off_boots"]},
-  {"id": "cinder_hound", "name": "Cinder Hound", "rig": "wolf", "bodyMaterial": "hide", "faction": "cinders", "scale": 0.95, "radius": 0.6, "life": 44, "damageMin": 6, "damageMax": 9, "moveSpeed": 6.6, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "cinder_pounce", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.15}, "color": "#ff6a1c", "tint": "#7a645a", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.25}},
-  {"id": "cinder_alpha", "name": "Cinder Alpha", "rig": "wolf", "bodyMaterial": "hide", "faction": "cinders", "scale": 1.4, "radius": 0.85, "life": 170, "damageMin": 9, "damageMax": 14, "moveSpeed": 6.0, "xp": 60, "aggroRadius": 14, "behaviour": {"type": "stalker", "orbitRange": 6.5}, "skill": "alpha_pounce", "loot": {"goldChance": 0.9, "goldMin": 10, "goldMax": 30, "itemChance": 0.6}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.4, "rim": 0.3}, "summon": {"monster": "cinder_hound", "count": 2, "cooldown": 9, "limit": 3}, "poise": {"knockback": 0.4, "stagger": 0.4, "resolve": 3}},
-  {"id": "slagback", "name": "Slagback", "rig": "stegosaurus", "bodyMaterial": "armour", "faction": "cinders", "scale": 1.6, "radius": 1.1, "life": 130, "damageMin": 8, "damageMax": 11, "moveSpeed": 2.0, "xp": 28, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "slag_crash", "loot": {"goldChance": 0.55, "goldMin": 4, "goldMax": 12, "itemChance": 0.24}, "color": "#ff6a1c", "tint": "#6a5a52", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 6, "seam": 0.025, "strength": 1.9, "rim": 0.2}, "guard": {"arcDegrees": 140, "damageTaken": 0.35, "breakStagger": 0.4, "breakTime": 2.5}, "poise": {"knockback": 0.2, "stagger": 0.3, "resolve": 4}, "deathSkill": "slag_eruption"},
-  {"id": "slagback_elder", "name": "Slagback Elder", "rig": "stegosaurus", "bodyMaterial": "armour", "faction": "cinders", "scale": 2.1, "radius": 1.45, "life": 340, "damageMin": 10, "damageMax": 13, "moveSpeed": 2.5, "xp": 90, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "elder_crash", "loot": {"goldChance": 0.95, "goldMin": 14, "goldMax": 40, "itemChance": 0.7}, "color": "#ff6a1c", "tint": "#574a44", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 6, "seam": 0.025, "strength": 2.2, "rim": 0.25}, "guard": {"arcDegrees": 150, "damageTaken": 0.3, "breakStagger": 0.45, "breakTime": 3}, "poise": {"knockback": 0.1, "stagger": 0.2, "resolve": 5}, "deathSkill": "elder_eruption", "summon": {"monster": "cinder_mite", "count": 3, "cooldown": 8, "limit": 6}},
-  {"id": "ember_spitter", "name": "Ember Spitter", "rig": "crawler", "bodyMaterial": "chitin", "faction": "cinders", "scale": 1, "radius": 0.6, "life": 40, "damageMin": 5, "damageMax": 8, "moveSpeed": 0.7, "xp": 17, "aggroRadius": 14, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5, "lead": 1.0}, "skill": "ember_spit", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#ff6a1c", "tint": "#8a5040", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.2}},
-  {"id": "spitter_matron", "name": "Spitter Matron", "rig": "crawler", "bodyMaterial": "chitin", "faction": "cinders", "scale": 1.5, "radius": 0.95, "life": 220, "damageMin": 8, "damageMax": 11, "moveSpeed": 1.05, "xp": 75, "aggroRadius": 15, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 6, "lead": 1.1}, "skill": "matron_spit", "loot": {"goldChance": 0.9, "goldMin": 12, "goldMax": 34, "itemChance": 0.65}, "color": "#ff6a1c", "tint": "#74443a", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.3, "rim": 0.25}, "summon": {"monster": "ember_spitter", "count": 1, "cooldown": 10, "limit": 2}, "poise": {"knockback": 0.4, "stagger": 0.4, "resolve": 3}},
-  {"id": "cinder_mite", "name": "Cinder Mite", "rig": "rat", "bodyMaterial": "hide", "faction": "cinders", "scale": 0.9, "radius": 0.4, "life": 14, "damageMin": 3, "damageMax": 5, "moveSpeed": 3.6, "xp": 5, "aggroRadius": 9, "behaviour": {"type": "swarm", "ring": 1.8}, "skill": "mite_bite", "loot": {"goldChance": 0.12, "goldMin": 1, "goldMax": 3, "itemChance": 0.03}, "color": "#ff6a1c", "tint": "#9a6248", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 4, "seam": 0.035, "strength": 2.6, "rim": 0.3}, "dormant": {"noiseRadius": 4.5}},
-  {"id": "cinder_imp", "name": "Cinder Imp", "rig": "imp", "bodyMaterial": "flesh", "faction": "cinders", "scale": 1.0, "radius": 0.45, "life": 22, "damageMin": 4, "damageMax": 7, "moveSpeed": 5.6, "xp": 8, "aggroRadius": 13, "behaviour": {"type": "swarm", "ring": 2.6}, "skill": "imp_claw", "loot": {"goldChance": 0.3, "goldMin": 1, "goldMax": 5, "itemChance": 0.09}, "color": "#ff6a1c", "tint": "#b0645a", "gear": [], "wear": [], "heatproof": true},
-  {"id": "imp_firebrand", "name": "Imp Firebrand", "rig": "imp_trident", "bodyMaterial": "flesh", "faction": "cinders", "scale": 1.1, "radius": 0.5, "life": 44, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.4, "xp": 18, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5, "lead": 0.4}, "skill": "imp_firebolt", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#ff6a1c", "tint": "#a05a50", "gear": [], "wear": [], "heatproof": true},
-  {"id": "magma_stoneling", "name": "Magma Stoneling", "rig": "golem", "bodyMaterial": "armour", "faction": "cinders", "scale": 1.1, "radius": 0.6, "life": 84, "damageMin": 9, "damageMax": 13, "moveSpeed": 2.4, "xp": 26, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "stoneling_ram", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": [], "wear": [], "heatproof": true, "guard": {"arcDegrees": 110, "damageTaken": 0.5, "breakStagger": 0.35, "breakTime": 1.6}, "deathSkill": "slag_eruption", "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.25}},
-  {"id": "timekeeper_rank", "name": "Timekeeper Rank", "rig": "timekeeper", "bodyMaterial": "armour", "faction": "timekeepers", "scale": 1.08, "radius": 0.55, "life": 120, "damageMin": 7, "damageMax": 11, "moveSpeed": 2.9, "xp": 26, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "rank_thrust", "guard": {"arcDegrees": 150, "damageTaken": 0.2, "breakStagger": 0.45, "breakTime": 1.5}, "poise": {"knockback": 0.15, "stagger": 0.3}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade", "rank_shield"], "wear": ["blackened_plate", "iron_vambraces", "iron_greaves", "iron_sabatons", "lens_mask"]},
-  {"id": "timekeeper_tallier", "name": "Timekeeper Tallier", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.0, "radius": 0.5, "life": 58, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.4, "xp": 24, "aggroRadius": 11, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "tally_mark", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_rod"], "wear": ["tally_robe", "keeper_gloves", "lens_mask"]},
-  {"id": "timekeeper_custodian", "name": "Timekeeper Custodian", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.04, "radius": 0.5, "life": 90, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.2, "xp": 30, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 7, "retreatRange": 3.5}, "skill": "custodian_push", "support": "custodian_mend", "poise": {"knockback": 0.5, "stagger": 0.5}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_rod"], "wear": ["custodian_robe", "keeper_gloves", "lens_mask"]},
-  {"id": "timekeeper_marshal", "name": "Timekeeper Marshal", "rig": "timekeeper", "bodyMaterial": "armour", "faction": "timekeepers", "scale": 1.24, "radius": 0.7, "life": 400, "damageMin": 10, "damageMax": 15, "moveSpeed": 2.7, "xp": 120, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "marshal_sweep", "guard": {"arcDegrees": 150, "damageTaken": 0.25, "breakStagger": 0.5, "breakTime": 1.8}, "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 14, "limit": 4}, "poise": {"knockback": 0.05, "stagger": 0.15}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade", "rank_shield"], "wear": ["blackened_plate", "iron_vambraces", "iron_greaves", "iron_sabatons", "lens_mask"]},
-  {"id": "timekeeper_reclaimer", "name": "Timekeeper Reclaimer", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.45, "radius": 0.6, "life": 1170, "damageMin": 8, "damageMax": 11, "moveSpeed": 3.8, "xp": 220, "aggroRadius": 16, "behaviour": {"type": "chaser"}, "skill": "gate_replay", "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 12, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade"], "wear": ["keeper_robe", "lens_mask", "keeper_gloves"], "boss": {"title": "Timekeeper", "phases": [{"below": 1, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 3}, {"skill": "keeper_bind", "weight": 2}], "barks": []}, {"opener": "reclaimer_reclaim", "below": 0.66, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_bind", "weight": 1}, {"skill": "keeper_field", "weight": 2}, {"skill": "gate_ring", "weight": 3}], "barks": ["timekeeper_reclaimer_looked"]}, {"opener": "reclaimer_reclaim", "below": 0.33, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_volley", "weight": 3}, {"skill": "keeper_field", "weight": 1}, {"skill": "gate_ring", "weight": 3}], "barks": []}], "affinity": {"resists": "tide", "resist": 0.3, "weakTo": "fire", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 90, "goldMax": 130}, "firstKill": {"flag": "reclaimer_defeated", "xpShare": 0.25, "goldMin": 160, "goldMax": 220}, "barks": {"aggro": ["timekeeper_reclaimer_early"], "death": ["timekeeper_reclaimer_yours"]}}},
+  {"id": "first_brute", "name": "메아리", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.3, "radius": 0.5, "life": 190, "damageMin": 6, "damageMax": 7, "moveSpeed": 2.6, "xp": 18, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "first_haymaker", "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["raider_maul", "scrap_board"], "wear": ["salvaged_mail", "faded_trousers", "mismatched_gloves"], "poise": {"knockback": 0.3, "stagger": 0.35}},
+  {"id": "first_thrower", "name": "메아리", "rig": "unfinished_thrower", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.0, "radius": 0.5, "life": 110, "damageMin": 5, "damageMax": 6, "moveSpeed": 4.0, "xp": 11, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4}, "skill": "first_stone", "loot": {"goldChance": 0.65, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["scrap_javelin"], "wear": ["stolen_jerkin", "faded_trousers", "torn_hood", "cast_off_boots"], "poise": {"knockback": 0.6, "stagger": 0}},
+  {"id": "wolf", "name": "늑대", "rig": "wolf", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 48, "damageMin": 6, "damageMax": 10, "moveSpeed": 6.2, "xp": 14, "aggroRadius": 11, "behaviour": {"type": "stalker", "orbitRange": 5}, "skill": "wolf_pounce", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#a39a8c", "gear": [], "wear": []},
+  {"id": "rat", "name": "쥐", "rig": "rat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.4, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 4.0, "xp": 2, "aggroRadius": 12, "behaviour": {"type": "swarm", "ring": 2.2}, "skill": "rat_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
+  {"id": "bat", "name": "박쥐", "rig": "bat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.35, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 7.2, "xp": 3, "aggroRadius": 11, "behaviour": {"type": "swarm", "ring": 3.8}, "skill": "bat_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
+  {"id": "crackle_bat", "name": "전격 박쥐", "rig": "bat", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.35, "radius": 0.42, "life": 1, "scalesLife": false, "damageMin": 2, "damageMax": 3, "moveSpeed": 6.2, "xp": 3, "aggroRadius": 11, "behaviour": {"type": "swarm", "ring": 3.8}, "skill": "bat_bite", "deathSkill": "crackle_burst", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
+  {"id": "spider", "name": "거미", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.8, "life": 60, "damageMin": 9, "damageMax": 14, "moveSpeed": 1.9, "xp": 18, "aggroRadius": 11, "behaviour": {"type": "ambush", "spring": 4.5}, "skill": "spider_leap", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
+  {"id": "weaver", "name": "직조 거미", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.68, "radius": 0.6, "life": 40, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.35, "xp": 17, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4, "lead": 0.6}, "skill": "weaver_web", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
+  {"id": "pin_weaver", "name": "속박 거미", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.78, "radius": 0.63, "life": 40, "damageMin": 6, "damageMax": 9, "moveSpeed": 1.4, "xp": 17, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 3.7, "lead": 0}, "skill": "silk_pin", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": []},
+  {"id": "spiderling", "name": "새끼 거미", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 0.5, "radius": 0.4, "life": 9, "damageMin": 3, "damageMax": 5, "moveSpeed": 1.0, "xp": 4, "aggroRadius": 12, "behaviour": {"type": "swarm", "ring": 1.8}, "skill": "spiderling_bite", "loot": {"goldChance": 0.1, "goldMin": 1, "goldMax": 2, "itemChance": 0.02}, "color": "#c9b48a", "tint": "#a39a8c", "gear": [], "wear": []},
+  {"id": "broodmother", "name": "거미 여왕", "rig": "spider", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.85, "radius": 1.3, "life": 200, "damageMin": 10, "damageMax": 15, "moveSpeed": 1.5, "xp": 60, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "brood_crash", "loot": {"goldChance": 0.85, "goldMin": 8, "goldMax": 24, "itemChance": 0.5}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": [], "summon": {"monster": "spiderling", "count": 2, "cooldown": 9, "limit": 4}, "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 3}},
+  {"id": "crawler", "name": "기어다니는 괴물", "rig": "crawler", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.7, "life": 80, "damageMin": 10, "damageMax": 15, "moveSpeed": 0.7, "xp": 20, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "crawler_lunge", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": [], "dormant": {"noiseRadius": 6}},
+  {"id": "fissure_crawler", "name": "균열 괴물", "rig": "crawler", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.16, "radius": 0.75, "life": 70, "damageMin": 8, "damageMax": 11, "moveSpeed": 0.72, "xp": 20, "aggroRadius": 11, "behaviour": {"type": "ranged", "preferredRange": 6.6, "retreatRange": 2.5}, "skill": "stone_rupture", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": [], "dormant": {"noiseRadius": 6}},
+  {"id": "silt_ooze", "name": "진흙 점액괴물", "rig": "silt_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 70, "damageMin": 8, "damageMax": 12, "moveSpeed": 1.1, "xp": 18, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "silt_smother", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": [], "poise": {"knockback": 0.6, "stagger": 0.8, "resolve": 1}},
+  {"id": "spined_ooze", "name": "가시 점액괴물", "rig": "spined_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.65, "life": 50, "damageMin": 6, "damageMax": 9, "moveSpeed": 0.9, "xp": 20, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4, "lead": 0.4}, "skill": "spine_volley", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
+  {"id": "mire_spitter", "name": "늪지 독액 투척자", "rig": "spined_ooze", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.15, "radius": 0.7, "life": 48, "damageMin": 6, "damageMax": 8, "moveSpeed": 1.15, "xp": 20, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4.5, "lead": 0.4}, "skill": "spine_volley", "trail": {"skill": "silt_pool", "every": 1.8, "limit": 2, "retreatOnly": true}, "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#8a7d6c", "gear": [], "wear": []},
+  {"id": "sporecap", "name": "포자버섯", "rig": "sporecap", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 45, "damageMin": 7, "damageMax": 11, "moveSpeed": 1.0, "xp": 16, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "sporecap_bite", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": [], "dormant": {"noiseRadius": 5}, "deathSkill": "spore_burst"},
+  {"id": "cave_shade", "name": "그림자", "rig": "cave_shade", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 34, "damageMin": 7, "damageMax": 11, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5}, "skill": "shade_dive", "loot": {"goldChance": 0.35, "goldMin": 2, "goldMax": 7, "itemChance": 0.14}, "color": "#c9b48a", "tint": "#b0a59a", "gear": [], "wear": []},
+  {"id": "rift_shade", "name": "균열 그림자", "rig": "cave_shade", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.15, "radius": 0.59, "life": 34, "damageMin": 7, "damageMax": 10, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "rift_rush", "loot": {"goldChance": 0.35, "goldMin": 2, "goldMax": 7, "itemChance": 0.14}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
+  {"id": "drifter", "name": "방랑자", "rig": "drifter", "bodyMaterial": "flesh", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 60, "damageMin": 5, "damageMax": 8, "moveSpeed": 1.2, "xp": 20, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 7, "retreatRange": 3.5, "lead": 0}, "skill": "drifter_grasp", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#c9b48a", "tint": "#d4ccb8", "gear": [], "wear": []},
+  {"id": "risen_thrall", "name": "되살아난 노예", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.0, "radius": 0.45, "life": 40, "damageMin": 6, "damageMax": 10, "moveSpeed": 3.6, "xp": 13, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "thrall_hack", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#9fd8c0", "tint": "#d9d2c0", "gear": ["rusted_blade"], "wear": [], "dormant": {"noiseRadius": 5.5}},
+  {"id": "bone_sentinel", "name": "해골 파수꾼", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.08, "radius": 0.5, "life": 78, "damageMin": 7, "damageMax": 11, "moveSpeed": 2.1, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "sentinel_bash", "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#9fd8c0", "tint": "#cfc6b0", "gear": ["sword_1h", "rank_shield"], "wear": [], "guard": {"arcDegrees": 130, "damageTaken": 0.35, "breakStagger": 0.4, "breakTime": 2}, "poise": {"knockback": 0.5, "stagger": 0.6, "resolve": 1}},
+  {"id": "bone_hurler", "name": "뼈 투척자", "rig": "skeleton_caster", "bodyMaterial": "bone", "faction": "risen", "scale": 0.96, "radius": 0.45, "life": 30, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.0, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5, "lead": 0.3}, "skill": "bone_toss", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.17}, "color": "#9fd8c0", "tint": "#e0d8c4", "gear": [], "wear": []},
+  {"id": "grave_hexer", "name": "무덤 저주술사", "rig": "skeleton_caster", "bodyMaterial": "bone", "faction": "risen", "scale": 1.05, "radius": 0.45, "life": 58, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.4, "xp": 32, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "grave_hex", "loot": {"goldChance": 0.65, "goldMin": 5, "goldMax": 14, "itemChance": 0.3}, "color": "#9fd8c0", "tint": "#c8c0b0", "gear": ["hex_staff"], "wear": [], "support": "grave_call", "summon": {"monster": "risen_thrall", "count": 2, "cooldown": 12, "limit": 3}},
+  {"id": "ossuary_brute", "name": "납골 거한", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "risen", "scale": 1.5, "radius": 0.65, "life": 150, "damageMin": 10, "damageMax": 15, "moveSpeed": 2.5, "xp": 42, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "ossuary_slam", "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.32}, "color": "#9fd8c0", "tint": "#bdb39c", "gear": ["raider_maul"], "wear": [], "deathSkill": "bone_burst", "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}},
+  {"id": "charred_thrall", "name": "불탄 노예", "rig": "skeleton_thrall", "bodyMaterial": "bone", "faction": "cinders", "scale": 1.0, "radius": 0.45, "life": 46, "damageMin": 7, "damageMax": 11, "moveSpeed": 3.8, "xp": 15, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "cinder_hack", "loot": {"goldChance": 0.45, "goldMin": 2, "goldMax": 8, "itemChance": 0.16}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": ["rusted_blade"], "wear": [], "dormant": {"noiseRadius": 5.5}, "heatproof": true, "crust": {"cells": 6, "seam": 0.03, "strength": 1.6, "rim": 0.2}},
+  {"id": "cave_serpent", "name": "동굴 뱀", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.0, "radius": 0.55, "life": 46, "damageMin": 7, "damageMax": 11, "moveSpeed": 4.0, "xp": 15, "aggroRadius": 11, "behaviour": {"type": "stalker", "orbitRange": 4.5}, "skill": "serpent_strike", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#f3e9d6", "gear": [], "wear": []},
+  {"id": "spitting_serpent", "name": "독액 뱀", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 0.9, "radius": 0.5, "life": 34, "damageMin": 5, "damageMax": 8, "moveSpeed": 3.2, "xp": 15, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4, "lead": 0.5}, "skill": "venom_spit", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 7, "itemChance": 0.15}, "color": "#c9b48a", "tint": "#d6dfb3", "gear": [], "wear": []},
+  {"id": "old_coil", "name": "늙은 뱀", "rig": "serpent", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.75, "radius": 0.9, "life": 230, "damageMin": 11, "damageMax": 16, "moveSpeed": 3.0, "xp": 55, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "coil_crush", "loot": {"goldChance": 0.75, "goldMin": 8, "goldMax": 20, "itemChance": 0.4}, "color": "#c9b48a", "tint": "#d1b797", "gear": [], "wear": [], "summon": {"monster": "cave_serpent", "count": 2, "cooldown": 12, "limit": 3}, "poise": {"knockback": 0.3, "stagger": 0.4, "resolve": 2}},
+  {"id": "sundercoil", "name": "파쇄의 뱀", "rig": "sundercoil", "bodyMaterial": "hide", "faction": "beasts", "scale": 1.9, "radius": 1.0, "life": 429, "damageMin": 13, "damageMax": 19, "moveSpeed": 3.4, "xp": 84, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "serpent_strike", "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#c9b48a", "tint": "#f3e9d6", "gear": [], "wear": [], "boss": {"title": "갈래 독사", "phases": [{"below": 1, "skills": [{"skill": "sundercoil_lunge", "weight": 2}, {"skill": "serpent_strike", "weight": 1}, {"skill": "coil_crush", "weight": 1}], "barks": []}, {"opener": "sundercoil_break", "below": 0.6, "skills": [{"skill": "sundercoil_lunge", "weight": 2}, {"skill": "serpent_strike", "weight": 1}, {"skill": "coil_crush", "weight": 1}, {"skill": "venom_spit", "weight": 2}], "barks": []}], "affinity": {"resists": "fire", "resist": 0.3, "weakTo": "tide", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 1, "floor": "rare", "goldMin": 22, "goldMax": 38}, "barks": {"aggro": [], "death": []}}},
+  {"id": "cave_wasp", "name": "동굴 말벌", "rig": "beetle", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.0, "radius": 0.45, "life": 16, "damageMin": 3, "damageMax": 5, "moveSpeed": 5.2, "xp": 6, "aggroRadius": 13, "behaviour": {"type": "swarm", "ring": 3.2}, "skill": "wasp_sting", "loot": {"goldChance": 0.25, "goldMin": 1, "goldMax": 4, "itemChance": 0.07}, "color": "#c9b48a", "tint": "#c7b48a", "gear": [], "wear": []},
+  {"id": "wasp_queen", "name": "말벌 여왕", "rig": "beetle", "bodyMaterial": "chitin", "faction": "beasts", "scale": 1.7, "radius": 0.75, "life": 170, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.6, "xp": 48, "aggroRadius": 14, "behaviour": {"type": "ranged", "preferredRange": 6, "retreatRange": 3}, "skill": "queen_dart", "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 16, "itemChance": 0.34}, "color": "#c9b48a", "tint": "#a89466", "gear": [], "wear": [], "summon": {"monster": "cave_wasp", "count": 3, "cooldown": 9, "limit": 6}},
+  {"id": "stoneling", "name": "돌 정령", "rig": "golem", "bodyMaterial": "armour", "faction": "beasts", "scale": 1.0, "radius": 0.6, "life": 72, "damageMin": 8, "damageMax": 12, "moveSpeed": 2.4, "xp": 22, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "stoneling_ram", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#c9b48a", "tint": "#a8a094", "gear": [], "wear": [], "guard": {"arcDegrees": 110, "damageTaken": 0.5, "breakStagger": 0.35, "breakTime": 1.6}, "deathSkill": "stone_scatter"},
+  {"id": "echo_shieldbearer", "name": "메아리 방패병", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.18, "radius": 0.5, "life": 72, "damageMin": 6, "damageMax": 9, "moveSpeed": 2.9, "xp": 15, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "brute_haymaker", "guard": {"arcDegrees": 120, "damageTaken": 0.55, "breakStagger": 0.35, "breakTime": 1.8}, "poise": {"knockback": 0.4, "stagger": 0.45, "resolve": 2}, "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.22}, "color": "#d08a5a", "tint": "#e6d8c8", "gear": ["raider_cleaver", "scrap_board"], "wear": ["salvaged_mail", "faded_trousers", "cast_off_boots"]},
+  {"id": "grave_stitcher", "name": "무덤 봉합사", "rig": "mender", "bodyMaterial": "bone", "faction": "unfinished", "scale": 1.08, "radius": 0.5, "life": 32, "damageMin": 4, "damageMax": 7, "moveSpeed": 3.6, "xp": 11, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 8, "retreatRange": 4}, "skill": "mender_needle", "support": "mender_stitch", "loot": {"goldChance": 0.65, "goldMin": 3, "goldMax": 9, "itemChance": 0.2}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": [], "wear": ["patched_tunic", "odd_breeches", "mismatched_gloves", "torn_hood", "cast_off_boots"]},
+  {"id": "hall_breaker", "name": "전당 파괴자", "rig": "unfinished_heavy", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 1.25, "radius": 0.5, "life": 88, "damageMin": 8, "damageMax": 11, "moveSpeed": 2.8, "xp": 18, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "breaker_fault", "loot": {"goldChance": 0.65, "goldMin": 4, "goldMax": 11, "itemChance": 0.24}, "color": "#d08a5a", "tint": "#f2e4d6", "gear": ["raider_maul"], "wear": ["salvaged_mail", "faded_trousers", "mismatched_gloves"], "poise": {"knockback": 0.4, "stagger": 0.45, "resolve": 2}},
+  {"id": "unfinished_crier", "name": "메아리 외침꾼", "rig": "unfinished_taker", "bodyMaterial": "flesh", "faction": "unfinished", "scale": 0.95, "radius": 0.5, "life": 22, "damageMin": 5, "damageMax": 8, "moveSpeed": 4.6, "xp": 13, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "taker_snatch", "poise": {"knockback": 0.3, "stagger": 0.3}, "alarm": {"reach": 17, "cry": 3}, "loot": {"goldChance": 0.55, "goldMin": 3, "goldMax": 8, "itemChance": 0.18}, "color": "#d08a5a", "tint": "#e6d8c8", "gear": [], "wear": ["torn_hood", "odd_breeches", "cast_off_boots"]},
+  {"id": "cinder_hound", "name": "잿불 사냥개", "rig": "wolf", "bodyMaterial": "hide", "faction": "cinders", "scale": 0.95, "radius": 0.6, "life": 44, "damageMin": 6, "damageMax": 9, "moveSpeed": 6.6, "xp": 15, "aggroRadius": 12, "behaviour": {"type": "stalker", "orbitRange": 5.5}, "skill": "cinder_pounce", "loot": {"goldChance": 0.4, "goldMin": 2, "goldMax": 8, "itemChance": 0.15}, "color": "#ff6a1c", "tint": "#7a645a", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.25}},
+  {"id": "cinder_alpha", "name": "잿불 우두머리", "rig": "wolf", "bodyMaterial": "hide", "faction": "cinders", "scale": 1.4, "radius": 0.85, "life": 170, "damageMin": 9, "damageMax": 14, "moveSpeed": 6.0, "xp": 60, "aggroRadius": 14, "behaviour": {"type": "stalker", "orbitRange": 6.5}, "skill": "alpha_pounce", "loot": {"goldChance": 0.9, "goldMin": 10, "goldMax": 30, "itemChance": 0.6}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.4, "rim": 0.3}, "summon": {"monster": "cinder_hound", "count": 2, "cooldown": 9, "limit": 3}, "poise": {"knockback": 0.4, "stagger": 0.4, "resolve": 3}},
+  {"id": "slagback", "name": "용재 등껍질", "rig": "stegosaurus", "bodyMaterial": "armour", "faction": "cinders", "scale": 1.6, "radius": 1.1, "life": 130, "damageMin": 8, "damageMax": 11, "moveSpeed": 2.0, "xp": 28, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "slag_crash", "loot": {"goldChance": 0.55, "goldMin": 4, "goldMax": 12, "itemChance": 0.24}, "color": "#ff6a1c", "tint": "#6a5a52", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 6, "seam": 0.025, "strength": 1.9, "rim": 0.2}, "guard": {"arcDegrees": 140, "damageTaken": 0.35, "breakStagger": 0.4, "breakTime": 2.5}, "poise": {"knockback": 0.2, "stagger": 0.3, "resolve": 4}, "deathSkill": "slag_eruption"},
+  {"id": "slagback_elder", "name": "고대 용재 등껍질", "rig": "stegosaurus", "bodyMaterial": "armour", "faction": "cinders", "scale": 2.1, "radius": 1.45, "life": 340, "damageMin": 10, "damageMax": 13, "moveSpeed": 2.5, "xp": 90, "aggroRadius": 12, "behaviour": {"type": "chaser"}, "skill": "elder_crash", "loot": {"goldChance": 0.95, "goldMin": 14, "goldMax": 40, "itemChance": 0.7}, "color": "#ff6a1c", "tint": "#574a44", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 6, "seam": 0.025, "strength": 2.2, "rim": 0.25}, "guard": {"arcDegrees": 150, "damageTaken": 0.3, "breakStagger": 0.45, "breakTime": 3}, "poise": {"knockback": 0.1, "stagger": 0.2, "resolve": 5}, "deathSkill": "elder_eruption", "summon": {"monster": "cinder_mite", "count": 3, "cooldown": 8, "limit": 6}},
+  {"id": "ember_spitter", "name": "잿불 투척자", "rig": "crawler", "bodyMaterial": "chitin", "faction": "cinders", "scale": 1, "radius": 0.6, "life": 40, "damageMin": 5, "damageMax": 8, "moveSpeed": 0.7, "xp": 17, "aggroRadius": 14, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5, "lead": 1.0}, "skill": "ember_spit", "loot": {"goldChance": 0.45, "goldMin": 3, "goldMax": 9, "itemChance": 0.18}, "color": "#ff6a1c", "tint": "#8a5040", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.2}},
+  {"id": "spitter_matron", "name": "투척자 대모", "rig": "crawler", "bodyMaterial": "chitin", "faction": "cinders", "scale": 1.5, "radius": 0.95, "life": 220, "damageMin": 8, "damageMax": 11, "moveSpeed": 1.05, "xp": 75, "aggroRadius": 15, "behaviour": {"type": "ranged", "preferredRange": 11, "retreatRange": 6, "lead": 1.1}, "skill": "matron_spit", "loot": {"goldChance": 0.9, "goldMin": 12, "goldMax": 34, "itemChance": 0.65}, "color": "#ff6a1c", "tint": "#74443a", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 5, "seam": 0.03, "strength": 2.3, "rim": 0.25}, "summon": {"monster": "ember_spitter", "count": 1, "cooldown": 10, "limit": 2}, "poise": {"knockback": 0.4, "stagger": 0.4, "resolve": 3}},
+  {"id": "cinder_mite", "name": "잿불 진드기", "rig": "rat", "bodyMaterial": "hide", "faction": "cinders", "scale": 0.9, "radius": 0.4, "life": 14, "damageMin": 3, "damageMax": 5, "moveSpeed": 3.6, "xp": 5, "aggroRadius": 9, "behaviour": {"type": "swarm", "ring": 1.8}, "skill": "mite_bite", "loot": {"goldChance": 0.12, "goldMin": 1, "goldMax": 3, "itemChance": 0.03}, "color": "#ff6a1c", "tint": "#9a6248", "gear": [], "wear": [], "heatproof": true, "crust": {"cells": 4, "seam": 0.035, "strength": 2.6, "rim": 0.3}, "dormant": {"noiseRadius": 4.5}},
+  {"id": "cinder_imp", "name": "잿불 임프", "rig": "imp", "bodyMaterial": "flesh", "faction": "cinders", "scale": 1.0, "radius": 0.45, "life": 22, "damageMin": 4, "damageMax": 7, "moveSpeed": 5.6, "xp": 8, "aggroRadius": 13, "behaviour": {"type": "swarm", "ring": 2.6}, "skill": "imp_claw", "loot": {"goldChance": 0.3, "goldMin": 1, "goldMax": 5, "itemChance": 0.09}, "color": "#ff6a1c", "tint": "#b0645a", "gear": [], "wear": [], "heatproof": true},
+  {"id": "imp_firebrand", "name": "화염 임프", "rig": "imp_trident", "bodyMaterial": "flesh", "faction": "cinders", "scale": 1.1, "radius": 0.5, "life": 44, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.4, "xp": 18, "aggroRadius": 13, "behaviour": {"type": "ranged", "preferredRange": 9, "retreatRange": 4.5, "lead": 0.4}, "skill": "imp_firebolt", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#ff6a1c", "tint": "#a05a50", "gear": [], "wear": [], "heatproof": true},
+  {"id": "magma_stoneling", "name": "용암 돌 정령", "rig": "golem", "bodyMaterial": "armour", "faction": "cinders", "scale": 1.1, "radius": 0.6, "life": 84, "damageMin": 9, "damageMax": 13, "moveSpeed": 2.4, "xp": 26, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "stoneling_ram", "loot": {"goldChance": 0.5, "goldMin": 3, "goldMax": 10, "itemChance": 0.2}, "color": "#ff6a1c", "tint": "#5e4a40", "gear": [], "wear": [], "heatproof": true, "guard": {"arcDegrees": 110, "damageTaken": 0.5, "breakStagger": 0.35, "breakTime": 1.6}, "deathSkill": "slag_eruption", "crust": {"cells": 5, "seam": 0.03, "strength": 2.0, "rim": 0.25}},
+  {"id": "timekeeper_rank", "name": "시간지기 전열병", "rig": "timekeeper", "bodyMaterial": "armour", "faction": "timekeepers", "scale": 1.08, "radius": 0.55, "life": 120, "damageMin": 7, "damageMax": 11, "moveSpeed": 2.9, "xp": 26, "aggroRadius": 10, "behaviour": {"type": "chaser"}, "skill": "rank_thrust", "guard": {"arcDegrees": 150, "damageTaken": 0.2, "breakStagger": 0.45, "breakTime": 1.5}, "poise": {"knockback": 0.15, "stagger": 0.3}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade", "rank_shield"], "wear": ["blackened_plate", "iron_vambraces", "iron_greaves", "iron_sabatons", "lens_mask"]},
+  {"id": "timekeeper_tallier", "name": "시간지기 집계관", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.0, "radius": 0.5, "life": 58, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.4, "xp": 24, "aggroRadius": 11, "behaviour": {"type": "ranged", "preferredRange": 10, "retreatRange": 5}, "skill": "tally_mark", "poise": {"knockback": 0.8, "stagger": 0.8}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_rod"], "wear": ["tally_robe", "keeper_gloves", "lens_mask"]},
+  {"id": "timekeeper_custodian", "name": "시간지기 관리자", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.04, "radius": 0.5, "life": 90, "damageMin": 6, "damageMax": 9, "moveSpeed": 3.2, "xp": 30, "aggroRadius": 10, "behaviour": {"type": "ranged", "preferredRange": 7, "retreatRange": 3.5}, "skill": "custodian_push", "support": "custodian_mend", "poise": {"knockback": 0.5, "stagger": 0.5}, "loot": {"goldChance": 0.7, "goldMin": 6, "goldMax": 14, "itemChance": 0.28}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_rod"], "wear": ["custodian_robe", "keeper_gloves", "lens_mask"]},
+  {"id": "timekeeper_marshal", "name": "시간지기 원수", "rig": "timekeeper", "bodyMaterial": "armour", "faction": "timekeepers", "scale": 1.24, "radius": 0.7, "life": 400, "damageMin": 10, "damageMax": 15, "moveSpeed": 2.7, "xp": 120, "aggroRadius": 11, "behaviour": {"type": "chaser"}, "skill": "marshal_sweep", "guard": {"arcDegrees": 150, "damageTaken": 0.25, "breakStagger": 0.5, "breakTime": 1.8}, "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 14, "limit": 4}, "poise": {"knockback": 0.05, "stagger": 0.15}, "loot": {"goldChance": 1, "goldMin": 30, "goldMax": 50, "itemChance": 0.9}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade", "rank_shield"], "wear": ["blackened_plate", "iron_vambraces", "iron_greaves", "iron_sabatons", "lens_mask"]},
+  {"id": "timekeeper_reclaimer", "name": "시간지기 회수자", "rig": "timekeeper", "bodyMaterial": "flesh", "faction": "timekeepers", "scale": 1.45, "radius": 0.6, "life": 1170, "damageMin": 8, "damageMax": 11, "moveSpeed": 3.8, "xp": 220, "aggroRadius": 16, "behaviour": {"type": "chaser"}, "skill": "gate_replay", "summon": {"monster": "timekeeper_rank", "count": 2, "cooldown": 12, "limit": 4}, "loot": {"goldChance": 0, "goldMin": 0, "goldMax": 0, "itemChance": 0}, "color": "#d8b46a", "tint": "#fff4e6", "gear": ["keeper_blade"], "wear": ["keeper_robe", "lens_mask", "keeper_gloves"], "boss": {"title": "시간지기", "phases": [{"below": 1, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 3}, {"skill": "keeper_bind", "weight": 2}], "barks": []}, {"opener": "reclaimer_reclaim", "below": 0.66, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_bind", "weight": 1}, {"skill": "keeper_field", "weight": 2}, {"skill": "gate_ring", "weight": 3}], "barks": ["timekeeper_reclaimer_looked"]}, {"opener": "reclaimer_reclaim", "below": 0.33, "skills": [{"skill": "reclaimer_step", "weight": 2}, {"skill": "gate_replay", "weight": 2}, {"skill": "keeper_volley", "weight": 3}, {"skill": "keeper_field", "weight": 1}, {"skill": "gate_ring", "weight": 3}], "barks": []}], "affinity": {"resists": "tide", "resist": 0.3, "weakTo": "fire", "weakness": 0.3}, "poise": {"knockback": 0}, "drop": {"items": 2, "floor": "rare", "goldMin": 90, "goldMax": 130}, "firstKill": {"flag": "reclaimer_defeated", "xpShare": 0.25, "goldMin": 160, "goldMax": 220}, "barks": {"aggro": ["timekeeper_reclaimer_early"], "death": ["timekeeper_reclaimer_yours"]}}},
   {
     "id": "ledger_keeper",
-    "name": "Reeve",
+    "name": "리브",
     "rig": "timekeeper",
     "bodyMaterial": "flesh",
     "faction": "timekeepers",
@@ -1600,7 +1600,7 @@
       "keeper_gloves"
     ],
     "boss": {
-      "title": "Keeper of the Ledger",
+      "title": "장부 관리자",
       "phases": [
         {
           "below": 1,
@@ -1693,7 +1693,7 @@
   },
   {
     "id": "count_clock_a",
-    "name": "Standing Clock",
+    "name": "멈춰 선 시계",
     "rig": "standing_clock",
     "bodyMaterial": "armour",
     "faction": "timekeeper_works",
@@ -1729,7 +1729,7 @@
   },
   {
     "id": "count_clock_b",
-    "name": "Standing Clock",
+    "name": "멈춰 선 시계",
     "rig": "standing_clock",
     "bodyMaterial": "armour",
     "faction": "timekeeper_works",
@@ -1765,7 +1765,7 @@
   },
   {
     "id": "ledger_book",
-    "name": "The Ledger",
+    "name": "장부",
     "rig": "ledger_plinth",
     "bodyMaterial": "armour",
     "faction": "timekeeper_works",

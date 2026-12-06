@@ -401,7 +401,7 @@ export function createHud(root: HTMLElement, api: HudApi): Hud {
             if (event.actorId === api.world.player.id) skillBar.press(event.skill.id);
             break;
           case 'surge':
-            banners.show(`SURGE ${event.surge}`, null, 'surge');
+            banners.show(`폭풍 쇄도 ${event.surge}단계`, null, 'surge');
             break;
           case 'zone_changed':
             banners.show(api.world.zone.name, null, 'zone');
@@ -410,7 +410,7 @@ export function createHud(root: HTMLElement, api: HudApi): Hud {
             barks.clear();
             break;
           case 'checkpoint':
-            if (event.hero === api.world.player.id) banners.show('Checkpoint', null, 'checkpoint');
+            if (event.hero === api.world.player.id) banners.show('체크포인트', null, 'checkpoint');
             break;
           case 'armed': {
             const armed: ArmedLine = armedLine(api.world.content, event.group, event.base, event.where);
@@ -433,21 +433,21 @@ export function createHud(root: HTMLElement, api: HudApi): Hud {
           case 'act_ended': {
             if (event.hero !== api.world.player.id) break;
             const act: ActDef | undefined = api.world.content.world.acts.find((candidate: ActDef): boolean => candidate.id === event.act);
-            if (act !== undefined) banners.show(`${act.title} complete`, act.end?.line ?? null, 'act');
+            if (act !== undefined) banners.show(`${act.title} 완료`, act.end?.line ?? null, 'act');
             break;
           }
           case 'flags_changed':
           case 'triggered':
             break;
           case 'waypoint_unlocked':
-            if (event.hero === api.world.player.id) banners.show('Waypoint', `${openWith(api.touch, 'map', keyOf('map'))} to travel between waypoints`, 'checkpoint');
+            if (event.hero === api.world.player.id) banners.show('순간이동 지점', `${openWith(api.touch, '지도', keyOf('map'))} · 순간이동 지점 간 이동 가능`, 'checkpoint');
             break;
           case 'exit_locked':
             notices.say(event.hint);
             break;
           case 'boss_defeated': {
             const def: MonsterDef | undefined = api.world.content.monsters.get(event.monster);
-            if (def !== undefined && event.heroes.includes(api.world.player.id)) banners.show(`${def.name} defeated`, event.firstFor.includes(api.world.player.id) ? 'First victory' : def.boss === null ? null : plateTitle(def.name, def.boss.title), 'boss');
+            if (def !== undefined && event.heroes.includes(api.world.player.id)) banners.show(`${def.name} 처치`, event.firstFor.includes(api.world.player.id) ? '첫 승리' : def.boss === null ? null : plateTitle(def.name, def.boss.title), 'boss');
             break;
           }
           case 'bark':
@@ -460,16 +460,16 @@ export function createHud(root: HTMLElement, api: HudApi): Hud {
           case 'skill_unlocked':
             if (event.hero !== api.world.player.id) break;
             if (event.slot !== null) skillBar.learned(event.slot);
-            banners.show(api.world.content.skills.get(event.skill)?.name ?? event.skill, event.slot === null ? 'New skill · bar full' : 'New skill', 'quest');
+            banners.show(api.world.content.skills.get(event.skill)?.name ?? event.skill, event.slot === null ? '새 스킬 · 스킬 슬롯 가득 참' : '새 스킬', 'quest');
             break;
           case 'level_up':
             if (event.hero !== api.world.player.id) break;
-            banners.show(`LEVEL ${event.level}`, 'Skill point gained', 'level');
+            banners.show(`레벨 ${event.level}`, '스킬 포인트 획득', 'level');
             refreshOpen('character');
             break;
           case 'chart_point':
             if (event.hero !== api.world.player.id) break;
-            if (event.source !== 'level' && !hints.teaches('skill_point')) notices.say(`${openWith(api.touch, 'skill tree', keyOf('tree'))} to choose a place`);
+            if (event.source !== 'level' && !hints.teaches('skill_point')) notices.say(`${openWith(api.touch, '스킬 트리', keyOf('tree'))} · 노드 선택`);
             refreshOpen('tree');
             break;
           case 'notice':

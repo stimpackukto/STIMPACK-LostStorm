@@ -2,9 +2,9 @@ import type { PushToTalk, TalkKey, TalkOutcome, TalkState } from './push-to-talk
 import { talkKey } from './push-to-talk.ts';
 
 export const TALK_VIEW = {
-  label: 'Hold V to speak your line',
-  failed: 'Your words could not be heard. Try again.',
-  blocked: 'This page may not use the microphone, so speaking a line is off here.',
+  label: 'V 키를 길게 눌러 말하기',
+  failed: '음성을 인식하지 못했습니다. 다시 시도하세요.',
+  blocked: '이 페이지에서는 마이크를 사용할 수 없어 음성 입력이 비활성화되었습니다.',
   mic: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3.5" width="6" height="11" rx="3" fill="currentColor" stroke="none"/><path d="M6 11.5a6 6 0 0 0 12 0"/><path d="M12 17.5v3"/></svg>',
 } as const;
 

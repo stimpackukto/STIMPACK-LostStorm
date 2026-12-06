@@ -23,19 +23,19 @@ export function treeNodeStatus(content: Content, allocated: readonly string[], s
 }
 
 export function costLine(): string {
-  return `Cost ${TREE_NODE_COST} skill point`;
+  return `필요 스킬 포인트: ${TREE_NODE_COST}`;
 }
 
 const SETTLED_LINES: Readonly<Record<Exclude<TreeNodeStatus['kind'], 'locked' | 'closed'>, string>> = {
-  allocated: 'Allocated',
+  allocated: '습득 완료',
   available: 'allocate',
-  no_points: 'No skill points to spend',
+  no_points: '사용 가능한 스킬 포인트가 없습니다',
 };
 
 const LOCKED_LINES: Readonly<Record<JoinBlock, string>> = {
-  begin: 'Begin at a starting place first',
-  connect: 'Connect to a place you hold',
-  branch: 'Only your largest group of places can grow',
+  begin: '먼저 시작 노드를 선택하세요',
+  connect: '습득한 노드에 연결하세요',
+  branch: '가장 큰 연결 노드 그룹만 확장할 수 있습니다',
 };
 
 function spokenList(names: readonly string[]): string {
@@ -44,7 +44,7 @@ function spokenList(names: readonly string[]): string {
 }
 
 export function closedLine(chosen: readonly string[]): string {
-  return `Closed · you follow ${spokenList(chosen)} · give one up to follow this`;
+  return `잠김 · 현재 ${spokenList(chosen)} 선택 중 · 이 노드를 선택하려면 하나를 반환하세요`;
 }
 
 export function statusLine(status: TreeNodeStatus, touch: boolean): string {
@@ -55,13 +55,13 @@ export function statusLine(status: TreeNodeStatus, touch: boolean): string {
 }
 
 const TAKEN_LINES: Readonly<Record<RefundBlock, string>> = {
-  not_held: 'Taken',
-  split: 'Taken · giving it back would cut off places beyond it',
-  root: 'Taken · everything you hold grows from here',
+  not_held: '습득함',
+  split: '습득함 · 반환하면 이후 연결 노드가 끊어집니다',
+  root: '습득함 · 모든 습득 노드의 시작점입니다',
 };
 
 export function takenLine(block: RefundBlock | null): string {
-  return block === null ? 'Taken' : TAKEN_LINES[block];
+  return block === null ? '습득함' : TAKEN_LINES[block];
 }
 
 export function lockedLine(status: TreeNodeStatus, steps: number, touch: boolean): string {
@@ -70,6 +70,6 @@ export function lockedLine(status: TreeNodeStatus, steps: number, touch: boolean
 }
 
 export function pointsPrompt(points: number, held: number): string {
-  if (held === 0) return 'Choose where you begin';
+  if (held === 0) return '시작 노드를 선택하세요';
   return `${points} ${points === 1 ? 'point' : 'points'}: choose a place`;
 }

@@ -4,7 +4,7 @@ import type { PartyStanding } from '../party/party-model.ts';
 export const PLAYER_MENU = {
   reach: 14,
   edgeGutter: 16,
-  soon: 'Soon',
+  soon: '준비 중',
 } as const;
 
 export type FriendStanding = 'none' | 'requested' | 'incoming' | 'friends' | 'unknown';
@@ -90,16 +90,16 @@ function friendEntry(facts: MenuFacts): MenuEntry {
   const open: boolean = facts.friendsAvailable && !facts.blocked && !busy;
   switch (facts.friend) {
     case 'friends':
-      return { id: 'friend', label: 'Friends', detail: 'You are friends', enabled: false, soon: false };
+      return { id: 'friend', label: '친구', detail: '친구 상태입니다.', enabled: false, soon: false };
     case 'requested':
-      return { id: 'friend', label: 'Request sent', detail: 'Waiting for them', enabled: false, soon: false };
+      return { id: 'friend', label: '요청 보냄', detail: '상대방 응답 대기 중', enabled: false, soon: false };
     case 'incoming':
-      return { id: 'friend', label: 'Accept request', detail: 'They asked to be friends', enabled: open, soon: false };
+      return { id: 'friend', label: '요청 수락', detail: '상대방이 친구를 요청했습니다.', enabled: open, soon: false };
     case 'none':
     case 'unknown':
-      return { id: 'friend', label: 'Add friend', detail: facts.blocked ? 'Unblock them first' : 'Send a friend request', enabled: open && facts.friend === 'none', soon: false };
+      return { id: 'friend', label: '친구 추가', detail: facts.blocked ? '먼저 차단을 해제하세요.' : '친구 요청 보내기', enabled: open && facts.friend === 'none', soon: false };
   }
-  return { id: 'friend', label: 'Add friend', detail: 'Send a friend request', enabled: false, soon: false };
+  return { id: 'friend', label: '친구 추가', detail: '친구 요청 보내기', enabled: false, soon: false };
 }
 
 export function tradeStanding(watch: TradeWatch): TradeStanding {
@@ -112,41 +112,41 @@ export function tradeStanding(watch: TradeWatch): TradeStanding {
 }
 
 function tradeDetail(facts: MenuFacts): string {
-  if (facts.trade !== 'unsupported' && facts.blocked) return 'Unblock them first';
+  if (facts.trade !== 'unsupported' && facts.blocked) return '먼저 차단을 해제하세요.';
   switch (facts.trade) {
     case 'ready':
-      return 'Offer items and gold';
+      return '아이템 및 골드 거래';
     case 'unsupported':
       return PLAYER_MENU.soon;
     case 'trading':
-      return 'Finish your current trade first';
+      return '현재 거래를 먼저 완료하세요.';
     case 'elsewhere':
-      return 'Only in the Hideout';
+      return '은신처에서만 가능';
     case 'away':
-      return 'They are not in the Hideout';
+      return '상대방이 은신처에 없습니다.';
     case 'far':
-      return 'Walk closer to them';
+      return '상대방에게 가까이 이동하세요.';
   }
   return PLAYER_MENU.soon;
 }
 
 function tradeEntry(facts: MenuFacts): MenuEntry {
-  return { id: 'trade', label: 'Trade', detail: tradeDetail(facts), enabled: facts.trade === 'ready' && !facts.blocked && !facts.busy.has('trade'), soon: facts.trade === 'unsupported' };
+  return { id: 'trade', label: '거래', detail: tradeDetail(facts), enabled: facts.trade === 'ready' && !facts.blocked && !facts.busy.has('trade'), soon: facts.trade === 'unsupported' };
 }
 
 function partyEntry(facts: MenuFacts): MenuEntry {
-  const label: string = 'Invite to party';
+  const label: string = '파티 초대';
   switch (facts.party) {
     case 'ready':
-      return { id: 'party', label, detail: facts.blocked ? 'Unblock them first' : 'Play together', enabled: !facts.blocked && !facts.busy.has('party'), soon: false };
+      return { id: 'party', label, detail: facts.blocked ? '먼저 차단을 해제하세요.' : '함께 플레이', enabled: !facts.blocked && !facts.busy.has('party'), soon: false };
     case 'unsupported':
       return { id: 'party', label, detail: PLAYER_MENU.soon, enabled: false, soon: true };
     case 'member':
-      return { id: 'party', label: 'In your party', detail: 'You play together', enabled: false, soon: false };
+      return { id: 'party', label: '같은 파티', detail: '함께 플레이 중', enabled: false, soon: false };
     case 'not_leader':
-      return { id: 'party', label, detail: 'Only the leader invites', enabled: false, soon: false };
+      return { id: 'party', label, detail: '파티장만 초대 가능', enabled: false, soon: false };
     case 'full':
-      return { id: 'party', label, detail: 'Your party is full', enabled: false, soon: false };
+      return { id: 'party', label, detail: '파티 인원이 가득 찼습니다.', enabled: false, soon: false };
   }
   return { id: 'party', label, detail: PLAYER_MENU.soon, enabled: false, soon: true };
 }
@@ -154,14 +154,14 @@ function partyEntry(facts: MenuFacts): MenuEntry {
 export function menuEntries(facts: MenuFacts): readonly MenuEntry[] {
   const busy = (id: EntryId): boolean => facts.busy.has(id);
   return [
-    { id: 'profile', label: 'Profile', detail: facts.canProfile ? 'What they wear and how far they came' : PLAYER_MENU.soon, enabled: facts.canProfile, soon: !facts.canProfile },
-    { id: 'message', label: 'Message', detail: facts.canMessage ? 'Write to them alone' : PLAYER_MENU.soon, enabled: facts.canMessage && !facts.blocked, soon: !facts.canMessage },
+    { id: 'profile', label: '프로필', detail: facts.canProfile ? '장착 장비 및 진행 기록 보기' : PLAYER_MENU.soon, enabled: facts.canProfile, soon: !facts.canProfile },
+    { id: 'message', label: '메시지', detail: facts.canMessage ? '개인 메시지 보내기' : PLAYER_MENU.soon, enabled: facts.canMessage && !facts.blocked, soon: !facts.canMessage },
     tradeEntry(facts),
     partyEntry(facts),
     friendEntry(facts),
-    { id: 'mute', label: facts.muted ? 'Unmute' : 'Mute', detail: facts.muted ? 'Show their chat again' : 'Hide their chat', enabled: true, soon: false },
-    { id: 'block', label: facts.blocked ? 'Unblock' : 'Block', detail: facts.blocked ? 'Take their requests again' : 'Hide them and refuse their requests', enabled: facts.blocksAvailable && !busy('block'), soon: false },
-    { id: 'report', label: facts.reported ? 'Reported' : 'Report', detail: facts.reported ? 'Thank you' : 'Tell us about them', enabled: facts.reportAvailable && !facts.reported && !busy('report'), soon: false },
+    { id: 'mute', label: facts.muted ? '채팅 숨김 해제' : '채팅 숨기기', detail: facts.muted ? '상대방 채팅 다시 표시' : '상대방 채팅 숨기기', enabled: true, soon: false },
+    { id: 'block', label: facts.blocked ? '차단 해제' : '차단', detail: facts.blocked ? '상대방 요청 다시 받기' : '상대방을 숨기고 요청 거절', enabled: facts.blocksAvailable && !busy('block'), soon: false },
+    { id: 'report', label: facts.reported ? '신고 완료' : '신고', detail: facts.reported ? '감사합니다.' : '신고 사유 전달', enabled: facts.reportAvailable && !facts.reported && !busy('report'), soon: false },
   ];
 }
 

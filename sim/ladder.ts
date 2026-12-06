@@ -10,9 +10,9 @@ export const LADDER = {
   mainBinding: 'mouse_left',
 } as const;
 
-export const DAMAGE_EXPLAINED: string = 'Damage per second of your main attack against an unarmoured target';
+export const DAMAGE_EXPLAINED: string = '방어력이 없는 대상을 주 공격으로 공격할 때의 초당 피해량';
 
-export const DAMAGE_NAME: string = 'Damage per second';
+export const DAMAGE_NAME: string = '초당 피해량';
 
 export type LadderSubject = Pick<SaveData, 'level' | 'equipped' | 'allocated' | 'changes' | 'bar'>;
 

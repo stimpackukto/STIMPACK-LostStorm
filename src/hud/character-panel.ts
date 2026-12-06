@@ -26,8 +26,8 @@ interface Column {
 }
 
 const COLUMNS: readonly Column[] = [
-  { title: 'Defence', rows: DEFENCE_ROWS },
-  { title: 'Offence', rows: OFFENCE_ROWS },
+  { title: '방어', rows: DEFENCE_ROWS },
+  { title: '공격', rows: OFFENCE_ROWS },
 ];
 
 export interface CharacterPanel extends PanelView {
@@ -92,15 +92,15 @@ function rowTip(row: SheetRow, sheet: CharacterSheet): HTMLElement {
     if (values.every((value: number): boolean => Math.abs(value) < 1e-9)) continue;
     line(tip, entry.title, entry.source === 'base' ? row.format(values) : signed(row, values));
   }
-  line(tip, 'Total', row.format(row.read(sheet, 'total')));
+  line(tip, '합계', row.format(row.read(sheet, 'total')));
   if (row.note !== null) label('cs-tip-note', row.note, tip);
   return tip;
 }
 
 export function foundTip(found: readonly FoundLine[]): HTMLElement {
   const tip: HTMLDivElement = el('div', 'tip cs-tip', null);
-  label('cs-tip-title', 'Items found', tip);
-  if (found.length === 0) label('cs-tip-note', 'None yet', tip);
+  label('cs-tip-title', '획득한 아이템', tip);
+  if (found.length === 0) label('cs-tip-note', '아직 없음', tip);
   for (const entry of found) line(tip, entry.name, countText(entry.count));
   return tip;
 }
@@ -119,9 +119,9 @@ interface RecordView {
 function skillTip(skill: SkillOffence): HTMLElement {
   const tip: HTMLDivElement = el('div', 'tip cs-tip', null);
   label('cs-tip-title', skill.name, tip);
-  line(tip, 'Weapon damage', `${Math.round(skill.weaponPercent * 100)}%`);
-  line(tip, 'Time per use', `${skill.cycle.toFixed(2)}s`);
-  if (skill.manaCost > 0) line(tip, 'Mana cost', String(skill.manaCost));
+  line(tip, '무기 피해량', `${Math.round(skill.weaponPercent * 100)}%`);
+  line(tip, '사용당 소요 시간', `${skill.cycle.toFixed(2)}s`);
+  if (skill.manaCost > 0) line(tip, '마나 소모량', String(skill.manaCost));
   return tip;
 }
 
@@ -132,7 +132,7 @@ export function createCharacterPanel(parent: HTMLElement, context: HudContext, i
 
   const head: HTMLDivElement = el('div', 'cs-head', element);
   const levelView: Animated = animated(label('cs-level', '', head), (values: readonly number[]): string => `Level ${Math.round(values[0] ?? 0)}`);
-  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? 'Max level' : `${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)} XP`));
+  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? '최대 레벨' : `${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)} XP`));
   const track: HTMLDivElement = el('div', 'cs-track', element);
   const fill: HTMLDivElement = el('div', 'cs-fill', track);
   views.push(levelView, xpView);
@@ -152,16 +152,16 @@ export function createCharacterPanel(parent: HTMLElement, context: HudContext, i
     }
   }
 
-  label('cs-heading wide', 'Skills', element);
+  label('cs-heading wide', '스킬', element);
   const skillTable: HTMLDivElement = el('div', 'cs-skills', element);
   let skillKey: string = '';
   let skillViews: { readonly hit: Animated; readonly rate: Animated }[] = [];
 
-  label('cs-heading wide', 'Bonuses', element);
+  label('cs-heading wide', '추가 효과', element);
   const bonusList: HTMLDivElement = el('div', 'cs-bonuses', element);
   let bonusKey: string = '';
 
-  label('cs-heading wide', 'Record', element);
+  label('cs-heading wide', '기록', element);
   const recordList: HTMLDivElement = el('div', 'cs-record', element);
   const shareRow: HTMLDivElement = el('div', 'cs-row', element);
   attachBuildShareButtons(shareRow, (): World => context.api.world);
@@ -230,7 +230,7 @@ export function createCharacterPanel(parent: HTMLElement, context: HudContext, i
 
   const rebuildBonuses = (): void => {
     bonusList.replaceChildren();
-    if (sheet.bonuses.length === 0) label('cs-none', 'No bonuses yet', bonusList);
+    if (sheet.bonuses.length === 0) label('cs-none', '아직 추가 효과가 없습니다', bonusList);
     for (const bonus of sheet.bonuses) label(`cs-bonus ${bonus.source}`, bonus.text, bonusList);
   };
 

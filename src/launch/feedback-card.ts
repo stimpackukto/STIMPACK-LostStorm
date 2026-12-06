@@ -25,17 +25,17 @@ export interface FeedbackCard {
 }
 
 const COPY: Readonly<Record<CardMode, { readonly title: string; readonly line: string; readonly done: string }>> = {
-  end: { title: 'Act cleared', line: 'More lies ahead. How was the journey so far?', done: 'Keep playing' },
-  ask: { title: 'Feedback', line: 'How is The Lost Storm feeling so far?', done: 'Close' },
+  end: { title: '막 완료', line: '앞으로 더 많은 여정이 기다리고 있습니다. 지금까지 어떠셨나요?', done: '계속 플레이' },
+  ask: { title: '의견 보내기', line: '지금까지 The Lost Storm을 플레이한 소감은 어떠신가요?', done: '닫기' },
 };
 
 const NOTES: Readonly<Record<SendResult, string>> = {
   sent: '',
-  queued: 'It sends when you are online.',
-  rejected: 'It could not be sent, sorry.',
+  queued: '온라인 연결 시 전송됩니다.',
+  rejected: '전송하지 못했습니다. 죄송합니다.',
 };
 
-const THANKS_LINE: string = 'Thank you.';
+const THANKS_LINE: string = '감사합니다.';
 
 const THUMB_PATH: string = 'M7 10v10M7 10l4-7c1.2 0 2 .9 2 2v3h5.2c1.1 0 1.9 1 1.7 2.1l-1.4 7.2c-.2.9-.9 1.7-1.9 1.7H7';
 const SVG_NS = 'http://www.w3.org/2000/svg' as const;
@@ -55,7 +55,7 @@ function thumb(parent: HTMLElement, rating: Rating): HTMLButtonElement {
   button.type = 'button';
   button.dataset['rating'] = rating;
   button.setAttribute('aria-pressed', 'false');
-  button.setAttribute('aria-label', rating === 'up' ? 'Thumbs up' : 'Thumbs down');
+  button.setAttribute('aria-label', rating === 'up' ? '좋아요' : '싫어요');
   button.appendChild(thumbIcon());
   return button;
 }
@@ -73,9 +73,9 @@ function keepKeysInside(root: HTMLElement): void {
 function shareButton(row: HTMLParagraphElement, resolveLink: () => string | null): HTMLButtonElement {
   const copy: HTMLButtonElement = el('button', 'fb-copy', row);
   copy.type = 'button';
-  el('span', 'fb-copy-idle', copy).textContent = 'Invite a friend';
+  el('span', 'fb-copy-idle', copy).textContent = '친구 초대';
   const copied: HTMLSpanElement = el('span', 'fb-copy-done', copy);
-  copied.textContent = 'Copied';
+  copied.textContent = '복사 완료';
   copied.setAttribute('aria-hidden', 'true');
   const copyLink = async (): Promise<void> => {
     const link: string | null = resolveLink();
@@ -108,7 +108,7 @@ export function createFeedbackCard(root: HTMLElement, name: string, hooks: CardH
   if (hooks.send === null) card.classList.add('fb-links-only');
   const close: HTMLButtonElement = el('button', 'fb-close', card);
   close.type = 'button';
-  close.setAttribute('aria-label', 'Close');
+  close.setAttribute('aria-label', '닫기');
   close.textContent = '×';
   const title: HTMLHeadingElement = el('h2', 'fb-title', card);
   title.id = `fb-title-${name}`;
@@ -116,7 +116,7 @@ export function createFeedbackCard(root: HTMLElement, name: string, hooks: CardH
 
   const rate: HTMLDivElement = el('div', 'fb-rate', card);
   rate.setAttribute('role', 'group');
-  rate.setAttribute('aria-label', 'Did you like it?');
+  rate.setAttribute('aria-label', '게임이 마음에 드셨나요?');
   const up: HTMLButtonElement = thumb(rate, 'up');
   const down: HTMLButtonElement = thumb(rate, 'down');
   const stack: HTMLDivElement = el('div', 'fb-stack', card);
@@ -131,19 +131,19 @@ export function createFeedbackCard(root: HTMLElement, name: string, hooks: CardH
   const input: HTMLInputElement = el('input', 'fb-text', follow);
   input.type = 'text';
   input.maxLength = ALPHA.textChars;
-  input.placeholder = 'Anything to add? (optional)';
-  input.setAttribute('aria-label', 'Anything to add? (optional)');
+  input.placeholder = '추가 의견 (선택)';
+  input.setAttribute('aria-label', '추가 의견 (선택)');
   input.autocomplete = 'off';
   const sendButton: HTMLButtonElement = el('button', 'fb-send', follow);
   sendButton.type = 'submit';
-  sendButton.textContent = 'Send';
+  sendButton.textContent = '보내기';
   const row: HTMLParagraphElement | null = hooks.links.length > 0 || hooks.site !== null ? el('p', 'fb-links', thanks) : null;
   for (const link of row === null ? [] : hooks.links) {
     const anchor: HTMLAnchorElement = el('a', `fb-link fb-link-${link.id}`, row);
     anchor.href = link.href;
     anchor.target = '_blank';
     anchor.rel = 'noopener';
-    anchor.textContent = link.id === 'discord' ? 'Join the Discord' : link.label;
+    anchor.textContent = link.id === 'discord' ? 'Discord 참여' : link.label;
   }
   const resolveShare: () => string | null = hooks.shareUrl ?? ((): string | null => hooks.site);
   const copy: HTMLButtonElement | null = row === null || hooks.site === null ? null : shareButton(row, resolveShare);

@@ -14,9 +14,9 @@ export const PLAYER_MENU_VIEW = {
 } as const;
 
 const REASONS: readonly { readonly reason: ReportReason; readonly label: string }[] = [
-  { reason: 'abuse', label: 'Abuse' },
-  { reason: 'spam', label: 'Spam' },
-  { reason: 'other', label: 'Other' },
+  { reason: 'abuse', label: '괴롭힘 및 욕설' },
+  { reason: 'spam', label: '스팸' },
+  { reason: 'other', label: '기타' },
 ];
 
 export interface MenuTarget {
@@ -98,12 +98,12 @@ export function createPlayerMenuView(options: PlayerMenuViewOptions): PlayerMenu
   const confirmText: HTMLSpanElement = make('span', 'player-menu-ask', confirmBody);
   const confirmRow: HTMLDivElement = make('div', 'player-menu-choices', confirmBody);
   const blockButton: HTMLButtonElement = button('player-menu-choice', confirmRow);
-  blockButton.textContent = 'Block';
+  blockButton.textContent = '차단';
   const keepButton: HTMLButtonElement = button('player-menu-choice', confirmRow);
-  keepButton.textContent = 'Cancel';
+  keepButton.textContent = '취소';
   const report: HTMLDivElement = make('div', 'player-menu-step report', inner);
   const reportBody: HTMLDivElement = make('div', 'player-menu-step-body', report);
-  make('span', 'player-menu-ask', reportBody).textContent = 'What is wrong?';
+  make('span', 'player-menu-ask', reportBody).textContent = '신고 사유를 선택하세요.';
   const reportRow: HTMLDivElement = make('div', 'player-menu-choices', reportBody);
   const reasonButtons: HTMLButtonElement[] = REASONS.map(({ reason, label }): HTMLButtonElement => {
     const made: HTMLButtonElement = button('player-menu-choice', reportRow);
@@ -209,7 +209,7 @@ export function createPlayerMenuView(options: PlayerMenuViewOptions): PlayerMenu
       swapText(user, target.username ?? '');
       current = 'confirm_block';
       view.step('entries');
-      confirmText.textContent = `Block ${target.name}?`;
+      confirmText.textContent = `${target.name}님을 차단하시겠습니까?`;
       view.note(null);
       view.render(next);
       open = true;

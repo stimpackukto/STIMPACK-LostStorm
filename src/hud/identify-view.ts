@@ -30,14 +30,14 @@ export interface RevealLine {
 }
 
 export const IDENTIFY_TEXT = {
-  button: (cost: number): string => `Identify · ${cost}`,
-  all: (total: number): string => `Identify all · ${total}`,
-  allIdle: 'Identify all',
-  short: (missing: number): string => `${missing} gold short`,
-  kind: (rarity: string, slot: string, level: number): string => `${rarity} ${slot} · item level ${level}`,
-  empty: 'Nothing to identify. Rare and Legendary finds arrive unidentified.',
-  done: 'Identified',
-  stash: 'In your stash',
+  button: (cost: number): string => `감정 · ${cost}`,
+  all: (total: number): string => `모두 감정 · ${total}`,
+  allIdle: '모두 감정',
+  short: (missing: number): string => `${missing} 골드 부족`,
+  kind: (rarity: string, slot: string, level: number): string => `${rarity} ${slot} · 아이템 레벨 ${level}`,
+  empty: '감정할 아이템이 없습니다. 희귀 및 전설 아이템은 미감정 상태로 획득합니다.',
+  done: '감정 완료',
+  stash: '창고에 보관 중',
 } as const;
 
 function kindOf(content: Content, item: ItemInstance): string {

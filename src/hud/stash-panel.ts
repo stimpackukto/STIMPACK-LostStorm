@@ -8,7 +8,7 @@ import type { ScrollFade } from './scroll-fade.ts';
 import { watchScrollFade } from './scroll-fade.ts';
 
 const STASH = {
-  hint: 'take',
+  hint: '꺼내기',
 } as const;
 
 export function createStashPanel(parent: HTMLElement, context: HudContext, kind: 'stash' | 'porter' = 'stash'): PanelView {
@@ -26,7 +26,7 @@ export function createStashPanel(parent: HTMLElement, context: HudContext, kind:
   const status = porter ? label('trade-role', '', element) : null;
   if (hire !== null) {
     hire.type = 'button';
-    hire.textContent = 'Hire for 1 hour · ' + context.api.world.content.trade.porter.price + ' gold';
+    hire.textContent = '1시간 고용 · ' + context.api.world.content.trade.porter.price + ' 골드';
     hire.addEventListener('click', (): void => context.api.send({ type: 'trade', action: { type: 'hire_porter' } }));
     label('trade-role', '전리품 필터에서 허용한 장비를 수집합니다.', element);
   }
@@ -53,7 +53,7 @@ export function createStashPanel(parent: HTMLElement, context: HudContext, kind:
       if (status !== null && hire !== null) {
         const active: boolean = world.porterUntil > world.now;
         hire.hidden = active;
-        setText(status, active ? 'On duty · ' + Math.ceil((world.porterUntil - world.now) / 60000) + ' min left' : '대기 중', true);
+        setText(status, active ? '근무 중 · ' + Math.ceil((world.porterUntil - world.now) / 60000) + '분 남음' : '대기 중', true);
       }
       let changed: boolean = false;
       for (const [index, view] of cells.entries()) {

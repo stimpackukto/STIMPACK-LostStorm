@@ -50,28 +50,28 @@ export type ProfileState = 'loading' | ProfileLookup['kind'];
 
 export const PROFILE_PANEL = {
   closeKey: 'Escape',
-  label: 'Player profile',
+  label: '플레이어 프로필',
   blank: '–',
-  noSkills: 'No skills on the bar',
+  noSkills: '등록된 스킬이 없습니다.',
   keepOpenWithin: ['.profile-pick', '.player-menu'],
 } as const;
 
 export const BLANK_PROFILE: CharacterProfile = { name: '', hero: null, level: 0, furthest: '', online: false, stats: { playedMs: 0, kills: 0, bosses: 0, deaths: 0, bestLevel: 0, biggestHit: 0, goldLooted: 0, moments: 0, quests: 0, found: {} }, worn: [], build: null };
 
-const SLOT_NAMES: Readonly<Record<ItemSlot, string>> = { weapon: 'Weapon', head: 'Head', chest: 'Chest', hands: 'Hands', legs: 'Legs', feet: 'Feet', charm: 'Charm' };
+const SLOT_NAMES: Readonly<Record<ItemSlot, string>> = { weapon: '무기', head: '머리', chest: '몸통', hands: '손', legs: '다리', feet: '발', charm: '부적' };
 
 export function stateNote(state: ProfileState, name: string): string {
   switch (state) {
     case 'loading':
-      return `Looking for ${name}…`;
+      return `${name}님 검색 중…`;
     case 'ok':
       return '';
     case 'missing':
-      return `No one is called ${name}.`;
+      return `${name}이라는 플레이어가 없습니다.`;
     case 'unsupported':
-      return 'Profiles are not open on this server yet.';
+      return '이 서버에서는 아직 프로필을 사용할 수 없습니다.';
     case 'failed':
-      return 'The profile is out of reach right now.';
+      return '현재 프로필을 불러올 수 없습니다.';
   }
   return '';
 }
@@ -110,19 +110,19 @@ export function createProfilePanel(deps: ProfilePanelDeps): ProfilePanel {
   const figure: HTMLDivElement = el('div', 'profile-figure', body);
   const turning: FigureView = createFigureView(figure);
   const side: HTMLDivElement = el('div', 'profile-side', body);
-  label('cs-heading', 'Worn', side);
+  label('cs-heading', '장착 장비', side);
   const worn: HTMLDivElement = el('div', 'profile-worn', side);
   const slots: SlotView[] = profileSlots(BLANK_PROFILE, 0).map((entry: ProfileSlot): SlotView => {
     const holder: HTMLDivElement = el('div', 'profile-slot', worn);
-    const cell: ItemCell = createItemCell(context, holder, (): string => (shown === null ? '' : `Worn by ${shown.name}`));
+    const cell: ItemCell = createItemCell(context, holder, (): string => (shown === null ? '' : `${shown.name}님의 장착 장비`));
     label('profile-slot-name', SLOT_NAMES[entry.slot], holder);
     return { slot: entry.slot, cell };
   });
-  label('cs-heading wide', 'Build', side);
+  label('cs-heading wide', '스킬 구성', side);
   const skills: HTMLDivElement = label('profile-skills', PROFILE_PANEL.blank, side);
   const places: HTMLDivElement = label('profile-places', '', side);
 
-  label('cs-heading wide', 'Record', sheet);
+  label('cs-heading wide', '플레이 기록', sheet);
   const recordList: HTMLDivElement = el('div', 'cs-record profile-record', sheet);
   let figures: RecordFigures | null = null;
   const rows: RecordRow[] = recordLines(profileFigures(BLANK_PROFILE)).map((line: RecordLine): RecordRow => {

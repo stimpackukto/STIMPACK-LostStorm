@@ -59,15 +59,15 @@ export interface TableView {
 }
 
 const TABLE_WORDS = {
-  noLevels: 'No level to set out to yet',
-  pickFor: 'Pick one for',
-  nothingHere: 'Nothing to pick on this level',
-  from: 'From level',
-  plain: 'No conditions: an ordinary descent',
-  noLast: 'Nothing set out from here yet',
-  clash: 'Cannot be pinned with',
-  lean: "lean toward this level's gear",
-  lastGone: 'That level cannot be reached',
+  noLevels: '아직 입장 가능한 지역이 없습니다.',
+  pickFor: '다음 조건의 대상을 선택하세요:',
+  nothingHere: '이 지역에서 선택할 대상이 없습니다.',
+  from: '최소 레벨',
+  plain: '추가 조건 없음: 일반 던전',
+  noLast: '아직 이곳에서 출발한 기록이 없습니다.',
+  clash: '동시 선택 불가:',
+  lean: '지역 선호 장비 드롭 가중치',
+  lastGone: '해당 지역에 입장할 수 없습니다.',
 } as const;
 
 function percent(share: number): string {
@@ -77,8 +77,8 @@ function percent(share: number): string {
 function gainsText(reward: RunReward): string | null {
   if (reward.xp === 0 && reward.gold === 0 && reward.items === 0 && reward.rarity === 0) return null;
   const same: boolean = reward.xp === reward.gold && reward.gold === reward.items;
-  const gains: string = same ? `${percent(reward.xp)} experience, gold and items` : `${percent(reward.xp)} experience, ${percent(reward.gold)} gold, ${percent(reward.items)} items`;
-  return reward.rarity > 0 ? `${gains}, ${Math.round(reward.rarity * 100)}% of drops at least magic` : gains;
+  const gains: string = same ? `경험치, 골드 및 아이템 ${percent(reward.xp)}` : `경험치 ${percent(reward.xp)}, 골드 ${percent(reward.gold)}, 아이템 ${percent(reward.items)}`;
+  return reward.rarity > 0 ? `${gains}, 드롭의 ${Math.round(reward.rarity * 100)}%가 마법 등급 이상` : gains;
 }
 
 export function rewardText(reward: RunReward, lean: number = 0): string {
@@ -88,14 +88,14 @@ export function rewardText(reward: RunReward, lean: number = 0): string {
 }
 
 export function dangerText(danger: number): string {
-  return danger <= 0 ? 'No added danger' : `Danger ${percent(danger)}`;
+  return danger <= 0 ? '추가 위험 없음' : `위험도 ${percent(danger)}`;
 }
 
 function rangeText(zone: ZoneDef): string {
   const levels: number[] = zone.packs.map((pack): number => pack.level ?? zone.level);
   const least: number = Math.min(zone.level, ...levels);
   const most: number = Math.max(zone.levelUpTo, ...levels);
-  return least === most ? `Level ${least}` : `Level ${least}–${most}`;
+  return least === most ? `레벨 ${least}` : `레벨 ${least}–${most}`;
 }
 
 function holdsText(kinds: readonly MonsterDef[]): string {
@@ -113,7 +113,7 @@ export function shapedLine(world: World, zoneId: string): string | null {
     const choice: string | null = pickName(world.content, entry.condition.pick, entry.pick);
     return choice === null ? entry.condition.name : `${entry.condition.name}: ${choice}`;
   });
-  return `Shaped · ${names.join(' · ')}`;
+  return `추가 조건 · ${names.join(' · ')}`;
 }
 
 export function firstPick(world: World): TablePick {
@@ -153,10 +153,10 @@ function unready(content: Content, pins: readonly RunPin[]): PinnedCondition | u
 }
 
 function setOutAction(world: World, zone: ZoneDef | null, pins: readonly RunPin[]): TableAction {
-  if (zone === null) return { command: null, label: 'Set out', note: TABLE_WORDS.noLevels, short: false };
+  if (zone === null) return { command: null, label: '출발', note: TABLE_WORDS.noLevels, short: false };
   const price: number = runPrice(world.content, zone, pins);
   const short: boolean = isShort(price, world.player.gold);
-  const label: string = price > 0 ? `Set out · ${price} gold` : 'Set out';
+  const label: string = price > 0 ? `출발 · ${price} 골드` : '출발';
   const waiting: PinnedCondition | undefined = unready(world.content, pins);
   if (waiting !== undefined) return { command: null, label, note: `${TABLE_WORDS.pickFor} ${waiting.condition.name}`, short: false };
   const note: string = short ? goldShortText(price, world.player.gold) : pins.length === 0 ? TABLE_WORDS.plain : '';
@@ -165,14 +165,14 @@ function setOutAction(world: World, zone: ZoneDef | null, pins: readonly RunPin[
 
 function againAction(world: World): TableAction {
   const last: RunSetup | null = world.run.last;
-  if (last === null) return { command: null, label: 'Again', note: TABLE_WORDS.noLast, short: false };
+  if (last === null) return { command: null, label: '다시 입장', note: TABLE_WORDS.noLast, short: false };
   const zone: ZoneDef | undefined = reachedLevels(world).find((entry: ZoneDef): boolean => entry.id === last.zone);
-  if (zone === undefined) return { command: null, label: 'Again', note: TABLE_WORDS.lastGone, short: false };
+  if (zone === undefined) return { command: null, label: '다시 입장', note: TABLE_WORDS.lastGone, short: false };
   const price: number = runPrice(world.content, zone, last.pins);
   const short: boolean = isShort(price, world.player.gold);
   const names: string = pinned(world.content, last.pins).map((entry: PinnedCondition): string => entry.condition.name).join(', ');
   const note: string = short ? goldShortText(price, world.player.gold) : names === '' ? zone.name : `${zone.name}: ${names}`;
-  return { command: short ? null : { type: 'set_out', setup: last }, label: price > 0 ? `Again · ${price} gold` : 'Again', note, short };
+  return { command: short ? null : { type: 'set_out', setup: last }, label: price > 0 ? `다시 입장 · ${price} 골드` : '다시 입장', note, short };
 }
 
 export function tableView(world: World, pick: TablePick): TableView {

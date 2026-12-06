@@ -6,7 +6,7 @@
   "rarities": [
     {
       "id": "common",
-      "name": "Common",
+      "name": "일반",
       "color": "#c9ccd1",
       "weight": 58,
       "affixMin": 0,
@@ -14,7 +14,7 @@
     },
     {
       "id": "magic",
-      "name": "Magic",
+      "name": "마법",
       "color": "#6fa8ff",
       "weight": 29,
       "affixMin": 1,
@@ -22,7 +22,7 @@
     },
     {
       "id": "rare",
-      "name": "Rare",
+      "name": "희귀",
       "color": "#f1d06b",
       "marker": "shaft",
       "weight": 11,
@@ -31,7 +31,7 @@
     },
     {
       "id": "stormtouched",
-      "name": "Legendary",
+      "name": "전설",
       "color": "#ff9a4a",
       "marker": "shaft",
       "weight": 1,
@@ -44,50 +44,50 @@
   "families": [
     {
       "id": "forkweather",
-      "name": "Forkweather"
+      "name": "갈래폭풍"
     },
     {
       "id": "millwheel",
-      "name": "Millwheel"
+      "name": "물레바퀴"
     },
     {
       "id": "quietshot",
-      "name": "Quietshot"
+      "name": "고요한 사격"
     },
     {
       "id": "groundbreaker",
-      "name": "Groundbreaker"
+      "name": "대지분쇄자"
     },
     {
       "id": "rainmaker",
-      "name": "Rainmaker"
+      "name": "비를 부르는 자"
     },
     {
       "id": "mist_treader",
-      "name": "Mist-Treader"
+      "name": "안개걸음"
     },
     {
       "id": "unbroken_wheel",
-      "name": "Unbroken Wheel"
+      "name": "불멸의 수레바퀴"
     },
     {
       "id": "hillfall",
-      "name": "Hillfall"
+      "name": "언덕의 몰락"
     },
     {
       "id": "tumbler",
-      "name": "Tumbler"
+      "name": "회전궁"
     },
     {
       "id": "fencewright",
-      "name": "Fencewright"
+      "name": "울타리 장인"
     }
   ],
   "leaning": true,
   "leans": [
     {
       "id": "hourfall",
-      "name": "Hourfall Caves",
+      "name": "시간낙하 동굴",
       "zones": [
         "under_hall",
         "under_hall_2",
@@ -107,7 +107,7 @@
     },
     {
       "id": "lava",
-      "name": "the Lava Depths",
+      "name": "용암 심층부",
       "zones": [
         "lava_depths",
         "lava_depths_2",
@@ -127,7 +127,7 @@
     },
     {
       "id": "columned_hall",
-      "name": "the Columned Hall",
+      "name": "기둥의 전당",
       "zones": [
         "ledger_hall",
         "ledger_hall_2",
@@ -148,7 +148,7 @@
     },
     {
       "id": "ledger_court",
-      "name": "the Inner Hall",
+      "name": "내부 전당",
       "zones": [
         "ledger_court"
       ],
@@ -162,7 +162,7 @@
   "bases": [
     {
       "id": "rusted_blade",
-      "name": "Rusted Blade",
+      "name": "녹슨 검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -198,7 +198,7 @@
     },
     {
       "id": "worn_crossbow",
-      "name": "Worn Crossbow",
+      "name": "낡은 석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -245,7 +245,7 @@
     },
     {
       "id": "stormsteel_sword",
-      "name": "Stormsteel Sword",
+      "name": "폭풍강 검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -286,7 +286,7 @@
     },
     {
       "id": "hexwood_staff",
-      "name": "Hexwood Staff",
+      "name": "주술목 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -328,7 +328,7 @@
     },
     {
       "id": "hand_crossbow",
-      "name": "Hand Crossbow",
+      "name": "손석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -375,7 +375,7 @@
     },
     {
       "id": "tempest_greatsword",
-      "name": "Tempest Greatsword",
+      "name": "폭풍 대검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "greatsword",
@@ -411,7 +411,7 @@
     },
     {
       "id": "penitent_cowl",
-      "name": "Penitent's Cowl",
+      "name": "참회자의 두건",
       "slot": "head",
       "material": "cloth",
       "icon": "helm",
@@ -443,7 +443,7 @@
     },
     {
       "id": "wayfarer_hood",
-      "name": "Wayfarer's Hood",
+      "name": "나그네의 두건",
       "slot": "head",
       "material": "leather",
       "icon": "helm",
@@ -475,7 +475,7 @@
     },
     {
       "id": "circlet",
-      "name": "Circlet",
+      "name": "머리띠",
       "slot": "head",
       "material": "cloth",
       "icon": "circlet",
@@ -512,7 +512,7 @@
     },
     {
       "id": "lens_mask",
-      "name": "Lens Mask",
+      "name": "렌즈 가면",
       "slot": "head",
       "material": "leather",
       "icon": "mask",
@@ -549,7 +549,7 @@
     },
     {
       "id": "keeper_loupe",
-      "name": "Keeper's Loupe",
+      "name": "수호자의 확대경",
       "slot": "head",
       "material": "cloth",
       "icon": "circlet",
@@ -591,7 +591,7 @@
     },
     {
       "id": "slit_mask",
-      "name": "Slit Mask",
+      "name": "틈새 가면",
       "slot": "head",
       "material": "mail",
       "icon": "mask",
@@ -628,7 +628,7 @@
     },
     {
       "id": "iron_helm",
-      "name": "Iron Helm",
+      "name": "철 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -665,7 +665,7 @@
     },
     {
       "id": "spangenhelm",
-      "name": "Spangenhelm",
+      "name": "스팡겐헬름",
       "slot": "head",
       "material": "mail",
       "icon": "helm",
@@ -697,7 +697,7 @@
     },
     {
       "id": "norman_helm",
-      "name": "Norman Helm",
+      "name": "노르만 투구",
       "slot": "head",
       "material": "mail",
       "icon": "helm",
@@ -729,7 +729,7 @@
     },
     {
       "id": "sallet",
-      "name": "Sallet",
+      "name": "살레트",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -766,7 +766,7 @@
     },
     {
       "id": "barbute",
-      "name": "Barbute",
+      "name": "바르부트",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -803,7 +803,7 @@
     },
     {
       "id": "visored_barbute",
-      "name": "Visored Barbute",
+      "name": "안면 보호 바르부트",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -840,7 +840,7 @@
     },
     {
       "id": "great_helm",
-      "name": "Great Helm",
+      "name": "대형 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -877,7 +877,7 @@
     },
     {
       "id": "visored_bascinet",
-      "name": "Visored Bascinet",
+      "name": "안면 보호 바시넷",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -914,7 +914,7 @@
     },
     {
       "id": "hundsgugel",
-      "name": "Hundsgugel",
+      "name": "훈츠구겔",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -951,7 +951,7 @@
     },
     {
       "id": "gothic_bascinet",
-      "name": "Gothic Bascinet",
+      "name": "고딕 바시넷",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -988,7 +988,7 @@
     },
     {
       "id": "horned_helm",
-      "name": "Horned Helm",
+      "name": "뿔 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -1025,7 +1025,7 @@
     },
     {
       "id": "spiked_war_helm",
-      "name": "Spiked War-Helm",
+      "name": "가시 전투 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -1067,7 +1067,7 @@
     },
     {
       "id": "saltworn_shirt",
-      "name": "Saltworn Shirt",
+      "name": "소금에 닳은 셔츠",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -1100,7 +1100,7 @@
     },
     {
       "id": "penitent_robe",
-      "name": "Penitent's Robe",
+      "name": "참회자의 로브",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -1133,7 +1133,7 @@
     },
     {
       "id": "drowned_leathers",
-      "name": "Drowned Leathers",
+      "name": "물에 잠긴 가죽갑옷",
       "slot": "chest",
       "material": "leather",
       "icon": "armour",
@@ -1166,7 +1166,7 @@
     },
     {
       "id": "ringmail_hauberk",
-      "name": "Ringmail Hauberk",
+      "name": "고리 사슬갑옷",
       "slot": "chest",
       "material": "mail",
       "icon": "armour",
@@ -1199,7 +1199,7 @@
     },
     {
       "id": "squall_plate",
-      "name": "Squall Plate",
+      "name": "돌풍 판금갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -1232,7 +1232,7 @@
     },
     {
       "id": "tanner_gloves",
-      "name": "Tanner's Gloves",
+      "name": "무두장이의 장갑",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -1265,7 +1265,7 @@
     },
     {
       "id": "strapped_bracers",
-      "name": "Strapped Bracers",
+      "name": "끈 달린 팔보호구",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -1298,7 +1298,7 @@
     },
     {
       "id": "marsh_breeches",
-      "name": "Marsh Breeches",
+      "name": "습지 바지",
       "slot": "legs",
       "material": "cloth",
       "icon": "legs",
@@ -1331,7 +1331,7 @@
     },
     {
       "id": "gravedigger_breeches",
-      "name": "Gravedigger's Breeches",
+      "name": "무덤지기의 바지",
       "slot": "legs",
       "material": "leather",
       "icon": "legs",
@@ -1364,7 +1364,7 @@
     },
     {
       "id": "stalker_leggings",
-      "name": "Stalker's Leggings",
+      "name": "추적자의 각반",
       "slot": "legs",
       "material": "leather",
       "icon": "legs",
@@ -1402,7 +1402,7 @@
     },
     {
       "id": "mudcaked_boots",
-      "name": "Mudcaked Boots",
+      "name": "진흙투성이 장화",
       "slot": "feet",
       "material": "cloth",
       "icon": "boots",
@@ -1439,7 +1439,7 @@
     },
     {
       "id": "strider_boots",
-      "name": "Strider's Boots",
+      "name": "활보자의 장화",
       "slot": "feet",
       "material": "leather",
       "icon": "boots",
@@ -1471,7 +1471,7 @@
     },
     {
       "id": "traveller_coat",
-      "name": "Traveller's Coat",
+      "name": "여행자의 외투",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -1504,7 +1504,7 @@
     },
     {
       "id": "traveller_trousers",
-      "name": "Traveller's Trousers",
+      "name": "여행자의 바지",
       "slot": "legs",
       "material": "cloth",
       "icon": "legs",
@@ -1537,7 +1537,7 @@
     },
     {
       "id": "traveller_boots",
-      "name": "Traveller's Boots",
+      "name": "여행자의 장화",
       "slot": "feet",
       "material": "cloth",
       "icon": "boots",
@@ -1569,7 +1569,7 @@
     },
     {
       "id": "gale_charm",
-      "name": "Gale Charm",
+      "name": "질풍 부적",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -1601,7 +1601,7 @@
     },
     {
       "id": "ember_charm",
-      "name": "Ember Charm",
+      "name": "잿불 부적",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -1628,7 +1628,7 @@
     },
     {
       "id": "warden_shortsword",
-      "name": "Warden's Shortsword",
+      "name": "감시자의 단검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -1664,7 +1664,7 @@
     },
     {
       "id": "driftwood_staff",
-      "name": "Driftwood Staff",
+      "name": "유목 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -1706,7 +1706,7 @@
     },
     {
       "id": "woodsman_hatchet",
-      "name": "Woodsman's Hatchet",
+      "name": "나무꾼의 손도끼",
       "slot": "weapon",
       "material": null,
       "weaponKind": "axe",
@@ -1742,7 +1742,7 @@
     },
     {
       "id": "reed_crossbow",
-      "name": "Reed Crossbow",
+      "name": "갈대 석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -1794,7 +1794,7 @@
     },
     {
       "id": "tidecut_sabre",
-      "name": "Tidecut Sabre",
+      "name": "물결가르기 세이버",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -1835,7 +1835,7 @@
     },
     {
       "id": "flanged_mace",
-      "name": "Flanged Mace",
+      "name": "날개 달린 철퇴",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -1876,7 +1876,7 @@
     },
     {
       "id": "keepers_rod",
-      "name": "Keeper's Rod",
+      "name": "수호자의 마법봉",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -1923,7 +1923,7 @@
     },
     {
       "id": "iron_maul",
-      "name": "Iron Maul",
+      "name": "철제 대망치",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -1959,7 +1959,7 @@
     },
     {
       "id": "bearded_axe",
-      "name": "Bearded Axe",
+      "name": "수염 도끼",
       "slot": "weapon",
       "material": null,
       "weaponKind": "axe",
@@ -2000,7 +2000,7 @@
     },
     {
       "id": "riverbreaker",
-      "name": "Riverbreaker",
+      "name": "강줄기 분쇄자",
       "slot": "weapon",
       "material": null,
       "weaponKind": "greatsword",
@@ -2041,7 +2041,7 @@
     },
     {
       "id": "warden_broadsword",
-      "name": "Warden's Broadsword",
+      "name": "감시자의 넓은 검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2082,7 +2082,7 @@
     },
     {
       "id": "warden_arbalest",
-      "name": "Warden's Arbalest",
+      "name": "감시자의 강노",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -2139,7 +2139,7 @@
     },
     {
       "id": "stormcaller_stave",
-      "name": "Stormcaller's Stave",
+      "name": "폭풍술사의 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -2191,7 +2191,7 @@
     },
     {
       "id": "gale_repeater",
-      "name": "Gale Repeater",
+      "name": "질풍 연발 석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -2248,7 +2248,7 @@
     },
     {
       "id": "stormglass_longsword",
-      "name": "Stormglass Longsword",
+      "name": "폭풍유리 장검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2294,7 +2294,7 @@
     },
     {
       "id": "skinning_knife",
-      "name": "Skinning Knife",
+      "name": "무두질 칼",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2340,7 +2340,7 @@
     },
     {
       "id": "quarry_maul",
-      "name": "Quarry Maul",
+      "name": "채석장 대망치",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -2386,7 +2386,7 @@
     },
     {
       "id": "couriers_dirk",
-      "name": "Courier's Dirk",
+      "name": "전령의 단검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2432,7 +2432,7 @@
     },
     {
       "id": "ashwood_stave",
-      "name": "Ashwood Stave",
+      "name": "물푸레나무 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -2484,7 +2484,7 @@
     },
     {
       "id": "fordbreaker",
-      "name": "Fordbreaker",
+      "name": "여울 분쇄자",
       "slot": "weapon",
       "material": null,
       "weaponKind": "greatsword",
@@ -2530,7 +2530,7 @@
     },
     {
       "id": "longwatch_arbalest",
-      "name": "Longwatch Arbalest",
+      "name": "장거리 감시 강노",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -2582,7 +2582,7 @@
     },
     {
       "id": "windcutter",
-      "name": "Windcutter",
+      "name": "바람가르기",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2633,7 +2633,7 @@
     },
     {
       "id": "thunderwood_staff",
-      "name": "Thunderwood Staff",
+      "name": "천둥목 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -2690,7 +2690,7 @@
     },
     {
       "id": "cairn_maul",
-      "name": "Cairn Maul",
+      "name": "돌무덤 대망치",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -2741,7 +2741,7 @@
     },
     {
       "id": "stormlatch_repeater",
-      "name": "Stormlatch Repeater",
+      "name": "폭풍걸쇠 연발 석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -2793,7 +2793,7 @@
     },
     {
       "id": "deepwater_staff",
-      "name": "Deepwater Staff",
+      "name": "심해 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -2850,7 +2850,7 @@
     },
     {
       "id": "gullwing_blade",
-      "name": "Gullwing Blade",
+      "name": "갈매기날 검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2906,7 +2906,7 @@
     },
     {
       "id": "deepcut_sabre",
-      "name": "Deepcut Sabre",
+      "name": "깊은 베기 세이버",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -2957,7 +2957,7 @@
     },
     {
       "id": "hollowpeak_greatsword",
-      "name": "Hollowpeak Greatsword",
+      "name": "공허봉우리 대검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "greatsword",
@@ -3003,7 +3003,7 @@
     },
     {
       "id": "brineheart_staff",
-      "name": "Brineheart Staff",
+      "name": "염수심장 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -3060,7 +3060,7 @@
     },
     {
       "id": "longreach_arbalest",
-      "name": "Longreach Arbalest",
+      "name": "장거리 강노",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -3117,7 +3117,7 @@
     },
     {
       "id": "tidewall_maul",
-      "name": "Tidewall Maul",
+      "name": "파도벽 대망치",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -3168,7 +3168,7 @@
     },
     {
       "id": "ridgecleaver",
-      "name": "Ridgecleaver",
+      "name": "산등성이 절단자",
       "slot": "weapon",
       "material": null,
       "weaponKind": "axe",
@@ -3214,7 +3214,7 @@
     },
     {
       "id": "squallglass_longsword",
-      "name": "Squallglass Longsword",
+      "name": "돌풍유리 장검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -3265,7 +3265,7 @@
     },
     {
       "id": "thunderhead_stave",
-      "name": "Thunderhead Stave",
+      "name": "뇌운 지팡이",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -3322,7 +3322,7 @@
     },
     {
       "id": "galeburst_repeater",
-      "name": "Galeburst Repeater",
+      "name": "질풍폭발 연발 석궁",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -3379,7 +3379,7 @@
     },
     {
       "id": "summit_maul",
-      "name": "Summit Maul",
+      "name": "정상 대망치",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -3430,7 +3430,7 @@
     },
     {
       "id": "last_light_greatsword",
-      "name": "Last-Light Greatsword",
+      "name": "마지막 빛의 대검",
       "slot": "weapon",
       "material": null,
       "weaponKind": "greatsword",
@@ -3481,7 +3481,7 @@
     },
     {
       "id": "stitched_tunic",
-      "name": "Stitched Tunic",
+      "name": "기워 만든 튜닉",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -3514,7 +3514,7 @@
     },
     {
       "id": "warden_jerkin",
-      "name": "Warden's Jerkin",
+      "name": "감시자의 가죽 조끼",
       "slot": "chest",
       "material": "leather",
       "icon": "armour",
@@ -3547,7 +3547,7 @@
     },
     {
       "id": "salvaged_hauberk",
-      "name": "Salvaged Hauberk",
+      "name": "회수한 사슬갑옷",
       "slot": "chest",
       "material": "mail",
       "icon": "armour",
@@ -3580,7 +3580,7 @@
     },
     {
       "id": "stormwarden_plate",
-      "name": "Stormwarden Plate",
+      "name": "폭풍감시자 판금갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -3618,7 +3618,7 @@
     },
     {
       "id": "warden_gloves",
-      "name": "Warden's Gloves",
+      "name": "감시자의 장갑",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -3651,7 +3651,7 @@
     },
     {
       "id": "mailed_gauntlets",
-      "name": "Mailed Gauntlets",
+      "name": "사슬 건틀릿",
       "slot": "hands",
       "material": "mail",
       "icon": "gloves",
@@ -3684,7 +3684,7 @@
     },
     {
       "id": "stitched_trousers",
-      "name": "Stitched Trousers",
+      "name": "기워 만든 바지",
       "slot": "legs",
       "material": "cloth",
       "icon": "legs",
@@ -3717,7 +3717,7 @@
     },
     {
       "id": "warden_breeches",
-      "name": "Warden's Breeches",
+      "name": "감시자의 바지",
       "slot": "legs",
       "material": "leather",
       "icon": "legs",
@@ -3750,7 +3750,7 @@
     },
     {
       "id": "mailed_chausses",
-      "name": "Mailed Chausses",
+      "name": "사슬 각반",
       "slot": "legs",
       "material": "mail",
       "icon": "legs",
@@ -3783,7 +3783,7 @@
     },
     {
       "id": "warden_boots",
-      "name": "Warden's Boots",
+      "name": "감시자의 장화",
       "slot": "feet",
       "material": "leather",
       "icon": "boots",
@@ -3820,7 +3820,7 @@
     },
     {
       "id": "ironshod_boots",
-      "name": "Iron-shod Boots",
+      "name": "철창 장화",
       "slot": "feet",
       "material": "mail",
       "icon": "boots",
@@ -3852,7 +3852,7 @@
     },
     {
       "id": "drover_smock",
-      "name": "Drover's Smock",
+      "name": "목동의 작업복",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -3891,7 +3891,7 @@
     },
     {
       "id": "militia_tunic",
-      "name": "Militia Tunic",
+      "name": "민병대 튜닉",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -3930,7 +3930,7 @@
     },
     {
       "id": "open_jerkin",
-      "name": "Open Jerkin",
+      "name": "열린 가죽 조끼",
       "slot": "chest",
       "material": "leather",
       "icon": "armour",
@@ -3969,7 +3969,7 @@
     },
     {
       "id": "iron_vambraces",
-      "name": "Iron Vambraces",
+      "name": "철제 팔보호구",
       "slot": "hands",
       "material": "plate",
       "icon": "gloves",
@@ -4002,7 +4002,7 @@
     },
     {
       "id": "iron_greaves",
-      "name": "Iron Greaves",
+      "name": "철제 정강이 보호구",
       "slot": "legs",
       "material": "plate",
       "icon": "legs",
@@ -4040,7 +4040,7 @@
     },
     {
       "id": "iron_sabatons",
-      "name": "Iron Sabatons",
+      "name": "철제 판금 신발",
       "slot": "feet",
       "material": "plate",
       "icon": "boots",
@@ -4077,7 +4077,7 @@
     },
     {
       "id": "blackened_plate",
-      "name": "Blackened Plate",
+      "name": "검게 그을린 판금갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -4115,7 +4115,7 @@
     },
     {
       "id": "stormrunner_boots",
-      "name": "Stormrunner Boots",
+      "name": "폭풍질주 장화",
       "slot": "feet",
       "material": "leather",
       "icon": "boots",
@@ -4152,7 +4152,7 @@
     },
     {
       "id": "stormcrest_helm",
-      "name": "Stormcrest Helm",
+      "name": "폭풍문장 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -4194,7 +4194,7 @@
     },
     {
       "id": "squallweave_robe",
-      "name": "Squallweave Robe",
+      "name": "돌풍직조 로브",
       "slot": "chest",
       "material": "cloth",
       "icon": "armour",
@@ -4232,7 +4232,7 @@
     },
     {
       "id": "citadel_plate",
-      "name": "Citadel Plate",
+      "name": "성채 판금갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -4270,7 +4270,7 @@
     },
     {
       "id": "thunderstone_charm",
-      "name": "Thunderstone Charm",
+      "name": "천둥석 부적",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4307,7 +4307,7 @@
     },
     {
       "id": "rampart_vambraces",
-      "name": "Rampart Vambraces",
+      "name": "성벽 팔보호구",
       "slot": "hands",
       "material": "plate",
       "icon": "gloves",
@@ -4345,7 +4345,7 @@
     },
     {
       "id": "seer_circlet",
-      "name": "Seer's Circlet",
+      "name": "예언자의 머리띠",
       "slot": "head",
       "material": "cloth",
       "icon": "circlet",
@@ -4387,7 +4387,7 @@
     },
     {
       "id": "bastion_greaves",
-      "name": "Bastion Greaves",
+      "name": "요새 정강이 보호구",
       "slot": "legs",
       "material": "plate",
       "icon": "legs",
@@ -4425,7 +4425,7 @@
     },
     {
       "id": "hearthstone_charm",
-      "name": "Hearthstone Charm",
+      "name": "화롯돌 부적",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4462,7 +4462,7 @@
     },
     {
       "id": "bastion_sabatons",
-      "name": "Bastion Sabatons",
+      "name": "요새 판금 신발",
       "slot": "feet",
       "material": "plate",
       "icon": "boots",
@@ -4499,7 +4499,7 @@
     },
     {
       "id": "gilded_token",
-      "name": "Gilded Token",
+      "name": "금박 증표",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4531,7 +4531,7 @@
     },
     {
       "id": "tidestone_charm",
-      "name": "Tidestone Charm",
+      "name": "조류석 부적",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4563,7 +4563,7 @@
     },
     {
       "id": "storm_idol",
-      "name": "Storm Idol",
+      "name": "폭풍 우상",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4595,7 +4595,7 @@
     },
     {
       "id": "worn_journal",
-      "name": "Worn Journal",
+      "name": "낡은 일지",
       "slot": null,
       "book": "journal",
       "story": true,
@@ -4609,7 +4609,7 @@
     },
     {
       "id": "folded_hour",
-      "name": "Return Thread",
+      "name": "귀환의 실",
       "slot": null,
       "keepsake": "thread_ring",
       "material": null,
@@ -4629,7 +4629,7 @@
     },
     {
       "id": "wirethread_gloves",
-      "name": "Wirethread Gloves",
+      "name": "철사실 장갑",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -4677,7 +4677,7 @@
     },
     {
       "id": "lantern_of_second_sounds",
-      "name": "Lantern of Second Sounds",
+      "name": "메아리의 등불",
       "slot": "charm",
       "material": null,
       "icon": "charm",
@@ -4725,7 +4725,7 @@
     },
     {
       "id": "crown_of_the_struck_hour",
-      "name": "Crown of the Struck Hour",
+      "name": "멈춘 시간의 왕관",
       "slot": "head",
       "material": "leather",
       "icon": "crown",
@@ -4768,7 +4768,7 @@
     },
     {
       "id": "the_millwheel",
-      "name": "The Millwheel",
+      "name": "물레바퀴",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -4814,7 +4814,7 @@
     },
     {
       "id": "grinders_bracers",
-      "name": "Grinder's Bracers",
+      "name": "분쇄자의 팔보호구",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -4881,7 +4881,7 @@
     },
     {
       "id": "gyre_stitched_breeches",
-      "name": "Gyre-Stitched Breeches",
+      "name": "회오리로 기운 바지",
       "slot": "legs",
       "material": "leather",
       "icon": "legs",
@@ -4944,7 +4944,7 @@
     },
     {
       "id": "quietshot",
-      "name": "Quietshot",
+      "name": "고요한 사격",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -5023,7 +5023,7 @@
     },
     {
       "id": "nightjar_gloves",
-      "name": "Nightjar Gloves",
+      "name": "쏙독새 장갑",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -5093,7 +5093,7 @@
     },
     {
       "id": "longsight_coat",
-      "name": "Longsight Coat",
+      "name": "천리안 외투",
       "slot": "chest",
       "material": "leather",
       "icon": "armour",
@@ -5152,7 +5152,7 @@
     },
     {
       "id": "groundbreaker",
-      "name": "Groundbreaker",
+      "name": "대지분쇄자",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -5231,7 +5231,7 @@
     },
     {
       "id": "bellwether_helm",
-      "name": "Bellwether Helm",
+      "name": "선도자의 투구",
       "slot": "head",
       "material": "plate",
       "icon": "helm",
@@ -5286,7 +5286,7 @@
     },
     {
       "id": "anvilback_hauberk",
-      "name": "Anvilback Hauberk",
+      "name": "모루등 사슬갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -5351,7 +5351,7 @@
     },
     {
       "id": "rainmaker",
-      "name": "Rainmaker",
+      "name": "비를 부르는 자",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -5422,7 +5422,7 @@
     },
     {
       "id": "mist_treader_boots",
-      "name": "Mist-Treader Boots",
+      "name": "안개걸음 장화",
       "slot": "feet",
       "material": "leather",
       "icon": "boots",
@@ -5484,7 +5484,7 @@
     },
     {
       "id": "the_unbroken_wheel",
-      "name": "The Unbroken Wheel",
+      "name": "불멸의 수레바퀴",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blade",
@@ -5552,7 +5552,7 @@
     },
     {
       "id": "millrun_boots",
-      "name": "Millrun Boots",
+      "name": "물레길 장화",
       "slot": "feet",
       "material": "leather",
       "icon": "boots",
@@ -5616,7 +5616,7 @@
     },
     {
       "id": "hillfall",
-      "name": "Hillfall",
+      "name": "언덕의 몰락",
       "slot": "weapon",
       "material": null,
       "weaponKind": "blunt",
@@ -5692,7 +5692,7 @@
     },
     {
       "id": "cairnheart_plate",
-      "name": "Cairnheart Plate",
+      "name": "돌무덤 심장 판금갑옷",
       "slot": "chest",
       "material": "plate",
       "icon": "armour",
@@ -5758,7 +5758,7 @@
     },
     {
       "id": "tumblers_arbalest",
-      "name": "Tumbler's Arbalest",
+      "name": "회전궁의 강노",
       "slot": "weapon",
       "material": null,
       "weaponKind": "crossbow",
@@ -5842,7 +5842,7 @@
     },
     {
       "id": "glassweave_gloves",
-      "name": "Glassweave Gloves",
+      "name": "유리직조 장갑",
       "slot": "hands",
       "material": "leather",
       "icon": "gloves",
@@ -5907,7 +5907,7 @@
     },
     {
       "id": "the_fencewright",
-      "name": "The Fencewright",
+      "name": "울타리 장인",
       "slot": "weapon",
       "material": null,
       "weaponKind": "staff",
@@ -5984,7 +5984,7 @@
     },
     {
       "id": "penmakers_circlet",
-      "name": "Penmaker's Circlet",
+      "name": "우리 제작자의 머리띠",
       "slot": "head",
       "material": "cloth",
       "icon": "circlet",
@@ -6042,7 +6042,7 @@
   "affixes": [
     {
       "id": "honed",
-      "label": "Honed",
+      "label": "연마된",
       "slots": [
         "weapon",
         "hands",
@@ -6056,7 +6056,7 @@
     },
     {
       "id": "ruinous",
-      "label": "Ruinous",
+      "label": "파괴적인",
       "slots": [
         "weapon",
         "hands",
@@ -6071,7 +6071,7 @@
     },
     {
       "id": "quick",
-      "label": "Quick",
+      "label": "재빠른",
       "slots": [
         "weapon",
         "hands",
@@ -6085,7 +6085,7 @@
     },
     {
       "id": "swift",
-      "label": "Swift",
+      "label": "신속한",
       "slots": [
         "weapon",
         "hands",
@@ -6100,7 +6100,7 @@
     },
     {
       "id": "keen",
-      "label": "Keen",
+      "label": "예리한",
       "slots": [
         "weapon",
         "head",
@@ -6114,7 +6114,7 @@
     },
     {
       "id": "hale",
-      "label": "Hale",
+      "label": "건강한",
       "slots": [
         "head",
         "chest",
@@ -6131,7 +6131,7 @@
     },
     {
       "id": "stalwart",
-      "label": "Stalwart",
+      "label": "불굴의",
       "slots": [
         "head",
         "chest",
@@ -6149,7 +6149,7 @@
     },
     {
       "id": "plated",
-      "label": "Plated",
+      "label": "판금의",
       "slots": [
         "head",
         "chest",
@@ -6165,7 +6165,7 @@
     },
     {
       "id": "bastioned",
-      "label": "Bastioned",
+      "label": "요새화된",
       "slots": [
         "head",
         "chest",
@@ -6182,7 +6182,7 @@
     },
     {
       "id": "grounded",
-      "label": "Grounded",
+      "label": "접지된",
       "slots": [
         "head",
         "chest",
@@ -6199,7 +6199,7 @@
     },
     {
       "id": "hearthwarm",
-      "label": "Hearthwarm",
+      "label": "온기의",
       "slots": [
         "head",
         "chest",
@@ -6216,7 +6216,7 @@
     },
     {
       "id": "fleet",
-      "label": "Fleet",
+      "label": "민첩한",
       "slots": [
         "legs",
         "feet"
@@ -6229,7 +6229,7 @@
     },
     {
       "id": "brimming",
-      "label": "Brimming",
+      "label": "충만한",
       "slots": [
         "weapon",
         "head",
@@ -6244,7 +6244,7 @@
     },
     {
       "id": "mending",
-      "label": "Mending",
+      "label": "회복의",
       "slots": [
         "head",
         "chest",
@@ -6259,7 +6259,7 @@
     },
     {
       "id": "clear",
-      "label": "Clear",
+      "label": "맑은",
       "slots": [
         "weapon",
         "head",
@@ -6274,7 +6274,7 @@
     },
     {
       "id": "cruel",
-      "label": "Cruel",
+      "label": "잔혹한",
       "slots": [
         "weapon",
         "hands",
@@ -6288,7 +6288,7 @@
     },
     {
       "id": "deadly",
-      "label": "Deadly",
+      "label": "치명적인",
       "slots": [
         "weapon",
         "hands",
@@ -6303,7 +6303,7 @@
     },
     {
       "id": "sturdy",
-      "label": "Sturdy",
+      "label": "견고한",
       "slots": [
         "chest",
         "hands",
@@ -6318,7 +6318,7 @@
     },
     {
       "id": "jagged",
-      "label": "Jagged",
+      "label": "날카로운",
       "slots": [
         "weapon"
       ],
@@ -6330,7 +6330,7 @@
     },
     {
       "id": "serrated",
-      "label": "Serrated",
+      "label": "톱니의",
       "slots": [
         "weapon"
       ],
@@ -6343,7 +6343,7 @@
     },
     {
       "id": "vital",
-      "label": "Vital",
+      "label": "생명의",
       "slots": [
         "chest",
         "legs",
@@ -6357,7 +6357,7 @@
     },
     {
       "id": "thriving",
-      "label": "Thriving",
+      "label": "번성하는",
       "slots": [
         "chest",
         "legs",

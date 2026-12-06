@@ -112,7 +112,7 @@
   "surge": null,
   "exits": [
     {"id":"up","x":46.5,"z":106.5,"radius":2.2,"to":"sluice_yard","toExit":"down","arrival":{"x":46.5,"z":100.5},"requires":[]},
-    {"id":"down","x":46.5,"z":10.5,"radius":2.2,"to":"crossing_works","toExit":"up","arrival":{"x":46.5,"z":16.5},"requires":[{"type":"flag","flag":"vault_seen","is":"seen"}],"lockedHint":"Check the shutters in the vault"}
+    {"id":"down","x":46.5,"z":10.5,"radius":2.2,"to":"crossing_works","toExit":"up","arrival":{"x":46.5,"z":16.5},"requires":[{"type":"flag","flag":"vault_seen","is":"seen"}],"lockedHint":"수용소의 차단문을 확인하세요."}
   ],
   "checkpoints": [],
   "waypoint": {"x":47,"z":92,"radius":1.8,"marker":"waypoint_columns"},

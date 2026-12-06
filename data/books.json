@@ -1,15 +1,15 @@
 [
   {
     "id": "journal",
-    "title": "A worn journal",
+    "title": "낡은 일지",
     "pages": [
       {
         "id": "do_not",
         "lines": [
-          "Do not."
+          "그러지 마라."
         ],
-        "address": "For {name}.",
-        "unnamed": "For you.",
+        "address": "{name}에게.",
+        "unnamed": "당신에게.",
         "voice": "journal_do_not",
         "when": [],
         "sets": {

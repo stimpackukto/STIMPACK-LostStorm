@@ -136,7 +136,7 @@ export function createTargetBar(root: HTMLElement): TargetBar {
         shownSummary = current.said;
         showPhrases(summary, current.parts, sizes);
       }
-      setText(level, `Level ${target.level}`, false);
+      setText(level, `레벨 ${target.level}`, false);
       const ratio: number = Math.round(clamp01(target.life / target.maxLife) / TARGET_BAR.step) * TARGET_BAR.step;
       if (ratio === shownRatio) return;
       shownRatio = ratio;

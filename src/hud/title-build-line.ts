@@ -25,7 +25,7 @@ function mountLine(host: HTMLElement, text: string, onDismiss: () => void): HTML
   label('title-build-text', text, line);
   const dismiss: HTMLButtonElement = el('button', 'title-build-dismiss', line);
   dismiss.type = 'button';
-  dismiss.setAttribute('aria-label', 'Dismiss shared build');
+  dismiss.setAttribute('aria-label', '공유 빌드 안내 닫기');
   dismiss.textContent = '×';
   dismiss.addEventListener('click', (event: MouseEvent): void => {
     event.stopPropagation();

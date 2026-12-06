@@ -198,20 +198,20 @@ function namedAction(target: ObjectiveTarget): string {
   let line: string;
   switch (target.kind) {
     case 'person':
-      line = `Talk to ${name}`;
+      line = `${name}와 대화하기`;
       break;
     case 'monster':
-      line = `Defeat ${name}`;
+      line = `${name} 처치하기`;
       break;
     case 'spot':
-      line = target.objective.type === 'defeat' ? `Find ${name}` : `Go to ${name}`;
+      line = target.objective.type === 'defeat' ? `${name} 찾기` : `${name}으로 이동하기`;
       break;
     case 'exit':
-      line = `Go to ${name}`;
+      line = `${name}으로 이동하기`;
       break;
     case 'moment':
-      line = target.phase === 'awake' ? 'Defeat the echoes' : 'Watch where the lightning strikes';
-      if (target.phase === 'dormant') line = target.settling ? 'Hold at the center until the echoes wake' : 'Move to the center of the circle to wake the echoes';
+      line = target.phase === 'awake' ? '메아리 처치하기' : '번개가 내리치는 위치를 주시하세요.';
+      if (target.phase === 'dormant') line = target.settling ? '메아리가 깨어날 때까지 중앙에서 기다리세요.' : '메아리를 깨우려면 원의 중앙으로 이동하세요.';
       break;
   }
   return line;
@@ -227,9 +227,9 @@ export function nextAction(target: ObjectiveTarget | null, written: string): str
 
 export function momentEntryCue(target: ObjectiveTarget | null): string | null {
   if (target?.kind !== 'moment') return null;
-  if (target.phase === 'mark') return 'Lightning incoming';
+  if (target.phase === 'mark') return '번개가 곧 내리칩니다.';
   if (target.phase !== 'dormant') return null;
-  return target.settling ? 'Hold at the center' : 'Move to the center';
+  return target.settling ? '중앙에서 기다리세요.' : '중앙으로 이동하세요.';
 }
 
 export function writtenLine(world: World, objective: ObjectiveDef): string {

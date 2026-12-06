@@ -2,7 +2,7 @@ import type { VoicesSetting } from '../hideout/voices-setting.ts';
 import { el, label } from './dom.ts';
 
 export const VOICES_SWITCH = {
-  text: 'Players’ voices',
+  text: '플레이어 음성',
 } as const;
 
 export function mountVoicesSwitch(parent: HTMLElement, setting: VoicesSetting): void {

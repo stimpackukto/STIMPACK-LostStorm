@@ -32,11 +32,11 @@ export interface CharacterCreator {
   setBusy(busy: boolean): void;
 }
 
-const FRAMES: readonly FrameOption[] = [{ value: 'man', label: 'Man' }, { value: 'woman', label: 'Woman' }];
+const FRAMES: readonly FrameOption[] = [{ value: 'man', label: '남성' }, { value: 'woman', label: '여성' }];
 const PALETTES: readonly Palette[] = [
-  { key: 'skinTone', label: 'Skin tone', swatches: SKIN_SWATCHES },
-  { key: 'hairColor', label: 'Hair color', swatches: HAIR_SWATCHES },
-  { key: 'eyeColor', label: 'Eye color', swatches: EYE_SWATCHES },
+  { key: 'skinTone', label: '피부색', swatches: SKIN_SWATCHES },
+  { key: 'hairColor', label: '머리 색상', swatches: HAIR_SWATCHES },
+  { key: 'eyeColor', label: '눈 색상', swatches: EYE_SWATCHES },
 ];
 
 function field(parent: HTMLElement, title: string, className: string): HTMLFieldSetElement {
@@ -99,10 +99,10 @@ export function createCharacterCreator(parent: HTMLElement, preview: (draft: Cre
   root.hidden = true;
   const heading: HTMLHeadingElement = el('h3', 'creator-heading', root);
   heading.id = 'creator-heading';
-  heading.textContent = 'Appearance';
+  heading.textContent = '외형 설정';
   root.setAttribute('aria-labelledby', heading.id);
   const controls: HTMLFieldSetElement = el('fieldset', 'creator-controls', root);
-  const bodies: HTMLFieldSetElement = field(controls, 'Body', 'creator-bodies');
+  const bodies: HTMLFieldSetElement = field(controls, '체형', 'creator-bodies');
   const frameOptions: HTMLDivElement = el('div', 'creator-frames', bodies);
   const frameInputs: ReadonlyMap<CreatorFrame, HTMLInputElement> = new Map<CreatorFrame, HTMLInputElement>(FRAMES.map((option: FrameOption): [CreatorFrame, HTMLInputElement] => {
     const label: HTMLLabelElement = el('label', 'creator-frame', frameOptions);
@@ -118,7 +118,7 @@ export function createCharacterCreator(parent: HTMLElement, preview: (draft: Cre
   const buildHead: HTMLDivElement = el('div', 'creator-build-head', build);
   const buildLabel: HTMLLabelElement = el('label', 'creator-label', buildHead);
   buildLabel.htmlFor = 'creator-physique';
-  buildLabel.textContent = 'Physique';
+  buildLabel.textContent = '체격';
   const value: HTMLOutputElement = el('output', 'creator-physique-value', buildHead);
   value.htmlFor.value = buildLabel.htmlFor;
   value.setAttribute('aria-hidden', 'true');
@@ -131,14 +131,14 @@ export function createCharacterCreator(parent: HTMLElement, preview: (draft: Cre
   range.addEventListener('input', (): void => changeAppearance({ physique: range.valueAsNumber }));
   const scale: HTMLDivElement = el('div', 'creator-scale', build);
   scale.setAttribute('aria-hidden', 'true');
-  el('span', '', scale).textContent = 'Lean';
-  el('span', '', scale).textContent = 'Fuller';
+  el('span', '', scale).textContent = '날씬함';
+  el('span', '', scale).textContent = '건장함';
 
-  const styles: HTMLFieldSetElement = field(controls, 'Hairstyle', 'creator-styles');
+  const styles: HTMLFieldSetElement = field(controls, '헤어스타일', 'creator-styles');
   const hairStyle: HTMLSpanElement = styleStepper(styles, 'hairstyle', (change: -1 | 1): void => {
     if (draft !== null) changeAppearance({ hairStyle: nextStyle(draft.appearance.hairStyle, change, CREATOR_HAIR[draft.frame]) });
   });
-  const beards: HTMLFieldSetElement = field(controls, 'Beard', 'creator-beards');
+  const beards: HTMLFieldSetElement = field(controls, '수염', 'creator-beards');
   const beardStyle: HTMLSpanElement = styleStepper(beards, 'beard', (change: -1 | 1): void => {
     if (draft?.frame === 'man') changeAppearance({ beardStyle: nextStyle(draft.appearance.beardStyle ?? 0, change, CREATOR_BEARD) });
   });
@@ -151,12 +151,12 @@ export function createCharacterCreator(parent: HTMLElement, preview: (draft: Cre
     range.value = String(current.appearance.physique);
     setVar(range, '--creator-physique', `${current.appearance.physique}%`);
     const neutral: boolean = current.appearance.physique === DEFAULT_APPEARANCE.physique;
-    value.value = neutral ? 'Neutral' : range.value;
-    const direction: string = current.appearance.physique < DEFAULT_APPEARANCE.physique ? 'Lean' : 'Fuller';
-    range.setAttribute('aria-valuetext', neutral ? `Neutral, ${range.value}` : `${direction}, ${range.value}`);
-    setText(hairStyle, CREATOR_HAIR[current.frame][current.appearance.hairStyle - 1]?.label ?? 'Original', hairStyle.textContent !== '');
+    value.value = neutral ? '보통' : range.value;
+    const direction: string = current.appearance.physique < DEFAULT_APPEARANCE.physique ? '날씬함' : '건장함';
+    range.setAttribute('aria-valuetext', neutral ? `보통, ${range.value}` : `${direction}, ${range.value}`);
+    setText(hairStyle, CREATOR_HAIR[current.frame][current.appearance.hairStyle - 1]?.label ?? '기본', hairStyle.textContent !== '');
     beards.hidden = current.frame !== 'man';
-    setText(beardStyle, CREATOR_BEARD[(current.appearance.beardStyle ?? 0) - 1]?.label ?? 'Clean Shaven', beardStyle.textContent !== '');
+    setText(beardStyle, CREATOR_BEARD[(current.appearance.beardStyle ?? 0) - 1]?.label ?? '면도한 얼굴', beardStyle.textContent !== '');
     for (const group of swatches) {
       group.inputs.forEach((input: HTMLInputElement, index: number): void => { input.checked = current.appearance[group.key] === index; });
     }

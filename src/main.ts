@@ -194,7 +194,7 @@ async function start(): Promise<void> {
   const serverUrl: string | undefined = watchAsked === null ? import.meta.env.VITE_SERVER_URL : undefined;
   const { canvas, title, status, enter, reset, vignette, statusLine, placeLine, mobile, overlayManager, launch }: TitleBoot = bootTitle({ lines: titleLines, serverUrl, build: import.meta.env.VITE_BUILD_ID, inPlay: (): boolean => playing });
   const hurtVignette: HurtVignette = createHurtVignette(vignette);
-  statusLine.show('Loading…');
+  statusLine.show('불러오는 중…');
   const portalSdk: Promise<PortalSdk> = startPortalSdk();
   const unsupported: string | null = unsupportedReason(probeBrowser(window, Array.prototype));
   if (unsupported !== null) throw new UnsupportedBrowser(unsupported);
@@ -392,7 +392,7 @@ async function start(): Promise<void> {
     markPlaying(document.body, false);
     quietBeds();
     releaseHeld();
-    enter.textContent = 'Continue';
+    enter.textContent = '계속하기';
     titleBar.current = world.player.bar;
     drawTitleKeys();
     return lobbyFlow;
@@ -484,10 +484,10 @@ async function start(): Promise<void> {
     failed = true;
     playing = false;
     markPlaying(document.body, false);
-    statusLine.show(error instanceof Error ? `${world.zone.name} could not be built: ${error.message}` : `${world.zone.name} could not be built.`);
+    statusLine.show(error instanceof Error ? `${world.zone.name} 지역을 구성하지 못했습니다: ${error.message}` : `${world.zone.name} 지역을 구성하지 못했습니다.`);
     status.classList.remove('quiet');
     placeLine.show(world.zone.name);
-    enter.textContent = 'Reload';
+    enter.textContent = '새로고침';
     reset.hidden = true;
     ladder?.setPlaying(false);
     title.classList.remove('gone');
@@ -649,7 +649,7 @@ async function start(): Promise<void> {
   if (mobile.quality.tier.backgroundInPlay) {
     window.setTimeout((): void => whenIdle((): void => void loadTheRest().catch((error: unknown): void => warnInConsole(`Loading the remaining characters failed: ${String(error)}`))), GAME.titleArrivalMs);
   }
-  enter.textContent = save === null ? 'Enter' : 'Continue';
+  enter.textContent = save === null ? '입장' : '계속하기';
   reset.hidden = true;
   title.classList.add('ready');
   portal.ready();
@@ -668,7 +668,7 @@ async function start(): Promise<void> {
   };
   wireTitleKeys(title, enter);
   wireHudAway(document.body, element('hud', HTMLDivElement));
-  const switcher = createCharacterSwitch({ content, world, backend, store: createBrowserStore(), pick, queue, titleBar, rereads: [resetCreator, drawTitleKeys, (): void => launch.rereadPlayed(), (): void => hud.rereadCharacter(), (): void => opening.rereadCharacter(), (): void => minter?.forget(), (): void => keep?.rereadLevel(), wantCarried, (): void => void lobby?.feed.refresh(true)], forget: (known: boolean): void => { entered = known; heroName = null; dirty = false; urgent = false; enter.textContent = known ? 'Continue' : 'Enter'; figureGauge = createFigureGauge(figureJoints(content.rigs.get(heroRig(content, world.player.hero))?.bodyParts ?? {})); }, dress: (hero: string): Promise<void> => loadNeeds(loader, content, dresser, library, needsFor(world.player.equipped, hero, world.player.appearance), loadGate), rebuild: (): Promise<BuiltZone> => showZone([]) });
+  const switcher = createCharacterSwitch({ content, world, backend, store: createBrowserStore(), pick, queue, titleBar, rereads: [resetCreator, drawTitleKeys, (): void => launch.rereadPlayed(), (): void => hud.rereadCharacter(), (): void => opening.rereadCharacter(), (): void => minter?.forget(), (): void => keep?.rereadLevel(), wantCarried, (): void => void lobby?.feed.refresh(true)], forget: (known: boolean): void => { entered = known; heroName = null; dirty = false; urgent = false; enter.textContent = known ? '계속하기' : '입장'; figureGauge = createFigureGauge(figureJoints(content.rigs.get(heroRig(content, world.player.hero))?.bodyParts ?? {})); }, dress: (hero: string): Promise<void> => loadNeeds(loader, content, dresser, library, needsFor(world.player.equipped, hero, world.player.appearance), loadGate), rebuild: (): Promise<BuiltZone> => showZone([]) });
   const startOver = wireStartOver({ reset, enter, watching: watching !== null, prepare: (): void => {
     dirty = false;
     createHintStore(createBrowserStore()).clear();

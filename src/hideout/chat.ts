@@ -9,19 +9,19 @@ import { CHAT_COMMAND, nameKey } from './chat-command.ts';
 export const CHAT = { keep: 120, names: 200 } as const;
 
 export const CHAT_DAYS = {
-  today: 'Today',
-  yesterday: 'Yesterday',
-  months: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'],
+  today: '오늘',
+  yesterday: '어제',
+  months: ['1월', '2월', '3월', '4월', '5월', '6월', '7월', '8월', '9월', '10월', '11월', '12월'],
 } as const;
 
 export const CHAT_WORDS = {
-  general: 'General',
-  party: 'Party',
-  hint: 'Whisper with /dm name, reply with /r, back to General with /g.',
+  general: '전체',
+  party: '파티',
+  hint: '귓속말: /dm 이름, 답장: /r, 전체 채팅: /g.',
   help: '/dm name message whispers to one player. /r message answers the last whisper. /g goes back to General. /invite Wayfarer asks him along on a Descent. /invite name asks a player into your party, /p message speaks to it, /leave leaves it. The leader can /kick name and /lead name. In a whisper, put a name with spaces in quotes.',
-  noWhispers: 'Whispers are not available yet.',
-  noReply: 'No one has whispered to you yet.',
-  noParty: 'You are not in a party. Ask someone in with /invite name.',
+  noWhispers: '아직 귓속말을 사용할 수 없습니다.',
+  noReply: '아직 받은 귓속말이 없습니다.',
+  noParty: '참여 중인 파티가 없습니다. /invite 이름으로 초대하세요.',
 } as const;
 
 export type NoteKind = 'plain' | 'name' | 'hint';
@@ -72,19 +72,19 @@ export interface ChatStep {
 }
 
 const REFUSAL_TEXT: Readonly<Record<ChatRefusal, string>> = {
-  slow_down: 'Too fast. Wait a moment.',
-  blocked: 'That line was not sent.',
-  name_needed: 'Choose a name to speak.',
-  bad_text: 'That line cannot be sent.',
+  slow_down: '요청이 너무 빠릅니다. 잠시 후 다시 시도하세요.',
+  blocked: '메시지가 전송되지 않았습니다.',
+  name_needed: '채팅하려면 이름을 정하세요.',
+  bad_text: '메시지를 보낼 수 없습니다.',
 };
 
 const REPORT_TEXT: Readonly<Record<ReportResult, string>> = {
-  reported: 'Reported. Thank you.',
-  gone: 'That line is gone.',
-  own: 'That is your own line.',
-  slow: 'Too many reports. Try again later.',
-  unsupported: 'Reports are not available here.',
-  failed: 'The report could not be sent.',
+  reported: '신고가 접수되었습니다. 감사합니다.',
+  gone: '해당 메시지가 사라졌습니다.',
+  own: '본인이 보낸 메시지입니다.',
+  slow: '신고 횟수가 너무 많습니다. 나중에 다시 시도하세요.',
+  unsupported: '이곳에서는 신고 기능을 사용할 수 없습니다.',
+  failed: '신고를 전송하지 못했습니다.',
 };
 
 export function refusalText(reason: ChatRefusal): string {
@@ -94,23 +94,23 @@ export function refusalText(reason: ChatRefusal): string {
 export function unsentText(reason: WhisperRefusal, to: string): string {
   switch (reason) {
     case 'no_such_player':
-      return `No one is called ${to}. Put a name with spaces in quotes: /dm "Ash Walker" hello`;
+      return `${to}이라는 플레이어가 없습니다. 공백이 있는 이름은 따옴표로 감싸세요: /dm "Ash Walker" 안녕하세요`;
     case 'offline':
-      return `${to} is not online.`;
+      return `${to}님은 접속 중이 아닙니다.`;
     case 'ignored':
-      return `${to} is not taking your whispers.`;
+      return `${to}님은 귓속말을 받지 않습니다.`;
     case 'self':
-      return 'That is you.';
+      return '본인입니다.';
     case 'slow_down':
-      return 'Too fast. Wait a moment.';
+      return '요청이 너무 빠릅니다. 잠시 후 다시 시도하세요.';
     case 'blocked':
-      return 'That whisper was not sent.';
+      return '귓속말이 전송되지 않았습니다.';
     case 'bad_text':
-      return 'That whisper cannot be sent.';
+      return '귓속말을 보낼 수 없습니다.';
     case 'name_needed':
-      return 'Choose a name to whisper.';
+      return '귓속말할 상대를 선택하세요.';
   }
-  return 'That whisper was not sent.';
+  return '귓속말이 전송되지 않았습니다.';
 }
 
 export function reportText(result: ReportResult): string {
@@ -120,32 +120,32 @@ export function reportText(result: ReportResult): string {
 export function friendText(result: FriendResult, name: string): string {
   switch (result.kind) {
     case 'ok':
-      return result.state === 'friends' ? `You and ${name} are friends.` : `Friend request sent to ${name}.`;
+      return result.state === 'friends' ? `${name}님과 친구가 되었습니다.` : `${name}님에게 친구 요청을 보냈습니다.`;
     case 'unsupported':
-      return 'Friends are not available here.';
+      return '이곳에서는 친구 기능을 사용할 수 없습니다.';
     case 'failed':
-      return 'The request could not be sent.';
+      return '요청을 보내지 못했습니다.';
     case 'refused':
       switch (result.reason) {
         case 'name_needed':
-          return 'Choose a name first.';
+          return '먼저 이름을 선택하세요.';
         case 'own_name':
-          return 'That is you.';
+          return '본인입니다.';
         case 'no_such_character':
-          return `No one is called ${name}.`;
+          return `${name}이라는 플레이어가 없습니다.`;
         case 'friend_limit':
-          return 'Your friends list is full.';
+          return '친구 목록이 가득 찼습니다.';
         case 'no_such_request':
-          return `${name} has no request waiting.`;
+          return `${name}님의 대기 중인 요청이 없습니다.`;
       }
   }
-  return 'The request could not be sent.';
+  return '요청을 보내지 못했습니다.';
 }
 
 export function renameText(result: NameResult): string {
   switch (result.kind) {
     case 'ok':
-      return `You are ${result.name} now. Say it again.`;
+      return `이제 이름은 ${result.name}입니다. 메시지를 다시 보내세요.`;
     case 'invalid':
       return NAME_MESSAGES[result.reason];
     case 'limited':
@@ -185,8 +185,8 @@ export function dayLabel(at: number, now: number): string {
   if (sameDay(day, today)) return CHAT_DAYS.today;
   const before: Date = new Date(today.year, today.month, today.date - 1);
   if (sameDay(day, dayOf(before.getTime()))) return CHAT_DAYS.yesterday;
-  const named: string = `${String(day.date)} ${CHAT_DAYS.months[day.month] ?? ''}`;
-  return day.year === today.year ? named : `${named} ${String(day.year)}`;
+  const named: string = `${CHAT_DAYS.months[day.month] ?? ''} ${String(day.date)}일`;
+  return day.year === today.year ? named : `${String(day.year)}년 ${named}`;
 }
 
 export function dayDivider(previous: string | null, at: string | null, now: number): string | null {
@@ -198,21 +198,21 @@ export function dayDivider(previous: string | null, at: string | null, now: numb
 }
 
 export function readers(state: ChatState): string {
-  if (state.target.kind === 'whisper') return `Only you and ${state.target.name} read this.`;
-  if (state.target.kind === 'party') return 'Only your party reads this.';
-  return state.scope === 'hideout' ? 'Everyone in the Hideout reads this.' : 'Everyone online reads this.';
+  if (state.target.kind === 'whisper') return `본인과 ${state.target.name}님에게만 표시됩니다.`;
+  if (state.target.kind === 'party') return '파티원에게만 표시됩니다.';
+  return state.scope === 'hideout' ? '은신처의 모든 플레이어에게 표시됩니다.' : '접속 중인 모든 플레이어에게 표시됩니다.';
 }
 
 export function destination(aim: ChatTarget): string {
   switch (aim.kind) {
     case 'whisper':
-      return `To ${aim.name}`;
+      return `${aim.name}님에게`;
     case 'party':
-      return `To ${CHAT_WORDS.party}`;
+      return `${CHAT_WORDS.party} 채팅`;
     case 'general':
-      return `To ${CHAT_WORDS.general}`;
+      return `${CHAT_WORDS.general} 채팅`;
   }
-  return `To ${CHAT_WORDS.general}`;
+  return `${CHAT_WORDS.general} 채팅`;
 }
 
 export function isResidentName(name: string, line: ChatLine | null, known: ReadonlySet<string>): boolean {
@@ -338,7 +338,7 @@ function toParty(state: ChatState, text: string | null): ChatStep {
 function noNameText(typed: string): string {
   const word: string = typed.slice(CHAT_COMMAND.prefix.length);
   const whispers: boolean = CHAT_COMMAND.whisper.some((known: string): boolean => known === word);
-  return whispers ? `Name a player: ${typed} name message` : `Name a player: ${typed} name`;
+  return whispers ? `플레이어 이름을 입력하세요: ${typed} 이름 메시지` : `플레이어 이름을 입력하세요: ${typed} 이름`;
 }
 
 function whisperTo(state: ChatState, name: string, text: string | null): ChatStep {
@@ -379,7 +379,7 @@ export function command(state: ChatState, parsed: ChatCommand): ChatStep {
     case 'no_name':
       return { state: addNote(state, noNameText(parsed.command)), action: { kind: 'none' }, keepOpen: false };
     case 'unknown':
-      return { state: addNote(state, `${parsed.command} is not a command. Try /dm name, /r, /g, /invite name or /p.`), action: { kind: 'none' }, keepOpen: false };
+      return { state: addNote(state, `${parsed.command}은 지원하지 않는 명령어입니다. /dm 이름, /r, /g, /invite 이름 또는 /p를 사용하세요.`), action: { kind: 'none' }, keepOpen: false };
   }
   return { state, action: { kind: 'none' }, keepOpen: false };
 }

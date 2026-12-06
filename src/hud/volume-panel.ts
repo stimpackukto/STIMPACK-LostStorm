@@ -7,14 +7,14 @@ const VOLUME = {
   step: 0.01,
   percent: 100,
   svgNamespace: 'http://www.w3.org/2000/svg',
-  troubleText: 'Sound files could not be loaded',
+  troubleText: '음원 파일을 불러오지 못했습니다',
 } as const;
 
 const LABELS: Readonly<Record<AudioCategory, string>> = {
-  master: 'Master',
-  effects: 'Effects',
-  voice: 'Voice',
-  ambience: 'Ambience',
+  master: '전체 음량',
+  effects: '효과음',
+  voice: '음성',
+  ambience: '환경음',
 };
 
 const SPEAKER: string =
@@ -38,7 +38,7 @@ function sliderRow(parent: HTMLElement, category: AudioCategory, controls: Audio
   input.min = '0';
   input.max = '1';
   input.step = String(VOLUME.step);
-  input.setAttribute('aria-label', `${LABELS[category]} volume`);
+  input.setAttribute('aria-label', `${LABELS[category]} 조절`);
   const value: HTMLDivElement = label('volume-value', '', row);
   input.addEventListener('input', (): void => {
     controls.setVolume(category, input.valueAsNumber);
@@ -48,11 +48,11 @@ function sliderRow(parent: HTMLElement, category: AudioCategory, controls: Audio
 
 export function mountVolumeSliders(parent: HTMLElement, controls: AudioControls, health: LoadHealth): void {
   const head: HTMLDivElement = el('div', 'volume-head', parent);
-  label('volume-mute-label', 'Mute all sound', head);
+  label('volume-mute-label', '전체 음소거', head);
   const mute: HTMLButtonElement = el('button', 'set-switch', head);
   mute.type = 'button';
   mute.setAttribute('role', 'switch');
-  mute.setAttribute('aria-label', 'Mute all sound');
+  mute.setAttribute('aria-label', '전체 음소거');
   el('span', 'set-switch-knob', mute);
   const trouble: HTMLDivElement = label('volume-trouble', VOLUME.troubleText, parent);
   const showTrouble = (failing: boolean): void => {
@@ -82,7 +82,7 @@ export function createVolumeButton(parent: HTMLElement, controls: AudioControls,
   const element: HTMLDivElement = el('div', 'hud-volume-wrap', parent);
   const button: HTMLButtonElement = el('button', 'hud-menu-btn hud-volume-btn', element);
   button.type = 'button';
-  button.setAttribute('aria-label', 'Sound settings');
+  button.setAttribute('aria-label', '사운드 설정');
   button.innerHTML = SPEAKER;
   track(button);
   controls.subscribe((settings: AudioSettings): void => {

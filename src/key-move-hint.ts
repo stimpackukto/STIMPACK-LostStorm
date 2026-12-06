@@ -6,7 +6,7 @@ export const KEY_MOVE_HINT = {
   clicks: 2,
   windowSeconds: 4,
   quietSeconds: 60,
-  text: 'Keys move the hero · Settings → Controls → Movement',
+  text: '이동 키로 캐릭터를 움직이세요 · 설정 → 조작 → 이동',
 } as const;
 
 export interface KeyMoveHintState {

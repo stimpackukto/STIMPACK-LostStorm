@@ -37,7 +37,7 @@
       "id": "act_1",
       "title": "제1막",
       "name": "",
-      "end": {"when": [{"type": "flag", "flag": "reeve_freed"}], "line": "That was one count. There will be another."},
+      "end": {"when": [{"type": "flag", "flag": "reeve_freed"}], "line": "한 차례가 끝났다. 또다시 찾아올 것이다."},
       "atlas": {
         "width": 1600,
         "height": 1000,
@@ -488,7 +488,7 @@
       "id": "act_2",
       "title": "제2막",
       "name": "",
-      "end": {"when": [{"type": "flag", "flag": "seeker_defeated"}], "line": "Something looked for you across every gap. It has stopped looking, for now."},
+      "end": {"when": [{"type": "flag", "flag": "seeker_defeated"}], "line": "무언가가 모든 틈새를 넘어 너를 찾아다녔다. 지금은 그 추적을 멈추었다."},
       "atlas": {
         "width": 1600,
         "height": 1000,
@@ -548,7 +548,7 @@
       "id": "act_3",
       "title": "제3막",
       "name": "공동의 문턱",
-      "end": {"when":[{"type":"flag","flag":"threshold_choice"}],"line":"The lamps are lit on the other side."},
+      "end": {"when":[{"type":"flag","flag":"threshold_choice"}],"line":"건너편에 등불이 켜져 있다."},
       "atlas": {
         "width": 1280,
         "height": 800,

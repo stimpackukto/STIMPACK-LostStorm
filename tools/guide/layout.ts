@@ -30,13 +30,13 @@ function navLink(entry: NavEntry, current: string): string {
 }
 
 export function frame(page: PageFrame): string {
-  const next: string = page.next === null ? '' : `<nav class="next" aria-label="Next page"><a href="${esc(page.next.href)}"><span>Next</span>${esc(page.next.label)}</a></nav>`;
+  const next: string = page.next === null ? '' : `<nav class="next" aria-label="다음 페이지"><a href="${esc(page.next.href)}"><span>다음</span>${esc(page.next.label)}</a></nav>`;
   return `<header class="bar">
 <div class="bar-inner">
 <a class="brand" href="/">The Lost Storm</a>
-<a class="play" href="/play/">Play</a>
+<a class="play" href="/play/">플레이</a>
 </div>
-<nav class="pages" aria-label="Guide">${page.nav.map((entry: NavEntry): string => navLink(entry, page.current)).join('')}</nav>
+<nav class="pages" aria-label="게임 가이드">${page.nav.map((entry: NavEntry): string => navLink(entry, page.current)).join('')}</nav>
 </header>
 <main class="page">
 <header class="intro">
@@ -48,7 +48,7 @@ ${page.body}
 ${next}
 </main>
 <footer class="foot">
-<p>Written for the alpha. Every number on these pages is read from the game itself when the site is built, so a change to the game changes the guide with it.</p>
-<p><a href="/guide/">Guide</a><span aria-hidden="true">·</span><a href="/privacy.html">Privacy</a><span aria-hidden="true">·</span><a href="/terms.html">Terms</a><span aria-hidden="true">·</span><a href="https://mergestorm.ai">Built by Mergestorm</a></p>
+<p>알파 버전을 기준으로 작성되었습니다. 이 페이지의 모든 수치는 사이트를 빌드할 때 게임 데이터에서 직접 읽어 오므로 게임이 변경되면 가이드도 함께 변경됩니다.</p>
+<p><a href="/guide/">가이드</a><span aria-hidden="true">·</span><a href="/privacy.html">개인정보 처리방침</a><span aria-hidden="true">·</span><a href="/terms.html">이용약관</a><span aria-hidden="true">·</span><a href="https://mergestorm.ai">Mergestorm 제작</a></p>
 </footer>`;
 }

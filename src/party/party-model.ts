@@ -2,7 +2,7 @@ import type { PartyFrame, PartyListing, PartyMember, PartyNoteKind, PartyRefusal
 import { PARTY_LIMITS } from './party-protocol.ts';
 
 export const PARTY_MODEL = {
-  someone: 'They',
+  someone: '상대방',
 } as const;
 
 export interface PartyInvite {
@@ -70,66 +70,66 @@ export function noteText(state: PartyState, kind: PartyNoteKind, name: string): 
   const self: boolean = isSelf(state, name);
   switch (kind) {
     case 'invited':
-      return `Party invite sent to ${name}.`;
+      return `${name}님에게 파티 초대를 보냈습니다.`;
     case 'joined':
-      return self ? 'You joined the party.' : `${name} joined the party.`;
+      return self ? '파티에 참여했습니다.' : `${name}님이 파티에 참여했습니다.`;
     case 'left':
-      return `${name} left the party.`;
+      return `${name}님이 파티에서 나갔습니다.`;
     case 'kicked':
-      return self || !inParty(state) ? 'You were removed from the party.' : `${name} was removed from the party.`;
+      return self || !inParty(state) ? '파티에서 추방되었습니다.' : `${name}님이 파티에서 추방되었습니다.`;
     case 'lead':
-      return self ? 'You lead the party now.' : `${name} leads the party now.`;
+      return self ? '이제 파티장입니다.' : `${name}님이 파티장이 되었습니다.`;
     case 'declined':
-      return `${name} declined your party invite.`;
+      return `${name}님이 파티 초대를 거절했습니다.`;
     case 'expired':
-      return `Your party invite to ${name} ran out.`;
+      return `${name}님에게 보낸 파티 초대가 만료되었습니다.`;
     case 'disbanded':
-      return name === '' ? 'The party disbanded.' : `${name} left, so the party disbanded.`;
+      return name === '' ? '파티가 해산되었습니다.' : `${name}님이 나가 파티가 해산되었습니다.`;
   }
-  return `${name} changed the party.`;
+  return `${name}님이 파티를 변경했습니다.`;
 }
 
 export function refusalText(reason: PartyRefusal, name: string | null): string {
   const who: string = name ?? PARTY_MODEL.someone;
   switch (reason) {
     case 'unsupported':
-      return name === null ? 'Parties are not available here.' : `${name} cannot join parties yet.`;
+      return name === null ? '이곳에서는 파티를 이용할 수 없습니다.' : `${name}님은 아직 파티에 참여할 수 없습니다.`;
     case 'no_such_player':
-      return `No one is called ${who}.`;
+      return `${who}이라는 플레이어가 없습니다.`;
     case 'offline':
-      return `${who} is not online.`;
+      return `${who}님은 접속 중이 아닙니다.`;
     case 'self':
-      return 'That is you.';
+      return '본인입니다.';
     case 'in_party':
-      return name === null ? 'You are already in a party.' : `${name} is already in a party.`;
+      return name === null ? '이미 파티에 참여하고 있습니다.' : `${name}님은 이미 파티에 참여하고 있습니다.`;
     case 'full':
-      return 'The party is full.';
+      return '파티 인원이 가득 찼습니다.';
     case 'not_leader':
-      return 'Only the party leader can do that.';
+      return '파티장만 할 수 있습니다.';
     case 'not_in_party':
-      return name === null ? 'You are not in a party.' : `${name} is not in your party.`;
+      return name === null ? '참여 중인 파티가 없습니다.' : `${name}님은 같은 파티에 있지 않습니다.`;
     case 'ignored':
-      return `${who} is not taking your invites.`;
+      return `${who}님은 초대를 받지 않습니다.`;
     case 'slow_down':
-      return 'Too fast. Wait a moment.';
+      return '요청이 너무 빠릅니다. 잠시 후 다시 시도하세요.';
     case 'expired':
-      return 'That invite is gone.';
+      return '초대가 만료되었습니다.';
     case 'bad_text':
-      return 'That line cannot be sent.';
+      return '메시지를 보낼 수 없습니다.';
     case 'name_needed':
-      return 'Choose a name first.';
+      return '먼저 이름을 선택하세요.';
     case 'blocked':
-      return 'That line was not sent.';
+      return '메시지가 전송되지 않았습니다.';
     case 'pending':
-      return `${who} already has your invite.`;
+      return `${who}님에게 이미 초대를 보냈습니다.`;
     case 'closed':
-      return name === null ? 'That party is no longer open.' : `${name}'s party is no longer open.`;
+      return name === null ? '해당 파티는 더 이상 공개 상태가 아닙니다.' : `${name}님의 파티는 더 이상 공개 상태가 아닙니다.`;
   }
-  return 'That did not work.';
+  return '요청을 처리하지 못했습니다.';
 }
 
 export function invitedText(invite: PartyInvite): string {
-  return invite.level === null ? `${invite.from} invites you to a party` : `${invite.from}, level ${String(invite.level)}, invites you to a party`;
+  return invite.level === null ? `${invite.from}님이 파티에 초대했습니다.` : `${invite.from}님(레벨 ${String(invite.level)})이 파티에 초대했습니다.`;
 }
 
 function withInvite(state: PartyState, invite: PartyInvite): PartyState {
@@ -163,11 +163,11 @@ export function partyStep(state: PartyState, frame: PartyFrame): PartyStep {
       return { state: withoutListing(state, frame.reason, frame.name), note: refusalText(frame.reason, frame.name) };
     case 'party_wayfarer': {
       const notes = {
-        reserved: 'The Wayfarer will join you. Choose a floor at the Descent Table within two minutes.',
-        home: 'The Wayfarer is in the Hideout.',
-        left: 'The Wayfarer is staying with the rest of your party.',
-        busy: 'The Wayfarer is already travelling with another party.',
-        absent: 'Invite the Wayfarer while you are both in the Hideout.',
+        reserved: '여행자가 합류합니다. 2분 이내에 하강 테이블에서 층을 선택하세요.',
+        home: '여행자가 은신처에 있습니다.',
+        left: '여행자가 나머지 파티원들과 함께 있습니다.',
+        busy: '여행자는 이미 다른 파티와 이동 중입니다.',
+        absent: '둘 다 은신처에 있을 때 여행자를 초대하세요.',
       };
       return { state, note: notes[frame.state] };
     }

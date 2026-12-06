@@ -29,7 +29,7 @@ function ensureStyles(): void {
 function thumb(parent: HTMLElement, rating: Rating, hooks: AskHooks): void {
   const button: HTMLButtonElement = el('button', `ask-thumb ask-${rating}`, parent);
   button.type = 'button';
-  button.setAttribute('aria-label', rating === 'up' ? 'Thumbs up' : 'Thumbs down');
+  button.setAttribute('aria-label', rating === 'up' ? '좋아요' : '싫어요');
   button.appendChild(thumbIcon());
   button.addEventListener('click', (): void => hooks.rate(rating));
 }

@@ -119,17 +119,17 @@ export function reportNote(result: ReportResult): string {
     case 'reported':
       return 'Reported. Thank you.';
     case 'gone':
-      return 'That player is gone.';
+      return '해당 플레이어가 떠났습니다.';
     case 'own':
-      return 'That is one of your own characters.';
+      return '자신의 캐릭터입니다.';
     case 'slow':
-      return 'Too many reports. Try again later.';
+      return '신고 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.';
     case 'unsupported':
-      return 'Reports are not available here.';
+      return '이곳에서는 신고 기능을 사용할 수 없습니다.';
     case 'failed':
-      return 'The report could not be sent.';
+      return '신고를 전송하지 못했습니다.';
   }
-  return 'The report could not be sent.';
+  return '신고를 전송하지 못했습니다.';
 }
 
 export function startHideoutMenu(options: HideoutMenuOptions): HideoutMenu {
@@ -260,7 +260,7 @@ export function startHideoutMenu(options: HideoutMenuOptions): HideoutMenu {
       case 'unmute':
         mutes.toggle(name);
         chat.mutesChanged();
-        view.note(mutes.has(name) ? `${name}'s chat is hidden.` : `${name}'s chat is shown.`);
+        view.note(mutes.has(name) ? `${name} 님의 채팅을 숨겼습니다.` : `${name} 님의 채팅을 다시 표시합니다.`);
         rerender();
         return;
       case 'ask_block':

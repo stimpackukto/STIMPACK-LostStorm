@@ -11,12 +11,12 @@ export interface GuideTopic {
 }
 
 export const GUIDE_TOPICS: readonly GuideTopic[] = [
-  { href: '/guide/start/', name: 'Getting started', line: 'The keys, the first ten minutes, flasks, the Hideout, the trader and the auction house.' },
-  { href: '/guide/combat/', name: 'How combat works', line: 'Damage, critical strikes, armour, resistances, stagger, experience, packs and the first boss.' },
-  { href: '/guide/skills/', name: 'Skills', line: 'Every skill: what it does, what it costs, how you get it and what changes it.' },
-  { href: '/guide/tree/', name: 'The Skill Tree', line: 'Points, the five paths, keystones, and what it costs to change your mind.' },
-  { href: '/guide/items/', name: 'Items', line: 'Slots, rarities, every rolled line, every weapon and the legendaries.' },
-  { href: '/guide/builds/', name: 'Builds', line: 'Five builds with routes and measured numbers, side by side.' },
+  { href: '/guide/start/', name: '시작하기', line: '조작법, 초반 10분, 물약, 은신처, 상인과 경매장.' },
+  { href: '/guide/combat/', name: '전투 시스템', line: '피해량, 치명타, 방어력, 저항, 경직, 경험치, 몬스터 무리와 첫 번째 보스.' },
+  { href: '/guide/skills/', name: '스킬', line: '모든 스킬의 효과, 소모량, 습득 방법과 변경 요소.' },
+  { href: '/guide/tree/', name: '스킬 트리', line: '포인트, 다섯 가지 성장 경로, 핵심 특성과 초기화 비용.' },
+  { href: '/guide/items/', name: '아이템', line: '장비 슬롯, 희귀도, 무작위 옵션, 모든 무기와 전설 아이템.' },
+  { href: '/guide/builds/', name: '빌드', line: '다섯 가지 빌드의 성장 경로와 측정 수치 비교.' },
 ];
 
 function topicCard(topic: GuideTopic): string {
@@ -26,13 +26,13 @@ function topicCard(topic: GuideTopic): string {
 export function homePage(data: GuideData): PageBody {
   return {
     kicker: 'The Lost Storm',
-    title: 'Player\'s guide',
-    lede: 'Everything the game does not stop to explain, and five ways to build a character, measured in the game itself.',
-    description: 'The player\'s guide to The Lost Storm: getting started, how combat works, every skill, the Skill Tree, items and five measured builds.',
+    title: '플레이어 가이드',
+    lede: '게임에서 자세히 설명하지 않는 시스템과 실제 게임에서 측정한 다섯 가지 캐릭터 육성 방법을 소개합니다.',
+    description: 'The Lost Storm 플레이어 가이드: 시작하기, 전투, 스킬, 스킬 트리, 아이템 및 다섯 가지 빌드.',
     body: [
-      section('contents', 'In this guide', `<ul class="cards">${GUIDE_TOPICS.map(topicCard).join('')}</ul>`),
-      section('builds', 'Builds', [para(`Not sure where to put your points? Pick the build that sounds like you and follow its route. ${link('/guide/builds/', 'Compare all five')}.`), buildCards(data, BUILD_NOTES)].join('\n')),
-      section('alpha', 'About this guide', para('The Lost Storm is in alpha, and it changes often. This guide only describes what is in the game today. Every number, name, cost and route in it is read from the game when the site is built, so when the game changes, the guide changes with it.')),
+      section('contents', '가이드 목차', `<ul class="cards">${GUIDE_TOPICS.map(topicCard).join('')}</ul>`),
+      section('builds', '빌드', [para(`포인트를 어디에 투자할지 고민되나요? 자신에게 맞는 빌드를 선택하고 성장 경로를 따라가세요. ${link('/guide/builds/', '다섯 가지 빌드 비교')}.`), buildCards(data, BUILD_NOTES)].join('\n')),
+      section('alpha', '가이드 소개', para('The Lost Storm은 알파 버전으로 자주 변경됩니다. 이 가이드는 현재 게임의 내용을 설명합니다. 수치, 명칭, 비용, 성장 경로는 사이트 빌드 시 게임 데이터에서 읽어 오므로 게임이 변경되면 가이드도 함께 변경됩니다.')),
     ].join('\n'),
   };
 }

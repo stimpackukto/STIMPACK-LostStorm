@@ -99,7 +99,7 @@
   "surge": null,
   "exits": [
     {"id":"up","x":79.5,"z":94.5,"radius":2.2,"to":"lampbreak_road","toExit":"down","arrival":{"x":79.5,"z":88.5},"requires":[]},
-    {"id":"down","x":28.5,"z":10.5,"radius":2.2,"to":"holding_vault","toExit":"up","arrival":{"x":28.5,"z":16.5},"requires":[{"type":"flag","flag":"sluice_warden_defeated","is":"defeated"}],"lockedHint":"Defeat the Sluice Warden","hiddenWhenLocked":false}
+    {"id":"down","x":28.5,"z":10.5,"radius":2.2,"to":"holding_vault","toExit":"up","arrival":{"x":28.5,"z":16.5},"requires":[{"type":"flag","flag":"sluice_warden_defeated","is":"defeated"}],"lockedHint":"수문 수호자를 처치하세요.","hiddenWhenLocked":false}
   ],
   "checkpoints": [],
   "waypoint": null,

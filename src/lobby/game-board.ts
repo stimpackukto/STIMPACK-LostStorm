@@ -34,13 +34,13 @@ export const GAME_BOARD: {
   afterLevelMs: 8000,
   toastMs: 2800,
   toastLeaveMs: 520,
-  unnamed: 'Save once to join the ladder',
+  unnamed: '한 번 저장하면 순위표에 등록됩니다',
 };
 
 function passedText(names: readonly string[], you: YourRow): string {
   const [first] = names;
-  const who: string = names.length === 1 && first !== undefined ? first : `${names.length} players`;
-  return `You passed ${who} · now ${rankText(you.rank)}`;
+  const who: string = names.length === 1 && first !== undefined ? first : `플레이어 ${names.length}명`;
+  return `${who} 추월 · 현재 ${rankText(you.rank)}`;
 }
 
 function typing(target: EventTarget | null): boolean {
@@ -49,7 +49,7 @@ function typing(target: EventTarget | null): boolean {
 
 export function mountGameBoard(hud: HTMLElement, lobby: Lobby, options: GameBoardOptions): GameBoard {
   const root: HTMLDivElement = el('div', 'lobby game-lobby', hud);
-  const panel: LobbyPanel = createLobbyPanel(root, { title: 'Ladder', rows: GAME_BOARD.rows, ticker: false, pick: (name: string): void => lobby.profiles.open(name) });
+  const panel: LobbyPanel = createLobbyPanel(root, { title: '순위표', rows: GAME_BOARD.rows, ticker: false, pick: (name: string): void => lobby.profiles.open(name) });
   const pinned: HTMLDivElement = el('div', 'lobby-pinned board-row you', panel.root);
   const pinRank: HTMLSpanElement = el('span', 'board-rank', pinned);
   el('span', 'board-dot on', pinned);

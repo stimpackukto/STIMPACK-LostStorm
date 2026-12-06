@@ -68,10 +68,10 @@ interface ButtonView {
 }
 
 const MENU: readonly { readonly panel: HudPanel; readonly label: string; readonly icon: string }[] = [
-  { panel: 'inventory', label: 'Inventory', icon: PANEL_ICONS.inventory },
-  { panel: 'character', label: 'Character', icon: PANEL_ICONS.character },
-  { panel: 'tree', label: 'Skill Tree', icon: PANEL_ICONS.tree },
-  { panel: 'map', label: 'Map', icon: PANEL_ICONS.map },
+  { panel: 'inventory', label: '인벤토리', icon: PANEL_ICONS.inventory },
+  { panel: 'character', label: '캐릭터', icon: PANEL_ICONS.character },
+  { panel: 'tree', label: '스킬 트리', icon: PANEL_ICONS.tree },
+  { panel: 'map', label: '지도', icon: PANEL_ICONS.map },
 ];
 
 const MENU_HTML: string = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7h14M5 12h14M5 17h14"/></svg>';
@@ -230,7 +230,7 @@ export function createTouchControls(setup: TouchSetup): TouchControls {
   if (feedback !== null) {
     const send: HTMLButtonElement = el('button', 'tc-menu-btn tc-feedback', menu);
     send.type = 'button';
-    send.setAttribute('aria-label', 'Send feedback');
+    send.setAttribute('aria-label', '의견 보내기');
     send.innerHTML = FEEDBACK_HTML;
     send.addEventListener('click', (): void => {
       reset();
@@ -253,7 +253,7 @@ export function createTouchControls(setup: TouchSetup): TouchControls {
   });
   const pause: HTMLButtonElement = el('button', 'tc-menu-btn tc-pause', menu);
   pause.type = 'button';
-  pause.setAttribute('aria-label', 'Menu');
+  pause.setAttribute('aria-label', '메뉴');
   pause.innerHTML = MENU_HTML;
   pause.addEventListener('click', (): void => {
     reset();
@@ -261,7 +261,7 @@ export function createTouchControls(setup: TouchSetup): TouchControls {
   });
   const close: HTMLButtonElement = el('button', 'tc-close', hudRoot);
   close.type = 'button';
-  close.setAttribute('aria-label', 'Close');
+  close.setAttribute('aria-label', '닫기');
   close.innerHTML = CLOSE_HTML;
   close.addEventListener('click', (): void => {
     hud.closePanels();
@@ -340,7 +340,7 @@ export function createTouchControls(setup: TouchSetup): TouchControls {
       icon.replaceWith(next);
     }
     view.root.classList.toggle('empty', skill === undefined);
-    view.root.setAttribute('aria-label', skill?.name ?? 'Empty skill slot');
+    view.root.setAttribute('aria-label', skill?.name ?? '빈 스킬 슬롯');
   };
 
   const createButton = (spec: TouchButton): ButtonView => {

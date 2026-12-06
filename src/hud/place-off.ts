@@ -12,9 +12,9 @@ export interface PlaceOff {
 
 export function holdingLine(content: Content, equipped: Equipment): string {
   const weapon: ItemInstance | null = equipped.weapon;
-  if (weapon === null) return 'Your hands are empty.';
+  if (weapon === null) return '무기를 장착하지 않았습니다.';
   const group: WeaponGroup | null = weaponGroup(content, heldGroup(content, equipped) ?? '');
-  return group === null ? `You hold ${itemName(content, weapon)}.` : `You hold ${group.needs}: ${itemName(content, weapon)}.`;
+  return group === null ? `장착 무기: ${itemName(content, weapon)}` : `장착 무기: ${group.needs} · ${itemName(content, weapon)}`;
 }
 
 export function placeOff(content: Content, node: SkillTreeNodeDef, equipped: Equipment): PlaceOff | null {
@@ -22,5 +22,5 @@ export function placeOff(content: Content, node: SkillTreeNodeDef, equipped: Equ
   if (group === null || placeLive(node, heldGroup(content, equipped))) return null;
   const lines: string[] = node.statMods.filter((mod: StatMod): boolean => !liveStatMod(mod)).map(describeExactMod);
   if (lines.length === 0) return null;
-  return { lines, need: `Inactive: needs ${group.needs}.`, holding: holdingLine(content, equipped) };
+  return { lines, need: `비활성: ${group.needs} 필요`, holding: holdingLine(content, equipped) };
 }

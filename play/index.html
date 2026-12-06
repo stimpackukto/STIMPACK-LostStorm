@@ -163,7 +163,7 @@
             setTimeout(wait, 20);
             return;
           }
-          Promise.all([fonts.load('500 1em Cinzel'), fonts.load('700 1em Cinzel'), fonts.load('400 1em "Alegreya Sans"')]).then(settle, settle);
+          Promise.all([fonts.load('500 1em Cinzel'), fonts.load('700 1em Cinzel'), fonts.load('400 1em "Alegreya Sans"'), fonts.load('400 1em "Noto Sans KR Variable"', '한글'), fonts.load('700 1em "Noto Sans KR Variable"', '한글')]).then(settle, settle);
         };
         wait();
       })();

@@ -20,12 +20,12 @@ export function keyLabel(keys: ResolvedKeys, name: string): string {
 
 export const TOUCH_NAMES = {
   icon: 'tag',
-  name: 'Show item names',
+  name: '아이템 이름 표시',
 } as const;
 
 export const TOUCH_FLASK = {
   icon: 'flask',
-  name: 'Life flask',
+  name: '생명력 물약',
 } as const;
 
 export const PANEL_ICONS = {
@@ -45,11 +45,11 @@ export function touchLabel(world: World, name: string): TouchLabel {
   }
   switch (name) {
     case 'inventory':
-      return { kind: 'icon', icon: PANEL_ICONS.inventory, name: 'Inventory' };
+      return { kind: 'icon', icon: PANEL_ICONS.inventory, name: '인벤토리' };
     case 'tree':
-      return { kind: 'icon', icon: PANEL_ICONS.tree, name: 'Skill Tree' };
+      return { kind: 'icon', icon: PANEL_ICONS.tree, name: '스킬 트리' };
     case 'map':
-      return { kind: 'icon', icon: PANEL_ICONS.map, name: 'Map' };
+      return { kind: 'icon', icon: PANEL_ICONS.map, name: '지도' };
     case 'flask':
       return { kind: 'icon', icon: TOUCH_FLASK.icon, name: TOUCH_FLASK.name };
     case 'names':

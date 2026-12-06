@@ -1,5 +1,5 @@
 {
-  "none": "No one else has picked it up.",
-  "one": "One other picked it up.",
-  "many": "{others} others picked it up."
+  "none": "아직 다른 누구도 이 일지를 주워 들지 않았습니다.",
+  "one": "다른 한 사람이 이 일지를 주워 들었습니다.",
+  "many": "다른 {others}명이 이 일지를 주워 들었습니다."
 }

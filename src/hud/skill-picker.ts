@@ -23,10 +23,10 @@ export interface SkillPicker {
 
 const CLEAR = {
   pointerBinding: 'mouse_left',
-  pointerName: 'Move only',
-  keyName: 'Empty',
+  pointerName: '이동만',
+  keyName: '비어 있음',
   pointerLine: 'A left click only moves, talks, opens and picks up. It never attacks.',
-  keyLine: 'The key does nothing until you choose a skill for it.',
+  keyLine: '스킬을 지정하기 전까지 이 키는 작동하지 않습니다.',
 } as const;
 
 interface Choice {
@@ -43,14 +43,14 @@ export function skillDetails(skill: SkillDef, sub: string, unlock: number | null
   label('tip-title', skill.name, root);
   label('tip-sub', sub, root);
   label('tip-line', skill.description, root);
-  if (skill.delivery.type === 'area' && skill.delivery.fork !== undefined && skill.delivery.fork.length > 0) label('tip-line', `Splits on the first enemy hit into two ${skill.delivery.fork.length} m burning seams.`, root);
+  if (skill.delivery.type === 'area' && skill.delivery.fork !== undefined && skill.delivery.fork.length > 0) label('tip-line', `처음 맞힌 적에게서 갈라져 ${skill.delivery.fork.length}m 길이의 불타는 선 두 개를 생성합니다.`, root);
   el('div', 'tip-sep', root);
   const press: string | null = pressLine(skill.press);
   if (press !== null) label('tip-line tip-press', press, root);
-  if (skill.manaCost > 0) label('tip-line cost', skill.press?.type === 'channel' ? `Mana cost: ${skill.manaCost} per pulse` : `Mana cost: ${skill.manaCost}`, root);
-  if (skill.delivery.type === 'area' && skill.delivery.aura !== null) label('tip-line', `Aura duration: ${skill.delivery.duration.toFixed(1)}s`, root);
-  if (skill.cooldown > 0) label('tip-line', `Cooldown: ${skill.cooldown.toFixed(1)}s`, root);
-  if (unlock !== null) label('tip-line locked', `Learned at level ${unlock}`, root);
+  if (skill.manaCost > 0) label('tip-line cost', skill.press?.type === 'channel' ? `마나 소모량: 파동당 ${skill.manaCost}` : `마나 소모량: ${skill.manaCost}`, root);
+  if (skill.delivery.type === 'area' && skill.delivery.aura !== null) label('tip-line', `오라 지속시간: ${skill.delivery.duration.toFixed(1)}초`, root);
+  if (skill.cooldown > 0) label('tip-line', `재사용 대기시간: ${skill.cooldown.toFixed(1)}초`, root);
+  if (unlock !== null) label('tip-line locked', `습득 가능 레벨: ${unlock}`, root);
   if (stronger !== null) label('tip-line stronger', stronger, root);
   return root;
 }
@@ -70,7 +70,7 @@ export function clearDetails(pointer: boolean, sub: string): HTMLElement {
 export function createSkillPicker(parent: HTMLElement, context: HudContext, track: (element: HTMLElement) => void): SkillPicker {
   const element: HTMLDivElement = el('div', 'skill-picker', parent);
   track(element);
-  label('skill-picker-title', 'Choose a skill', element);
+  label('skill-picker-title', '스킬 선택', element);
   const grid: HTMLDivElement = el('div', 'skill-picker-grid', element);
   const choices: Choice[] = [];
   let slot: number | null = null;

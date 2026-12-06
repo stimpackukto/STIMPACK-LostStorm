@@ -21,12 +21,12 @@ export const COMMUNITY_NUDGE = {
 
 export const NUDGE_COPY: Readonly<Record<NudgeId, NudgeCopy>> = {
   hideout: {
-    title: 'Welcome to the Hideout',
-    body: 'Bring a friend straight into co-op with one link, or find party mates and builds on Discord.',
+    title: '은신처에 오신 것을 환영합니다.',
+    body: '링크 하나로 친구를 협동 플레이에 초대하거나 Discord에서 파티원과 빌드를 찾아보세요.',
   },
   act_clear: {
-    title: 'Act cleared',
-    body: 'Nice work. Share your build from the Skill Tree or invite a friend for the next act.',
+    title: '막 완료',
+    body: '수고하셨습니다. 스킬 트리에서 빌드를 공유하거나 다음 막을 함께할 친구를 초대하세요.',
   },
 };
 

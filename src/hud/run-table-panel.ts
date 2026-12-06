@@ -7,10 +7,10 @@ import type { ConditionRow, KindChip, LevelRow, TableAction, TablePick, TableVie
 import { choosePick, chooseLevel, firstPick, tableView, togglePin } from './run-table-model.ts';
 
 const RUN_TABLE = {
-  title: 'Descent Table',
-  role: 'Shape your next descent',
-  levels: 'Level',
-  conditions: 'Conditions',
+  title: '하강 테이블',
+  role: '다음 던전의 입장 조건 설정',
+  levels: '지역 레벨',
+  conditions: '추가 조건',
 } as const;
 
 interface LevelView {
@@ -48,12 +48,12 @@ function showAction(view: ActionView, action: TableAction): void {
 }
 
 function pinsHint(count: number): string {
-  return count === 1 ? '1 pin left' : `${count} pins left`;
+  return `선택 가능 조건 ${count}개`;
 }
 
 export function createRunTablePanel(parent: HTMLElement, context: HudContext): PanelView {
   const element: HTMLDivElement = el('div', 'hud-panel right beside trade-panel run-table-panel', parent);
-  element.dataset['tab'] = 'Descent';
+  element.dataset['tab'] = '던전 입장';
   element.addEventListener('contextmenu', (event: MouseEvent): void => {
     event.preventDefault();
   });
@@ -176,13 +176,13 @@ export function createRunTablePanel(parent: HTMLElement, context: HudContext): P
       conditions.set(row.id, entry);
       setClass(entry.row, 'pinned', row.pinned);
       setClass(entry.row, 'closed', !row.open);
-      setText(entry.price, `${row.price} gold`, true);
+      setText(entry.price, `${row.price} 골드`, true);
       setText(entry.danger, row.danger, true);
       setClass(entry.price, 'short', !row.pinned && isShort(row.price, context.api.world.player.gold));
       showKinds(entry, row.id, row.kinds);
     }
     setText(totalDanger, shown.danger, true);
-    setText(totalReward, shown.reward === '' ? 'No added reward' : shown.reward, true);
+    setText(totalReward, shown.reward === '' ? '추가 보상 없음' : shown.reward, true);
     showAction(setOut, shown.setOut);
     showAction(again, shown.again);
   };

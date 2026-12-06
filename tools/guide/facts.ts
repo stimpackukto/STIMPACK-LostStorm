@@ -88,21 +88,19 @@ export function rankOf(data: GuideData, buildId: string, metric: Metric, higherI
   return index < 0 ? values.length + 1 : index + 1;
 }
 
-const ORDINALS: readonly string[] = ['the', 'the second', 'the third', 'the fourth', 'the fifth', 'the sixth', 'the seventh', 'the eighth'];
-
 export function rankWords(rank: number, best: string, worst: string, count: number): string {
-  if (rank === count) return `the ${worst}`;
-  return `${ORDINALS[rank - 1] ?? `number ${rank}`} ${best}`;
+  if (rank === count) return `${rank}위 (${worst})`;
+  return rank === 1 ? `1위 (${best})` : `${rank}위`;
 }
 
 export function speedRank(data: GuideData, buildId: string, level: number): string {
   const metric: Metric = (measure: BuildMeasure): number | null => levelMinutes(measure.steady, level);
-  return rankWords(rankOf(data, buildId, metric, false), 'fastest', 'slowest', data.measured.builds.length);
+  return rankWords(rankOf(data, buildId, metric, false), '가장 빠름', '가장 느림', data.measured.builds.length);
 }
 
 export function bossSpeedRank(data: GuideData, buildId: string, level: number): string {
   const metric: Metric = (measure: BuildMeasure): number | null => bossAt(measure.steady, level)?.seconds ?? null;
-  return rankWords(rankOf(data, buildId, metric, false), 'fastest', 'slowest', data.measured.builds.length);
+  return rankWords(rankOf(data, buildId, metric, false), '가장 빠름', '가장 느림', data.measured.builds.length);
 }
 
 export function carelessBossShare(data: GuideData, buildId: string, level: number): number {

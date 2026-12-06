@@ -22,25 +22,25 @@ export interface CreatorStyle {
 
 export const CREATOR_HAIR: Readonly<Record<CreatorFrame, readonly CreatorStyle[]>> = {
   man: [
-    { id: 'hair_cropped', label: 'Cropped' },
-    { id: 'hair_man_half_tie', label: 'Half Tie' },
-    { id: 'hair_man_quiff', label: 'Swept Quiff' },
-    { id: 'hair_man_low_tie', label: 'Low Tie' },
-    { id: 'hair_man_long', label: 'Long Sweep' },
+    { id: 'hair_cropped', label: '짧은 머리' },
+    { id: 'hair_man_half_tie', label: '반묶음 머리' },
+    { id: 'hair_man_quiff', label: '올려 넘긴 머리' },
+    { id: 'hair_man_low_tie', label: '낮게 묶은 머리' },
+    { id: 'hair_man_long', label: '길게 넘긴 머리' },
   ],
   woman: [
-    { id: 'hair_bob', label: 'Short Bob' },
-    { id: 'hair_braid', label: 'Tied Up' },
-    { id: 'hair_sidepart', label: 'Side Part' },
-    { id: 'hair_knot', label: 'High Knot' },
-    { id: 'hair_woman_long', label: 'Long Waves' },
+    { id: 'hair_bob', label: '짧은 단발' },
+    { id: 'hair_braid', label: '묶음 머리' },
+    { id: 'hair_sidepart', label: '옆가르마' },
+    { id: 'hair_knot', label: '높게 올린 머리' },
+    { id: 'hair_woman_long', label: '긴 웨이브 머리' },
   ],
 };
 
 export const CREATOR_BEARD: readonly CreatorStyle[] = [
-  { id: 'beard_stubble', label: 'Stubble' },
-  { id: 'beard_short', label: 'Short Beard' },
-  { id: 'beard_full', label: 'Full Beard' },
+  { id: 'beard_stubble', label: '짧은 그루터기 수염' },
+  { id: 'beard_short', label: '짧은 수염' },
+  { id: 'beard_full', label: '풍성한 수염' },
 ];
 
 export const APPEARANCE_LIMITS: Omit<HeroAppearance, 'hairStyle' | 'beardStyle'> = {

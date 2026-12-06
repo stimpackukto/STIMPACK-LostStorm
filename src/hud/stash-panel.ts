@@ -14,7 +14,7 @@ const STASH = {
 export function createStashPanel(parent: HTMLElement, context: HudContext, kind: 'stash' | 'porter' = 'stash'): PanelView {
   const element: HTMLDivElement = el('div', 'hud-panel right beside trade-panel stash-panel', parent);
   const porter: boolean = kind === 'porter';
-  const title: string = porter ? 'Porter’s satchel' : 'Stash';
+  const title: string = porter ? '운반인의 가방' : '창고';
   element.dataset['tab'] = title;
   element.addEventListener('contextmenu', (event: MouseEvent): void => {
     event.preventDefault();
@@ -28,7 +28,7 @@ export function createStashPanel(parent: HTMLElement, context: HudContext, kind:
     hire.type = 'button';
     hire.textContent = 'Hire for 1 hour · ' + context.api.world.content.trade.porter.price + ' gold';
     hire.addEventListener('click', (): void => context.api.send({ type: 'trade', action: { type: 'hire_porter' } }));
-    label('trade-role', 'Collects equipment allowed by your loot filter.', element);
+    label('trade-role', '전리품 필터에서 허용한 장비를 수집합니다.', element);
   }
   const scroll: HTMLDivElement = el('div', 'stash-scroll', element);
   const fade: ScrollFade = watchScrollFade(scroll);
@@ -53,7 +53,7 @@ export function createStashPanel(parent: HTMLElement, context: HudContext, kind:
       if (status !== null && hire !== null) {
         const active: boolean = world.porterUntil > world.now;
         hire.hidden = active;
-        setText(status, active ? 'On duty · ' + Math.ceil((world.porterUntil - world.now) / 60000) + ' min left' : 'Off duty', true);
+        setText(status, active ? 'On duty · ' + Math.ceil((world.porterUntil - world.now) / 60000) + ' min left' : '대기 중', true);
       }
       let changed: boolean = false;
       for (const [index, view] of cells.entries()) {

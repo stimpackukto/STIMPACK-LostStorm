@@ -1,7 +1,7 @@
 [
   {
     "id": "unfinished",
-    "name": "The Unfinished",
+    "name": "미완성된 자들",
     "palette": {
       "tints": [
         "#f2e4d6",
@@ -37,7 +37,7 @@
   },
   {
     "id": "still",
-    "name": "The Still",
+    "name": "정지된 자들",
     "palette": {
       "tints": [
         "#c4c8ca",
@@ -60,7 +60,7 @@
   },
   {
     "id": "menders",
-    "name": "The Menders",
+    "name": "봉합사들",
     "palette": {
       "tints": [
         "#fff4e6",
@@ -98,7 +98,7 @@
   },
   {
     "id": "timekeepers",
-    "name": "The Timekeepers",
+    "name": "시간지기",
     "palette": {
       "tints": [
         "#fff4e6"
@@ -140,7 +140,7 @@
   },
   {
     "id": "wardens",
-    "name": "The Wardens",
+    "name": "수호대",
     "palette": {
       "tints": [
         "#f2e2d0"
@@ -171,7 +171,7 @@
   },
   {
     "id": "stormcallers",
-    "name": "The Stormcallers",
+    "name": "폭풍술사들",
     "palette": {
       "tints": [
         "#f4eedd",
@@ -211,7 +211,7 @@
   },
   {
     "id": "echoes",
-    "name": "Echoes",
+    "name": "메아리",
     "palette": {
       "tints": [
         "#ffffff"
@@ -226,7 +226,7 @@
   },
   {
     "id": "beasts",
-    "name": "Beasts",
+    "name": "야수",
     "palette": {
       "tints": [
         "#a39a8c",
@@ -253,7 +253,7 @@
   },
   {
     "id": "risen",
-    "name": "The Risen",
+    "name": "되살아난 자들",
     "palette": {
       "tints": [
         "#d9d2c0",
@@ -278,7 +278,7 @@
   },
   {
     "id": "cinders",
-    "name": "Cinders",
+    "name": "잿불",
     "palette": {
       "tints": [
         "#7a645a",
@@ -303,7 +303,7 @@
   },
   {
     "id": "timekeeper_works",
-    "name": "The Timekeepers",
+    "name": "시간지기",
     "palette": {
       "tints": [
         "#fff4e6"

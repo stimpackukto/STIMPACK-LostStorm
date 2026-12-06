@@ -25,17 +25,13 @@ export interface GuidePage {
   readonly measured: boolean;
 }
 
-function indefinite(word: string): string {
-  return /^[aeiou]/i.test(word) ? 'an' : 'a';
-}
-
 function buildEntry(notes: BuildNotes): GuidePage {
   return {
     key: `builds/${notes.id}`,
     href: buildHref(notes.id),
     label: notes.name,
     measured: true,
-    render: (data: GuideData): PageBody => ({ kicker: `Build · ${notes.kind}`, title: notes.name, lede: notes.forWho, description: `${notes.name}, ${indefinite(notes.kind)} ${notes.kind.toLowerCase()} build for The Lost Storm: the route through the Skill Tree, the skill to lean on, gear and measured numbers.`, body: buildPage(data, notes) }),
+    render: (data: GuideData): PageBody => ({ kicker: `빌드 · ${notes.kind}`, title: notes.name, lede: notes.forWho, description: `The Lost Storm ${notes.name} 빌드(${notes.kind}): 스킬 트리 성장 경로, 주력 스킬, 추천 장비 및 성능 측정 결과.`, body: buildPage(data, notes) }),
   };
 }
 

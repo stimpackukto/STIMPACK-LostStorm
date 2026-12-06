@@ -57,7 +57,7 @@ export const USE_WORDS: Readonly<Record<ItemUse['type'], string>> = {
 const VERDICT_WORDS: Readonly<Record<VerdictKind, string>> = {
   better: '향상',
   worse: '하락',
-  trade: '거래',
+  trade: '장단점 교환',
   same: '동일',
   switch: '다른 무기',
 };
@@ -79,7 +79,7 @@ function appendHeadline(parent: HTMLElement, headline: Headline): void {
   if (headline.kind === 'damage') {
     label('tip-headline-value', `${Math.round(headline.min)}–${Math.round(headline.max)}`, block);
     label('tip-headline-name', '피해량', block);
-    if (headline.delta !== null && headline.delta !== 0) label(`tip-delta${deltaClass(headline.delta)}`, `${headline.delta > 0 ? '+' : '−'}${Math.abs(headline.delta)} base hit`, block);
+    if (headline.delta !== null && headline.delta !== 0) label(`tip-delta${deltaClass(headline.delta)}`, `${headline.delta > 0 ? '+' : '−'}${Math.abs(headline.delta)} 기본 타격 피해`, block);
     return;
   }
   label('tip-headline-value', headline.row.text, block);

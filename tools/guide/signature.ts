@@ -80,14 +80,14 @@ export function signatureFacts(content: Content, id: string): SignatureFacts {
 function skillWords(data: GuideData, facts: SignatureFacts): string {
   if (facts.held === null) return '';
   const held: string = esc(skill(data, facts.held).name);
-  const worn: string = facts.worn === null || facts.worn === facts.held || facts.family === null ? '' : `, which ${esc(facts.family.needs)} turns into ${esc(skill(data, facts.worn).name)}`;
-  return ` and ${held} on the bar${worn}`;
+  const worn: string = facts.worn === null || facts.worn === facts.held || facts.family === null ? '' : ` (${esc(facts.family.needs)} 조건에서 ${esc(skill(data, facts.worn).name)}(으)로 변경)`;
+  return `, 스킬 바에 ${held} 배치${worn}`;
 }
 
 function outcome(data: GuideData, facts: SignatureFacts): string {
-  if (facts.becomes === null) return `${esc(facts.node.name)} is yours`;
+  if (facts.becomes === null) return `${esc(facts.node.name)}을 활성화합니다`;
   const from: string = facts.worn === null ? esc(facts.node.name) : esc(skill(data, facts.worn).name);
-  return `${from} becomes ${esc(skill(data, facts.becomes).name)}`;
+  return `${from} 스킬이 ${esc(skill(data, facts.becomes).name)}(으)로 변경됩니다`;
 }
 
 export function signatureSection(data: GuideData, id: string): string {
@@ -95,19 +95,19 @@ export function signatureSection(data: GuideData, id: string): string {
   const arm: string = esc(path(data, facts.node.path).name);
   const weapons: string =
     facts.family === null
-      ? `Every place on ${arm} works with any weapon, so wear whatever hits hardest.`
-      : `Every skill on ${arm} works with any weapon and is stronger with ${esc(facts.family.needs)} in your hands: ${weaponNames(droppedWeapons(data, (base: ItemBaseDef): boolean => base.weaponKind !== null && (facts.family?.kinds.includes(base.weaponKind) ?? false)))}. Its weapon damage lines answer only to that weapon.`;
+      ? `${arm} 경로의 모든 노드는 무기 종류와 관계없이 적용되므로 피해량이 가장 높은 무기를 장착하세요.`
+      : `${arm} 경로의 모든 스킬은 어떤 무기로도 사용할 수 있지만 ${esc(facts.family.needs)} 조건을 충족하면 더 강력해집니다. 추천 무기: ${weaponNames(droppedWeapons(data, (base: ItemBaseDef): boolean => base.weaponKind !== null && (facts.family?.kinds.includes(base.weaponKind) ?? false)))}. 무기 피해량 보너스는 해당 무기에만 적용됩니다.`;
   const names: string[] = facts.route.map((step: string): string => esc(place(data, step).name));
-  const wear: string = facts.family === null ? 'any weapon' : `${esc(facts.family.needs)} worn`;
+  const wear: string = facts.family === null ? '임의의 무기 장착' : `${esc(facts.family.needs)} 조건에 맞는 무기 장착`;
   const steps: string = `<ol class="signature-route">${names.map((name: string): string => `<li>${name}</li>`).join('')}</ol>`;
   return section(
     'signature',
-    'Weapons and the signature',
+    '추천 무기와 핵심 특성',
     [
       para(weapons),
-      para(`The signature of this build is ${esc(facts.node.name)}: ${esc(facts.node.description)}`),
+      para(`이 빌드의 핵심 노드는 ${esc(facts.node.name)}입니다: ${esc(facts.node.description)}`),
       steps,
-      para(`The shortest way there is these ${names.length} places, in this order, with ${wear}${skillWords(data, facts)}. Then ${outcome(data, facts)}.`),
+      para(`최단 성장 경로는 위의 ${names.length}개 노드를 순서대로 활성화하는 것입니다. 준비 조건: ${wear}${skillWords(data, facts)}. 이후 ${outcome(data, facts)}.`),
     ].join('\n'),
   );
 }

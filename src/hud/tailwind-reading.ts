@@ -53,8 +53,8 @@ export function createTailwindMeter(): TailwindMeterState {
 
 export function windfallText(xp: number, gold: number): string {
   const parts: string[] = [];
-  if (gold > 0) parts.push(`+${gold} gold`);
-  if (xp > 0) parts.push(`+${xp} experience`);
+  if (gold > 0) parts.push(`골드 +${gold}`);
+  if (xp > 0) parts.push(`경험치 +${xp}`);
   return parts.join('  ');
 }
 

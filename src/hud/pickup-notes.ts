@@ -9,7 +9,7 @@ export const PICKUP_NOTE = {
 } as const;
 
 export function pickupLine(content: Content, ground: GroundItem): string | null {
-  return ground.content.kind === 'item' ? `Picked up ${itemName(content, ground.content.item)}` : null;
+  return ground.content.kind === 'item' ? `${itemName(content, ground.content.item)} 획득` : null;
 }
 
 export function findLabel(touch: boolean): string {

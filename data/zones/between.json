@@ -67,8 +67,8 @@
   "packs": [],
   "surge": null,
   "exits": [
-    {"id": "into_the_hall", "x": 8, "z": 8, "radius": 6, "to": "hall_of_time", "toExit": "mist", "arrival": {"x": 8, "z": 30}, "requires": [{"type": "flag", "flag": "opening", "is": "begun", "not": true}, {"type": "flag", "flag": "first_blade", "is": "found"}, {"type": "flag", "flag": "next_count", "not": true}], "lockedHint": "Only mist.", "hiddenWhenLocked": true},
-    {"id": "to_the_fire", "x": 8, "z": 8, "radius": 6, "to": "hideout", "toExit": "west", "arrival": {"x": 11, "z": 20}, "requires": [{"type": "flag", "flag": "next_count", "is": "flashed"}], "lockedHint": "Only mist.", "hiddenWhenLocked": true}
+    {"id": "into_the_hall", "x": 8, "z": 8, "radius": 6, "to": "hall_of_time", "toExit": "mist", "arrival": {"x": 8, "z": 30}, "requires": [{"type": "flag", "flag": "opening", "is": "begun", "not": true}, {"type": "flag", "flag": "first_blade", "is": "found"}, {"type": "flag", "flag": "next_count", "not": true}], "lockedHint": "안개뿐입니다.", "hiddenWhenLocked": true},
+    {"id": "to_the_fire", "x": 8, "z": 8, "radius": 6, "to": "hideout", "toExit": "west", "arrival": {"x": 11, "z": 20}, "requires": [{"type": "flag", "flag": "next_count", "is": "flashed"}], "lockedHint": "안개뿐입니다.", "hiddenWhenLocked": true}
   ],
   "checkpoints": [],
   "waypoint": null,

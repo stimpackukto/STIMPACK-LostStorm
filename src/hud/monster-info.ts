@@ -23,18 +23,18 @@ function abilities(content: Content, def: MonsterDef): MonsterLine[] {
     if (skill !== undefined) lines.push(ability(skill, ''));
   }
   const last: SkillDef | undefined = def.deathSkill === null ? undefined : content.skills.get(def.deathSkill);
-  if (last !== undefined) lines.push(ability(last, 'On death: '));
+  if (last !== undefined) lines.push(ability(last, '사망 시: '));
   if (def.summon !== null) {
     const kin: MonsterDef = def.summon.monster === null ? def : (content.monsters.get(def.summon.monster) ?? def);
-    lines.push({ kind: 'ability', name: `Calls ${def.summon.count} ${kin.name} every ${Number(def.summon.cooldown.toFixed(1))}s`, tags: '', effect: '' });
+    lines.push({ kind: 'ability', name: `${Number(def.summon.cooldown.toFixed(1))}초마다 ${kin.name} ${def.summon.count}마리 소환`, tags: '', effect: '' });
   }
   return lines;
 }
 
 function poiseLine(what: string, share: number): MonsterLine | null {
-  if (share <= 0) return { kind: 'resist', text: `Immune to ${what}` };
-  if (share < 1) return { kind: 'resist', text: `Resists ${what}` };
-  if (share > 1) return { kind: 'weak', text: `Easily ${what === 'stagger' ? 'staggered' : 'knocked back'}` };
+  if (share <= 0) return { kind: 'resist', text: `${what === 'stagger' ? '경직' : '밀쳐내기'} 면역` };
+  if (share < 1) return { kind: 'resist', text: `${what === 'stagger' ? '경직' : '밀쳐내기'} 저항` };
+  if (share > 1) return { kind: 'weak', text: `${what === 'stagger' ? '경직' : '밀쳐내기'}에 취약` };
   return null;
 }
 
@@ -45,8 +45,8 @@ function defences(def: MonsterDef): MonsterLine[] {
   if (knock !== null) lines.push(knock);
   if (stagger !== null) lines.push(stagger);
   if (def.guard !== null) {
-    lines.push({ kind: 'resist', text: 'Guards its front' });
-    lines.push({ kind: 'weak', text: 'Open from behind, and a heavy blow breaks its guard' });
+    lines.push({ kind: 'resist', text: '정면 방어' });
+    lines.push({ kind: 'weak', text: '후방 공격에 취약하며 강력한 일격으로 방어를 무너뜨릴 수 있습니다.' });
   }
   return lines;
 }
@@ -54,29 +54,29 @@ function defences(def: MonsterDef): MonsterLine[] {
 function stateTexts(world: World, monster: MonsterState): string[] {
   const def: MonsterDef = monster.def;
   const texts: string[] = [];
-  if (def.boss !== null) texts.push('Boss');
-  if (def.rank !== null) texts.push(def.rank.leader ? `${def.rank.name} leader` : def.rank.name);
-  else if (def.mods.length > 0) texts.push('Elite');
-  if (def.faction === world.content.moments.faction) texts.push('Hostile echo');
-  if (momentOfEcho(world, monster.id) !== null) texts.push('Bound to a moment');
-  if (monster.revived) texts.push('Raised again');
-  if (monster.summonerId !== null) texts.push('Called by another');
-  if (def.dormant !== null && !monster.aggro) texts.push('Asleep until it hears you');
+  if (def.boss !== null) texts.push('보스');
+  if (def.rank !== null) texts.push(def.rank.leader ? `${def.rank.name} 우두머리` : def.rank.name);
+  else if (def.mods.length > 0) texts.push('정예');
+  if (def.faction === world.content.moments.faction) texts.push('적대적인 메아리');
+  if (momentOfEcho(world, monster.id) !== null) texts.push('순간에 속박됨');
+  if (monster.revived) texts.push('되살아남');
+  if (monster.summonerId !== null) texts.push('다른 존재가 소환함');
+  if (def.dormant !== null && !monster.aggro) texts.push('소리를 듣기 전까지 잠들어 있음');
   switch (def.behaviour.type) {
     case 'ranged':
-      texts.push('Keeps its distance');
+      texts.push('거리를 유지함');
       break;
     case 'stalker':
-      texts.push('Circles before it strikes');
+      texts.push('공격하기 전에 주변을 맴돎');
       break;
     case 'swarm':
-      texts.push('Surrounds you with its kind');
+      texts.push('동족과 함께 포위함');
       break;
     case 'ambush':
-      texts.push('Waits for you to come close, then springs');
+      texts.push('가까이 접근할 때까지 기다렸다가 기습함');
       break;
     case 'fixed':
-      texts.push(monster.sealed ? 'Sealed' : 'Stands fixed');
+      texts.push(monster.sealed ? '봉인됨' : '제자리에 고정됨');
       break;
     case 'chaser':
       break;

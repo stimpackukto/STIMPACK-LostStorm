@@ -68,7 +68,7 @@ const CHART = {
   svgNamespace: 'http://www.w3.org/2000/svg',
   overlaysId: 'overlays',
   overlaysPaused: 'chart-paused',
-  emptyLine: 'No points yet. Moments in the storm and each new level bring them.',
+  emptyLine: '아직 스킬 포인트가 없습니다. 폭풍 속의 순간과 레벨 상승으로 획득할 수 있습니다.',
 } as const;
 
 const STATUS_CLASSES: readonly TreeNodeStatus['kind'][] = ['allocated', 'available', 'no_points', 'locked', 'closed'];
@@ -153,7 +153,7 @@ export function createTreePanel(parent: HTMLElement, context: HudContext, close:
     if (status.kind === 'allocated') return takenLine(refundBlock(content, player().allocated, node.id));
     const steps: number = chartRoute(content, player().allocated, node.id).length;
     if (status.kind === 'available') return `${statusLine(status, context.api.touch)} · ${TREE_NODE_COST} point`;
-    if (status.kind === 'no_points') return `Needs ${TREE_NODE_COST} point · you have none`;
+    if (status.kind === 'no_points') return `필요 포인트 ${TREE_NODE_COST} · 보유 포인트 없음`;
     return lockedLine(status, steps, context.api.touch);
   };
 
@@ -193,7 +193,7 @@ export function createTreePanel(parent: HTMLElement, context: HudContext, close:
     showRoute(node.id);
     card.style.setProperty('--tint', placeTint(content, node));
     action.classList.toggle('shown', refundable);
-    if (refundable) setText(action, `${context.api.touch ? 'Give back' : 'Right-click to give back'} · ${goldFor(1)} gold`, false);
+    if (refundable) setText(action, `${context.api.touch ? '반환' : '우클릭하여 반환'} · ${goldFor(1)} 골드`, false);
     action.classList.toggle('short', refundable && refund === 'no_gold');
     if (key === shownCard) {
       changes.forEach((entry: SkillChanges, index: number): void => segments[index]?.refresh(entry));
@@ -268,7 +268,7 @@ export function createTreePanel(parent: HTMLElement, context: HudContext, close:
   const restartLabel = (): string => {
     const price: number = respecCost(content, player());
     const cost: string = price === 0 ? 'free' : `${price} gold`;
-    return performance.now() < confirmUntil ? `Again to start over · ${cost}` : `Start over · ${cost}`;
+    return performance.now() < confirmUntil ? `다시 눌러 초기화 · ${cost}` : `초기화 · ${cost}`;
   };
   restart.addEventListener('click', (): void => {
     const count: number = player().allocated.length;

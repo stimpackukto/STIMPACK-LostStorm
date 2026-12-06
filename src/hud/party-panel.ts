@@ -14,12 +14,12 @@ import { el, label, setText } from './dom.ts';
 
 export const PARTY_PANEL = {
   leaveMs: 520,
-  offline: 'Offline',
-  leader: 'Leader',
-  title: 'Party',
-  inCopy: 'Party copy',
-  join: 'Join',
-  back: 'Return',
+  offline: '오프라인',
+  leader: '파티장',
+  title: '파티',
+  inCopy: '파티 전용 인스턴스',
+  join: '참여',
+  back: '돌아가기',
 } as const;
 
 export interface PartyMount {
@@ -59,7 +59,7 @@ export function placeText(context: HudContext, member: PartyMember): string {
 }
 
 export function levelText(member: PartyMember): string {
-  return member.level === null ? '' : `Level ${String(member.level)}`;
+  return member.level === null ? '' : `레벨 ${String(member.level)}`;
 }
 
 export function mountParty(parent: HTMLElement, context: HudContext, flow: PartyFlow, copy: PartyCopy | null, track: (element: HTMLElement) => void): PartyMount {
@@ -68,15 +68,15 @@ export function mountParty(parent: HTMLElement, context: HudContext, flow: Party
   const title: HTMLDivElement = label('party-title', PARTY_PANEL.title, head);
   const acts: HTMLDivElement = el('div', 'party-acts', head);
   let copyReset: number = 0;
-  const inviteBtn: HTMLButtonElement | null = LINK_SET.share === null ? null : actButton(acts, 'Invite', 'party-copy-link');
+  const inviteBtn: HTMLButtonElement | null = LINK_SET.share === null ? null : actButton(acts, '초대', 'party-copy-link');
   const copyPartyInvite = async (): Promise<void> => {
     if (inviteBtn === null) return;
     const url: string | null = buildInviteUrl(LINK_SET.share, readHeroName(createBrowserStore()));
     if (url === null || !(await copyToClipboard(url))) return;
-    inviteBtn.textContent = 'Copied';
+    inviteBtn.textContent = '복사 완료';
     window.clearTimeout(copyReset);
     copyReset = window.setTimeout((): void => {
-      inviteBtn.textContent = 'Invite';
+      inviteBtn.textContent = '초대';
     }, INVITE_LINK.copiedMs);
   };
   inviteBtn?.addEventListener('click', (): void => {

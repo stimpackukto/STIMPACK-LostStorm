@@ -5,9 +5,9 @@ import { GPU, reloadPage } from '../gpu-release.ts';
 
 export const CONTEXT_NOTICE = {
   reloadOfferMs: 6000,
-  restoring: 'Restoring graphics…',
-  failed: 'Graphics stopped.',
-  faulted: 'Something went wrong.',
+  restoring: '그래픽 복구 중…',
+  failed: '그래픽 처리가 중단되었습니다.',
+  faulted: '오류가 발생했습니다.',
 } as const;
 
 export interface ContextWatch {
@@ -29,7 +29,7 @@ export function watchContext(canvas: HTMLCanvasElement, parent: HTMLElement, isL
   const text: HTMLDivElement = label('ctx-text', CONTEXT_NOTICE.restoring, note);
   const reload: HTMLButtonElement = el('button', 'ctx-reload', note);
   reload.type = 'button';
-  reload.textContent = 'Reload';
+  reload.textContent = '새로고침';
   reload.tabIndex = -1;
   reload.addEventListener('click', reloadPage);
 

@@ -70,7 +70,7 @@ export function friendsSummary(list: FriendsList | null): string {
   if (list === null) return '';
   const here: number = list.friends.filter((entry: FriendEntry): boolean => entry.here).length;
   const parts: string[] = [];
-  if (here > 0) parts.push(`${String(here)} here`);
-  if (list.incoming.length > 0) parts.push(list.incoming.length === 1 ? '1 request' : `${String(list.incoming.length)} requests`);
+  if (here > 0) parts.push(`접속 중 ${String(here)}명`);
+  if (list.incoming.length > 0) parts.push(`친구 요청 ${String(list.incoming.length)}개`);
   return parts.join(' · ');
 }

@@ -311,8 +311,8 @@ export function clearStoredBuild(store: KeyValueStore): void {
 
 export function sharedBuildLine(content: Content, build: SharedBuild, touch: boolean): string | null {
   if (build.allocated.length === 0) return null;
-  const where: string = touch ? 'Open Skills in game to follow it' : 'Open the Skill Tree (T) in game to follow it';
-  return `Shared build: ${summarizeBuild(content, build).title}. ${where}`;
+  const where: string = touch ? '게임에서 스킬 화면을 열어 따라 하세요.' : '게임에서 스킬 트리(T)를 열어 따라 하세요.';
+  return `공유 빌드: ${summarizeBuild(content, build).title}. ${where}`;
 }
 
 export function summarizeBuild(content: Content, build: SharedBuild): BuildSummary {
@@ -349,8 +349,8 @@ export function summarizeBuild(content: Content, build: SharedBuild): BuildSumma
     const skill: SkillDef | undefined = content.skills.get(id);
     if (skill !== undefined && !skills.includes(skill.name)) skills.push(skill.name);
   }
-  const labelText: string = topSpecialty?.name ?? topPath?.name ?? 'Wanderer';
-  const title: string = build.name === null ? `Level ${String(build.level)} ${labelText}` : `${build.name} · Level ${String(build.level)} ${labelText}`;
+  const labelText: string = topSpecialty?.name ?? topPath?.name ?? '방랑자';
+  const title: string = build.name === null ? `레벨 ${String(build.level)} ${labelText}` : `${build.name} · 레벨 ${String(build.level)} ${labelText}`;
   return {
     title,
     pathName: topPath?.name ?? null,

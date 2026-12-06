@@ -26,15 +26,15 @@ export const EMAIL_NOTES: {
   readonly lastWrong: string;
 } = {
   none: '',
-  invalid: 'That does not look like an email address.',
-  checking: 'Checking you are not a bot…',
-  botFailed: 'The bot check did not pass. Try again.',
-  sent: 'Check your email for a 6-digit code.',
-  wait: 'Too many codes asked for. Wait a little and try again.',
-  unavailable: 'Email sign-in is not available right now. Try again later.',
-  expired: 'That code has expired. Ask for a new one.',
-  locked: 'Too many wrong codes. Ask for a new one.',
-  lastWrong: 'That code is not right. Ask for a new one.',
+  invalid: '올바른 이메일 주소를 입력하세요.',
+  checking: '자동화 프로그램 여부 확인 중…',
+  botFailed: '자동화 프로그램 확인에 실패했습니다. 다시 시도하세요.',
+  sent: '이메일로 전송된 6자리 인증 코드를 확인하세요.',
+  wait: '인증 코드 요청 횟수가 너무 많습니다. 잠시 후 다시 시도하세요.',
+  unavailable: '현재 이메일 로그인을 사용할 수 없습니다. 나중에 다시 시도하세요.',
+  expired: '인증 코드가 만료되었습니다. 새 코드를 요청하세요.',
+  locked: '인증 코드 입력 오류 횟수를 초과했습니다. 새 코드를 요청하세요.',
+  lastWrong: '인증 코드가 올바르지 않습니다. 새 코드를 요청하세요.',
 };
 
 const ADDRESS: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
@@ -51,7 +51,7 @@ function problem(step: EmailStep, note: string): EmailEntry {
 
 export function wrongNote(attemptsLeft: number): string {
   if (attemptsLeft <= 0) return EMAIL_NOTES.lastWrong;
-  return `That code is not right. ${attemptsLeft} ${attemptsLeft === 1 ? 'try' : 'tries'} left.`;
+  return `인증 코드가 올바르지 않습니다. 남은 시도 횟수: ${attemptsLeft}회.`;
 }
 
 export function closedEntry(): EmailEntry {

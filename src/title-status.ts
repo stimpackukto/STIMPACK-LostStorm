@@ -10,8 +10,8 @@ export const STATUS_LINE = {
 } as const;
 
 export const TITLE_NOTICES = {
-  freshStart: 'A new storm has begun.',
-  setAside: 'Your earlier save could not be read and was set aside. A new journey starts here.',
+  freshStart: '새로운 폭풍이 시작되었습니다.',
+  setAside: '이전 저장 데이터를 읽을 수 없어 별도로 보관했습니다. 새로운 여정을 시작합니다.',
 } as const;
 
 export interface LineEnd {

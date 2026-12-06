@@ -13,22 +13,22 @@ const STATUS = {
 } as const;
 
 const NOTICE_TEXT: Readonly<Record<NoticeReason, string>> = {
-  wrong_weapon: 'Needs another weapon',
-  wall_full: 'Wall at maximum length',
-  no_mana: 'Not enough mana',
-  on_cooldown: 'Not ready yet',
-  inventory_full: 'Inventory is full',
-  flask_empty: 'The flask is empty',
-  life_full: 'Life is already full',
-  mana_full: 'Mana is already full',
-  no_gold: 'Not enough gold',
-  stash_full: 'Stash is full',
-  legendary_limit: 'Three Legendary items are already worn',
-  portal_town: 'No way opens from here',
-  portal_boss: 'The fight holds the way shut',
-  unidentified: 'It has to be identified before it can be worn',
-  run_refused: 'That descent cannot be set',
-  duel_gear: 'Your gear is set aside for the duel',
+  wrong_weapon: '다른 무기를 장착해야 합니다.',
+  wall_full: '벽이 최대 길이에 도달했습니다.',
+  no_mana: '마나가 부족합니다.',
+  on_cooldown: '아직 사용할 수 없습니다.',
+  inventory_full: '인벤토리가 가득 찼습니다.',
+  flask_empty: '물약이 비어 있습니다.',
+  life_full: '생명력이 이미 가득 찼습니다.',
+  mana_full: '마나가 이미 가득 찼습니다.',
+  no_gold: '골드가 부족합니다.',
+  stash_full: '창고가 가득 찼습니다.',
+  legendary_limit: '전설 아이템을 이미 3개 장착하고 있습니다.',
+  portal_town: '이곳에서는 차원문을 열 수 없습니다.',
+  portal_boss: '전투 중에는 차원문을 열 수 없습니다.',
+  unidentified: '장착하려면 먼저 감정해야 합니다.',
+  run_refused: '해당 던전 입장 조건을 설정할 수 없습니다.',
+  duel_gear: '결투를 위해 기존 장비를 별도로 보관했습니다.',
 };
 
 export interface Notices {
@@ -115,10 +115,10 @@ export function createSurgeStatus(parent: HTMLElement): WorldStatus {
         surging = inSurgeZone;
         element.classList.toggle('visible', inSurgeZone);
       }
-      if (inSurgeZone) setText(surge, `Surge ${world.surge}`, true);
+      if (inSurgeZone) setText(surge, `폭풍 쇄도 ${world.surge}단계`, true);
       const timer: number | null = world.surgeTimer;
       const active: boolean = timer !== null;
-      if (timer !== null) setText(gather, `The storm gathers… ${Math.max(0, Math.ceil(timer))}`, true);
+      if (timer !== null) setText(gather, `폭풍이 모여듭니다… ${Math.max(0, Math.ceil(timer))}`, true);
       if (active !== gathering) {
         gathering = active;
         gather.classList.toggle('visible', active);

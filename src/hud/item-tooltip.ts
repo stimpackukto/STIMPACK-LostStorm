@@ -38,28 +38,28 @@ export function threatFor(content: Content, visited: readonly string[], zone: Zo
 }
 
 export const TOOLTIP_WORDS: { readonly unverified: string; readonly unidentified: string; readonly unread: string } = {
-  unverified: 'Unverified',
-  unidentified: 'Unidentified',
-  unread: 'Its lines are hidden until the Appraiser in the Hideout reads it.',
+  unverified: '미검증',
+  unidentified: '미감정',
+  unread: '은신처의 감정사가 감정하기 전까지 속성이 표시되지 않습니다.',
 };
 
 const MATERIAL_NAMES: Readonly<Record<ArmourMaterial, string>> = {
-  cloth: 'Cloth',
-  leather: 'Leather',
-  mail: 'Mail',
-  plate: 'Plate',
+  cloth: '천',
+  leather: '가죽',
+  mail: '사슬갑옷',
+  plate: '판금',
 };
 
 export const USE_WORDS: Readonly<Record<ItemUse['type'], string>> = {
-  portal: 'Opens a way to the Hideout. Step through it again to come back here.',
+  portal: '은신처로 통하는 길을 엽니다. 다시 통과하면 이곳으로 돌아옵니다.',
 };
 
 const VERDICT_WORDS: Readonly<Record<VerdictKind, string>> = {
-  better: 'Better',
-  worse: 'Worse',
-  trade: 'Trade',
-  same: 'Same',
-  switch: 'Other weapon',
+  better: '향상',
+  worse: '하락',
+  trade: '거래',
+  same: '동일',
+  switch: '다른 무기',
 };
 
 function deltaClass(delta: number | null): string {
@@ -78,7 +78,7 @@ function appendHeadline(parent: HTMLElement, headline: Headline): void {
   const block: HTMLDivElement = el('div', 'tip-headline', parent);
   if (headline.kind === 'damage') {
     label('tip-headline-value', `${Math.round(headline.min)}–${Math.round(headline.max)}`, block);
-    label('tip-headline-name', 'Damage', block);
+    label('tip-headline-name', '피해량', block);
     if (headline.delta !== null && headline.delta !== 0) label(`tip-delta${deltaClass(headline.delta)}`, `${headline.delta > 0 ? '+' : '−'}${Math.abs(headline.delta)} base hit`, block);
     return;
   }
@@ -128,7 +128,7 @@ function itemCard(api: HudApi, item: ItemInstance, equipped: ItemInstance | null
   const material: ArmourMaterial | null = base?.material ?? null;
   const kind: string = slot === null ? '' : material === null ? SLOT_NAMES[slot] : `${MATERIAL_NAMES[material]} ${SLOT_NAMES[slot]}`;
   label('tip-sub', slot === null ? rarity.name : `${rarity.name} ${kind}`, heading);
-  label('tip-sub', `Item level ${item.level}`, heading);
+  label('tip-sub', `아이템 레벨 ${item.level}`, heading);
   if (base !== null && base.stack > 1) label('tip-sub', heldText(countOf(item), base.stack), heading);
   if (api.unverified(item)) label('tip-sub tip-unverified', TOOLTIP_WORDS.unverified, heading);
   if (isUnidentified(item)) {
@@ -160,7 +160,7 @@ export function itemTooltip(api: HudApi, item: ItemInstance, equipped: ItemInsta
   pair.append(itemCard(api, item, equipped, !worn, hint, 'tip'));
   if (equipped !== null && !isUnidentified(item)) {
     const side: HTMLElement = itemCard(api, equipped, null, false, null, 'tip tip-equipped');
-    label('tip-sub', 'Equipped', side);
+    label('tip-sub', '장착 중', side);
     pair.append(side);
   }
   return pair;

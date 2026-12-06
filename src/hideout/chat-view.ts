@@ -10,16 +10,16 @@ import type { Mutes } from './mute.ts';
 import { draftWithSpoken } from './push-to-talk.ts';
 
 export const CHAT_VIEW = {
-  placeholder: 'Press Enter to talk',
-  typingPlaceholder: 'Type a message, or /dm name',
-  namePlaceholder: 'Your name',
+  placeholder: 'Enter 키로 채팅',
+  typingPlaceholder: '메시지 입력 또는 /dm 이름',
+  namePlaceholder: '내 이름',
   nameChars: 32,
   closeKey: 'Escape',
   swapMs: 320,
   addressed: '→',
   stays: '.player-menu',
-  chipLabel: 'Open chat',
-  foldLabel: 'Fold chat',
+  chipLabel: '채팅 열기',
+  foldLabel: '채팅 접기',
 } as const;
 
 const CHIP_ICON: string = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 5.5h15a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1h-8.2L7 20v-3.5H4.5a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Z"/></svg>';
@@ -90,12 +90,12 @@ export function createChatView(options: ChatViewOptions): ChatView {
   const general: HTMLButtonElement = make('button', 'chat-channel chat-general active', channels);
   general.type = 'button';
   general.textContent = CHAT_WORDS.general;
-  general.setAttribute('aria-label', 'Back to General');
+  general.setAttribute('aria-label', '전체 채팅으로 돌아가기');
   const partyTab: HTMLDivElement = make('div', 'chat-channel-slot', channels);
   const partyButton: HTMLButtonElement = make('button', 'chat-channel chat-party-tab', partyTab);
   partyButton.type = 'button';
   partyButton.textContent = CHAT_WORDS.party;
-  partyButton.setAttribute('aria-label', 'Speak to your party');
+  partyButton.setAttribute('aria-label', '파티 채팅');
   const whisperTab: HTMLDivElement = make('div', 'chat-channel-slot', channels);
   const whisperName: HTMLSpanElement = make('span', 'chat-channel chat-whisper-tab', whisperTab);
   const partiesSlot: HTMLDivElement = make('div', 'chat-slot', head);
@@ -130,7 +130,7 @@ export function createChatView(options: ChatViewOptions): ChatView {
   let open: boolean = false;
   let lastSaid: string | null = null;
   swapText(to, destination({ kind: 'general' }));
-  swapText(readerLine, 'Everyone online reads this.');
+  swapText(readerLine, '접속 중인 모든 플레이어에게 표시됩니다.');
   swapText(chipLine, chipText([], (): boolean => false));
 
   const muted = (name: string): boolean => options.mutes.has(name);
@@ -188,7 +188,7 @@ export function createChatView(options: ChatViewOptions): ChatView {
     input.autocomplete = 'off';
     const save: HTMLButtonElement = make('button', 'chat-reason', form);
     save.type = 'submit';
-    save.textContent = 'Save';
+    save.textContent = '저장';
     const stop = (event: KeyboardEvent): void => {
       event.stopPropagation();
       if (event.type === 'keydown' && event.code === CHAT_VIEW.closeKey) input.blur();
@@ -239,7 +239,7 @@ export function createChatView(options: ChatViewOptions): ChatView {
       case 'whisper': {
         const element: HTMLLIElement = make('li', `chat-row chat-whisper ${entry.dir}`);
         const inner: HTMLDivElement = make('div', 'chat-row-inner', element);
-        make('span', 'chat-dir', inner).textContent = entry.dir === 'from' ? 'From' : 'To';
+        make('span', 'chat-dir', inner).textContent = entry.dir === 'from' ? '보낸 사람' : '받는 사람';
         nameButton(inner, entry.with, entry.dir === 'from' ? entry.line : null);
         make('span', 'chat-text', inner).textContent = entry.line.text;
         return element;

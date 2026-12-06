@@ -9,8 +9,8 @@ export const ASK_PROMPT = {
   campFlag: 'camp',
   campValue: 'reached',
   showSeconds: 45,
-  line: 'How is the alpha so far?',
-  later: 'Not now',
+  line: '지금까지 알파 버전을 플레이한 소감은 어떠신가요?',
+  later: '나중에',
 } as const;
 
 export interface AskFacts {

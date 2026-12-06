@@ -27,7 +27,7 @@ export function profileSlots(profile: CharacterProfile, batch: number): readonly
 }
 
 export function profileHeadline(content: Content, profile: CharacterProfile): string {
-  const parts: string[] = [`Level ${String(profile.level)}`, heroOf(content, profile.hero).name];
+  const parts: string[] = [`레벨 ${String(profile.level)}`, heroOf(content, profile.hero).name];
   if (profile.furthest !== '') parts.push(profile.furthest);
   return parts.join(PROFILE_MODEL.separator);
 }
@@ -43,7 +43,7 @@ export function buildSkills(content: Content, build: ProfileBuild | null): reado
 }
 
 export function placesText(places: number): string {
-  return places === 1 ? '1 Skill Tree point spent' : `${String(places)} Skill Tree points spent`;
+  return `사용한 스킬 트리 포인트 ${String(places)}개`;
 }
 
 export function profileFigure(content: Content, profile: CharacterProfile): ProfileFigure {

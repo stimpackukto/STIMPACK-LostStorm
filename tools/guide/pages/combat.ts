@@ -22,7 +22,7 @@ function times(scale: number): string {
 }
 
 function more(scale: number): string {
-  return scale >= 1 ? `${percent(scale - 1)} more` : `${percent(1 - scale)} less`;
+  return scale >= 1 ? `${percent(scale - 1)} 증가` : `${percent(1 - scale)} 감소`;
 }
 
 function rank(data: GuideData, id: string): PackRankDef {
@@ -32,18 +32,18 @@ function rank(data: GuideData, id: string): PackRankDef {
 }
 
 function scaleLine(scale: RankScale): string {
-  return `${more(scale.life)} life, ${more(scale.damage)} damage, ${times(scale.xp)} experience`;
+  return `생명력 ${more(scale.life)}, 피해량 ${more(scale.damage)}, 경험치 ${times(scale.xp)}`;
 }
 
 function modEffect(data: GuideData, mod: MonsterModDef): string {
   const parts: string[] = [];
-  if (mod.speedScale !== 1) parts.push(`moves ${percent(Math.abs(mod.speedScale - 1))} ${mod.speedScale > 1 ? 'faster' : 'slower'}`);
-  if (mod.lifeScale !== 1) parts.push(`has ${more(mod.lifeScale)} life`);
-  if (mod.damageScale !== 1) parts.push(`hits ${percent(Math.abs(mod.damageScale - 1))} ${mod.damageScale > 1 ? 'harder' : 'softer'}`);
-  if (mod.sizeScale > 1) parts.push('is bigger');
-  if (mod.staggerScale < 1) parts.push(`is staggered ${percent(1 - mod.staggerScale)} less`);
-  if (mod.regen > 0) parts.push(`heals ${percent(mod.regen)} of its life a second once it has gone a while without being hit`);
-  if (mod.deathSkill !== null) parts.push(`bursts a moment after it dies, where it fell (${esc(skill(data, mod.deathSkill).name)}), so step away from it`);
+  if (mod.speedScale !== 1) parts.push(`이동 속도 ${percent(Math.abs(mod.speedScale - 1))} ${mod.speedScale > 1 ? '증가' : '감소'}`);
+  if (mod.lifeScale !== 1) parts.push(`생명력 ${more(mod.lifeScale)}`);
+  if (mod.damageScale !== 1) parts.push(`공격 피해량 ${percent(Math.abs(mod.damageScale - 1))} ${mod.damageScale > 1 ? '증가' : '감소'}`);
+  if (mod.sizeScale > 1) parts.push('몸집 증가');
+  if (mod.staggerScale < 1) parts.push(`경직 ${percent(1 - mod.staggerScale)} 감소`);
+  if (mod.regen > 0) parts.push(`일정 시간 피격되지 않으면 초당 생명력의 ${percent(mod.regen)} 회복`);
+  if (mod.deathSkill !== null) parts.push(`사망 직후 해당 위치에서 폭발(${esc(skill(data, mod.deathSkill).name)})하므로 멀리 피하세요`);
   return parts.join(', ');
 }
 
@@ -77,10 +77,10 @@ function phaseText(data: GuideData, phase: BossPhase, index: number, all: readon
   const now: ReadonlySet<string> = new Set<string>(skills.map((entry: SkillDef): string => entry.id));
   const added: SkillDef[] = skills.filter((entry: SkillDef): boolean => !before.has(entry.id));
   const dropped: SkillDef[] = index === 0 ? [] : phaseSkills(data, all[index - 1] ?? phase).filter((entry: SkillDef): boolean => !now.has(entry.id));
-  const when: string = index === 0 ? 'From the start' : `Below ${percent(phase.below)} of its life`;
+  const when: string = index === 0 ? '전투 시작부터' : `생명력 ${percent(phase.below)} 미만`;
   const what: string = added.map((entry: SkillDef): string => `<b>${esc(entry.name)}</b>: ${esc(entry.description)}`).join(' ');
-  const gone: string = dropped.length === 0 ? '' : ` It stops using ${esc(list(dropped.map((entry: SkillDef): string => entry.name)))}.`;
-  return `${when}. ${index === 0 ? 'It uses' : 'It adds'} ${what}${gone}`;
+  const gone: string = dropped.length === 0 ? '' : ` ${esc(list(dropped.map((entry: SkillDef): string => entry.name)))} 사용을 중단합니다.`;
+  return `${when}: ${index === 0 ? '사용 스킬' : '추가 스킬'} — ${what}${gone}`;
 }
 
 function typedSkills(data: GuideData, type: 'storm' | 'frost'): string[] {
@@ -94,7 +94,7 @@ function typedSkills(data: GuideData, type: 'storm' | 'frost'): string[] {
 export function gapRows(data: GuideData): string[][] {
   const gap = data.content.player.xp.gap;
   const hero: number = COMBAT_PAGE.gapHero;
-  return COMBAT_PAGE.gapSteps.map((step: number): string[] => [step === 0 ? 'Your level' : `${step} levels apart`, percent(gapScale(gap, hero, hero - step))]);
+  return COMBAT_PAGE.gapSteps.map((step: number): string[] => [step === 0 ? '캐릭터와 동일한 레벨' : `${step}레벨 차이`, percent(gapScale(gap, hero, hero - step))]);
 }
 
 export function combatPage(data: GuideData): PageBody {
@@ -108,96 +108,96 @@ export function combatPage(data: GuideData): PageBody {
   const manaPerLevel: number = per.find((mod): boolean => mod.stat === 'maxMana')?.value ?? 0;
   const lifePerLevel: number = per.find((mod): boolean => mod.stat === 'maxLife')?.value ?? 0;
   return {
-    kicker: 'Guide',
-    title: 'How combat works',
-    lede: 'What decides how hard you hit, how much of it you take, and why some fights go badly.',
-    description: 'How combat works in The Lost Storm: damage, critical strikes, armour, resistances, mana, stagger, experience, magic and rare packs, and the first boss.',
+    kicker: '가이드',
+    title: '전투 시스템',
+    lede: '공격 피해량과 받는 피해를 결정하는 요소, 그리고 전투에서 주의할 점을 알아봅니다.',
+    description: 'The Lost Storm 전투 가이드: 피해량, 치명타, 방어력, 저항, 마나, 경직, 경험치, 마법 및 희귀 몬스터 무리와 첫 보스.',
     body: [
       section(
         'damage',
-        'Damage',
+        '피해량',
         [
           para(
-            'Every skill you use starts from your weapon. A hit rolls a number in your weapon\'s damage range, adds your Damage bonus, and takes the share of that the skill uses. Some skills add a little damage of their own on top. Then the hit may be a critical strike.',
-            'So a better weapon makes every skill stronger, spells included. "Damage" on the tree and on gear is a bonus to all of it; "damage for weapon skills" or "damage for lightning skills" counts only for that kind of skill.',
-            `You start with a ${decimal(base.damageMin, 0)} to ${decimal(base.damageMax, 0)} damage range of your own, and every level adds a little to it. Your weapon adds far more.`,
+            '모든 스킬의 피해량은 무기를 기반으로 계산됩니다. 공격 시 무기의 피해량 범위에서 수치를 결정하고 피해량 보너스와 스킬의 피해 배율을 적용합니다. 일부 스킬은 자체 추가 피해량도 적용하며, 치명타가 발생할 수도 있습니다.',
+            '따라서 좋은 무기는 주문을 포함한 모든 스킬을 강화합니다. 스킬 트리와 장비의 피해량 보너스는 전체 스킬에 적용되지만, 무기 스킬 피해량이나 번개 스킬 피해량 보너스는 해당 유형에만 적용됩니다.',
+            `기본 피해량은 ${decimal(base.damageMin, 0)}~${decimal(base.damageMax, 0)}이며 레벨마다 조금씩 증가합니다. 무기는 이보다 훨씬 많은 피해량을 추가합니다.`,
           ),
           subsection(
-            'Critical strikes',
-            para(`A critical strike multiplies the hit. You start with a ${percent(base.critChance)} chance and a ${times(base.critMultiplier)} multiplier. Chance stops counting at ${capPercent(data, 'critChance')}; the multiplier has no cap.`),
+            '치명타',
+            para(`치명타가 발생하면 피해량에 배율을 적용합니다. 기본 치명타 확률은 ${percent(base.critChance)}, 피해 배율은 ${times(base.critMultiplier)}입니다. 치명타 확률 상한은 ${capPercent(data, 'critChance')}이며 피해 배율에는 상한이 없습니다.`),
           ),
         ].join('\n'),
       ),
       section(
         'defence',
-        'Armour and resistances',
+        '방어력과 저항',
         [
-          para(`Armour takes a share off every hit you take. The first points count the most: ${ARMOUR_HALF_POINT} armour takes off ${percent(armourReduction(ARMOUR_HALF_POINT, rules.armourCap))}, and no amount takes off more than ${percent(rules.armourCap)}.`),
-          table({ head: ['Armour', 'Taken off each hit'], rows: COMBAT_PAGE.armourSamples.map((value: number): string[] => [String(value), percent(armourReduction(value, rules.armourCap))]) }),
+          para(`방어력은 받는 피해를 일정 비율 감소시킵니다. 낮은 방어력 구간에서 증가 효과가 가장 크며, 방어력 ${ARMOUR_HALF_POINT}에서는 ${percent(armourReduction(ARMOUR_HALF_POINT, rules.armourCap))}만큼 감소합니다. 최대 피해 감소율은 ${percent(rules.armourCap)}입니다.`),
+          table({ head: ['방어력', '피해 감소율'], rows: COMBAT_PAGE.armourSamples.map((value: number): string[] => [String(value), percent(armourReduction(value, rules.armourCap))]) }),
           para(
-            `Storm and frost resistance take a further share off hits of that kind, after armour. They stop at ${percent(rules.cap)}. The storm hits you will meet are ${esc(list(typedSkills(data, 'storm')))}; the frost ones are ${esc(list(typedSkills(data, 'frost')))}. Everything else is plain physical damage, which only armour lowers.`,
+            `폭풍 및 냉기 저항은 방어력 적용 후 해당 속성 피해를 추가로 줄입니다. 최대 저항은 ${percent(rules.cap)}입니다. 폭풍 속성 공격은 ${esc(list(typedSkills(data, 'storm')))}, 냉기 속성 공격은 ${esc(list(typedSkills(data, 'frost')))}입니다. 나머지는 방어력으로만 감소하는 물리 피해입니다.`,
           ),
-          para(`Life is the other half of staying alive. You start with ${decimal(base.maxLife, 0)} and gain ${decimal(lifePerLevel, 0)} with every level.`),
+          para(`생명력도 생존에 중요합니다. 기본 생명력은 ${decimal(base.maxLife, 0)}이며 레벨마다 ${decimal(lifePerLevel, 0)}씩 증가합니다.`),
         ].join('\n'),
       ),
       section(
         'mana',
-        'Mana',
+        '마나',
         para(
-          `Skills cost mana; ${esc(skill(data, 'cleave').name)} and ${esc(skill(data, 'dodge_roll').name)} cost none. You start with ${decimal(base.maxMana, 0)}, gain ${decimal(manaPerLevel, 0)} with every level, and regain ${decimal(base.manaRegen, 1)} a second. The mana flask on 2 refills it faster. A spell build runs out of mana long before it runs out of cooldowns, so mana on gear and on the tree matters to it.`,
+          `스킬은 마나를 소모하지만 ${esc(skill(data, 'cleave').name)}와 ${esc(skill(data, 'dodge_roll').name)}는 소모하지 않습니다. 기본 마나는 ${decimal(base.maxMana, 0)}이며 레벨마다 ${decimal(manaPerLevel, 0)} 증가하고 초당 ${decimal(base.manaRegen, 1)} 회복합니다. 2번 키의 마나 물약으로 더 빠르게 회복할 수 있습니다. 주문 중심 빌드는 재사용 대기시간보다 마나 부족이 먼저 문제가 되므로 장비와 스킬 트리의 마나 옵션이 중요합니다.`,
         ),
       ),
       section(
         'stagger',
-        'Stagger and knockback',
+        '경직과 밀쳐내기',
         [
           para(
-            'Every hit pushes the enemy back a little and staggers it for a moment. A staggered enemy that was winding up an attack loses that attack. Heavier skills push further and stagger longer: a charged blow or a slam can stop a big swing that a quick cut would not.',
-            'Some big attacks pass a point where they can no longer be stopped by a light hit. Only a heavy one breaks them then. Unyielding enemies are staggered less, and the boss is never staggered and barely moves when struck.',
+            '공격이 적중하면 적을 조금 밀쳐내고 잠시 경직시킵니다. 공격을 준비하던 적이 경직되면 해당 공격이 취소됩니다. 강력한 스킬일수록 더 멀리 밀쳐내고 경직 시간이 길어집니다. 충전 공격이나 강타는 빠른 베기로 막을 수 없는 강력한 공격도 저지할 수 있습니다.',
+            '일부 강력한 공격은 준비 단계가 일정 수준을 넘으면 약한 공격으로 저지할 수 없습니다. 이때는 강력한 공격만 저지할 수 있습니다. 불굴 특성의 적은 경직이 적으며 보스는 경직되지 않고 피격 시에도 거의 밀려나지 않습니다.',
           ),
-          note(`Watch for the wind-up. The bigger the attack, the longer the wind-up, and the more it pays to roll away or hit it with something heavy before it lands.`),
+          note(`공격 준비 동작을 주시하세요. 강력한 공격일수록 준비 시간이 길기 때문에 적중하기 전에 구르기로 피하거나 강력한 공격으로 저지하는 것이 좋습니다.`),
         ].join('\n'),
       ),
       section(
         'xp',
-        'Experience and the level gap',
+        '경험치와 레벨 차이',
         [
           para(
-            `In ${esc(zone(data, 'hall_of_time').name)} and ${esc(zone(data, 'keepers_gate').name)} the enemies are your level, so there is always a fair fight in front of you. Enemies far from your level, above or below, give less experience. Up to ${gapBand(gap, COMBAT_PAGE.gapHero)} levels apart (a little more as you grow) there is no loss; past that it falls off quickly.`,
+            `${esc(zone(data, 'hall_of_time').name)}과 ${esc(zone(data, 'keepers_gate').name)}의 적은 캐릭터 레벨에 맞춰 등장합니다. 캐릭터보다 레벨이 너무 높거나 낮은 적은 경험치를 적게 줍니다. ${gapBand(gap, COMBAT_PAGE.gapHero)}레벨 차이까지는 감소가 없고(성장하면 허용 범위가 조금 늘어납니다), 그 이상부터는 빠르게 감소합니다.`,
           ),
-          table({ head: ['Enemy level', 'Experience you get'], rows: gapRows(data), caption: `For a level ${COMBAT_PAGE.gapHero} character` }),
-          para(`Dying costs ${percent(data.content.player.deathPenalty.xpPercent)} of the experience you need for your next level. It never takes a level away.`),
+          table({ head: ['적 레벨', '획득 경험치'], rows: gapRows(data), caption: `캐릭터 ${COMBAT_PAGE.gapHero}레벨 기준` }),
+          para(`사망하면 다음 레벨에 필요한 경험치의 ${percent(data.content.player.deathPenalty.xpPercent)}를 잃습니다. 레벨 자체는 내려가지 않습니다.`),
         ].join('\n'),
       ),
       section(
         'packs',
-        'Magic and rare packs',
+        '마법 및 희귀 몬스터 무리',
         [
-          para(`Most packs are plain. Some glow: blue for magic, gold for rare. The deeper you are in levels, the more of them there are.`),
+          para(`대부분은 일반 몬스터 무리입니다. 일부는 빛을 내며 마법 등급은 파란색, 희귀 등급은 금색으로 표시됩니다. 레벨이 높아질수록 더 자주 등장합니다.`),
           terms([
             [
               `<span style="color: ${esc(magic.color)}">${esc(magic.name)}</span>`,
-              `About ${percent(magic.chance?.base ?? 0)} of packs at first, up to ${percent(magic.chance?.max ?? 0)}. Every member has ${scaleLine(magic.members)}, and one trait from the list below. They drop more items.`,
+              `초기 등장 확률은 약 ${percent(magic.chance?.base ?? 0)}, 최대 ${percent(magic.chance?.max ?? 0)}입니다. 모든 구성원에게 ${scaleLine(magic.members)} 및 아래 특성 중 하나가 적용됩니다. 더 많은 아이템을 떨어뜨립니다.`,
             ],
             [
               `<span style="color: ${esc(rare.color)}">${esc(rare.name)}</span>`,
-              `About ${percent(rare.chance?.base ?? 0)} of packs at first, up to ${percent(rare.chance?.max ?? 0)}. The members have ${scaleLine(rare.members)}. The leader has a two-word name, ${scaleLine(rare.leader ?? rare.members)}, ${rare.leader?.mods ?? 0} traits, and always drops ${rare.leader?.items ?? 0} extra items that are at least magic.`,
+              `초기 등장 확률은 약 ${percent(rare.chance?.base ?? 0)}, 최대 ${percent(rare.chance?.max ?? 0)}입니다. 구성원에게 ${scaleLine(rare.members)}이 적용됩니다. 우두머리는 두 단어로 된 이름과 ${scaleLine(rare.leader ?? rare.members)}, 특성 ${rare.leader?.mods ?? 0}개를 지니며, 마법 등급 이상의 추가 아이템을 항상 ${rare.leader?.items ?? 0}개 떨어뜨립니다.`,
             ],
           ]),
-          subsection('Traits', bullets(poolMods(data).map((mod: MonsterModDef): string => `<b>${esc(mod.prefix)}</b>: ${modEffect(data, mod)}.`))),
+          subsection('특성', bullets(poolMods(data).map((mod: MonsterModDef): string => `<b>${esc(mod.prefix)}</b>: ${modEffect(data, mod)}.`))),
         ].join('\n'),
       ),
       section(
         'boss',
-        `The boss: ${boss.name}`,
+        `보스: ${boss.name}`,
         [
           para(
-            `${esc(boss.name)} waits at ${esc(zone(data, 'keepers_gate').name)}, behind the gate that opens at level ${gateLevel(data)}. It is slow, it follows you, and it changes how it fights twice as it loses life. If you would rather meet it fresh, stop reading here.`,
+            `${esc(boss.name)}은 ${gateLevel(data)}레벨에 열리는 관문 너머 ${esc(zone(data, 'keepers_gate').name)}에서 기다립니다. 이동이 느리지만 플레이어를 추적하며 생명력이 줄어들면 전투 방식이 두 번 바뀝니다. 직접 공략법을 알아내고 싶다면 여기까지만 읽으세요.`,
           ),
           bullets(bossDef.phases.map((phase: BossPhase, index: number): string => phaseText(data, phase, index, bossDef.phases))),
           para(
-            `Every time it falls it drops ${bossDef.drop.items} items, each ${esc(rarityName(data, bossDef.drop.floor))} or better, and some gold. The first time, it also gives you ${percent(bossDef.firstKill?.xpShare ?? 0)} of a level.`,
-            `What helps: keep moving out of the sweep, never stand still inside the slowed ground, and roll through the lines that hold you. Each ${link('/guide/builds/', 'build page')} shows how often that build won against it.`,
+            `처치할 때마다 ${esc(rarityName(data, bossDef.drop.floor))} 등급 이상의 아이템 ${bossDef.drop.items}개와 골드를 떨어뜨립니다. 최초 처치 시에는 한 레벨에 필요한 경험치의 ${percent(bossDef.firstKill?.xpShare ?? 0)}도 얻습니다.`,
+            `공략 요령: 휩쓸기 공격 범위에서 계속 벗어나고, 이동 속도를 늦추는 지면에 머물지 않으며, 이동을 제한하는 선은 구르기로 통과하세요. 각 ${link('/guide/builds/', '빌드 페이지')}에서 해당 빌드의 보스전 승률을 확인할 수 있습니다.`,
           ),
         ].join('\n'),
       ),

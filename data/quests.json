@@ -1,7 +1,7 @@
 [
   {
     "id": "out_of_the_mist",
-    "name": "Out of the Mist",
+    "name": "안개 밖으로",
     "requires": [],
     "when": [
       {
@@ -15,7 +15,7 @@
       {
         "id": "leave",
         "type": "either",
-        "text": "Leave the In-Between",
+        "text": "사이 공간을 벗어나기",
         "paths": [
           {
             "id": "hall",
@@ -24,7 +24,7 @@
             "x": 14,
             "z": 30,
             "radius": 6,
-            "text": "Leave the In-Between"
+            "text": "사이 공간을 벗어나기"
           },
           {
             "id": "rerouted",
@@ -33,7 +33,7 @@
             "x": 24,
             "z": 20,
             "radius": 8,
-            "text": "Reach the fire",
+            "text": "모닥불에 도달하기",
             "when": [
               {
                 "type": "flag",
@@ -51,7 +51,7 @@
   },
   {
     "id": "to_the_waystation",
-    "name": "Find shelter",
+    "name": "피난처 찾기",
     "requires": [
       "out_of_the_mist",
       "the_first_taker"
@@ -64,7 +64,7 @@
         "x": 24,
         "z": 20,
         "radius": 8,
-        "text": "Reach the fire",
+        "text": "모닥불에 도달하기",
         "sets": {
           "camp": "reached"
         }
@@ -73,7 +73,7 @@
   },
   {
     "id": "the_first_taker",
-    "name": "The First Moment",
+    "name": "첫 번째 순간",
     "requires": [
       "out_of_the_mist"
     ],
@@ -82,7 +82,7 @@
       {
         "id": "put_down",
         "type": "moment",
-        "text": "Watch for lightning. It reveals a memory caught in time.",
+        "text": "번개를 주시하세요. 시간에 갇힌 기억을 드러냅니다.",
         "sets": {
           "first_moment": "cleared"
         }
@@ -91,7 +91,7 @@
   },
   {
     "id": "wardens_lesson",
-    "name": "The Warden's Lesson",
+    "name": "수호대원의 가르침",
     "requires": [
       "to_the_waystation",
       "the_first_taker"
@@ -102,7 +102,7 @@
         "type": "talk",
         "npc": "warden_guide",
         "talk": "warden_guide_lesson",
-        "text": "Talk to the Warden Guide",
+        "text": "수호대 안내자와 대화하기",
         "sets": {
           "fire_lesson": "given"
         }
@@ -111,7 +111,7 @@
   },
   {
     "id": "the_gate",
-    "name": "The Last Gate",
+    "name": "마지막 관문",
     "requires": [
       "wardens_lesson"
     ],
@@ -121,7 +121,7 @@
         "type": "defeat",
         "monster": "timekeeper_gatekeeper",
         "text": "",
-        "waiting": "The Last Gate opens at level 8",
+        "waiting": "마지막 관문은 레벨 8에 열립니다",
         "when": [
           {
             "type": "level",
@@ -136,7 +136,7 @@
   },
   {
     "id": "the_bottom",
-    "name": "The Bottom of the Hourfall",
+    "name": "시간낙하의 밑바닥",
     "requires": [],
     "when": [
       {
@@ -148,7 +148,7 @@
       {
         "id": "caves",
         "type": "either",
-        "text": "Find the Warden in the Hourfall Caves",
+        "text": "시간낙하 동굴에서 수호대원 찾기",
         "sets": {
           "warden_ahead": "ahead"
         },
@@ -158,7 +158,7 @@
             "type": "talk",
             "npc": "warden_below",
             "talk": "warden_below_caves",
-            "text": "Find the Warden in the Hourfall Caves"
+            "text": "시간낙하 동굴에서 수호대원 찾기"
           },
           {
             "id": "caves_skip",
@@ -167,7 +167,7 @@
             "x": 150,
             "z": 126,
             "radius": 12,
-            "text": "Find the Warden in the Hourfall Caves"
+            "text": "시간낙하 동굴에서 수호대원 찾기"
           }
         ]
       },
@@ -178,14 +178,14 @@
         "x": 150,
         "z": 126,
         "radius": 12,
-        "text": "Meet the Warden at the bottom of the Hourfall Caves"
+        "text": "시간낙하 동굴 최하층에서 수호대원 만나기"
       },
       {
         "id": "hold",
         "type": "talk",
         "npc": "warden_below",
         "talk": "warden_below_hold",
-        "text": "Speak with the Warden",
+        "text": "수호대원과 대화하기",
         "sets": {
           "warden_stand": "held"
         }
@@ -194,14 +194,14 @@
         "id": "reclaimer",
         "type": "defeat",
         "monster": "timekeeper_reclaimer",
-        "text": "Hold the way beside the Warden"
+        "text": "수호대원과 함께 길을 지키기"
       },
       {
         "id": "go",
         "type": "talk",
         "npc": "warden_below",
         "talk": "warden_below_go",
-        "text": "Speak with the Warden",
+        "text": "수호대원과 대화하기",
         "sets": {
           "warden_fell": "fell"
         }
@@ -213,7 +213,7 @@
         "x": 91,
         "z": 23,
         "radius": 10,
-        "text": "Go down into the fire",
+        "text": "불길 속으로 내려가기",
         "sets": {
           "fall_passed": "passed"
         }
@@ -222,7 +222,7 @@
   },
   {
     "id": "the_count",
-    "name": "The Count",
+    "name": "집계",
     "requires": [],
     "when": [
       {
@@ -239,14 +239,14 @@
         "id": "break",
         "type": "defeat",
         "monster": "ledger_keeper",
-        "text": "Break the count in the Inner Hall"
+        "text": "내부 전당의 집계를 중단시키기"
       },
       {
         "id": "fire",
         "type": "talk",
         "npc": "reeve",
         "talk": "reeve_first",
-        "text": "Find Reeve at the fire in the Hideout",
+        "text": "은신처 모닥불에서 리브 찾기",
         "sets": {
           "reeve_freed": "freed"
         }
@@ -255,7 +255,7 @@
   },
   {
     "id": "the_next_count",
-    "name": "The Next Count",
+    "name": "다음 집계",
     "requires": [
       "the_count"
     ],
@@ -271,7 +271,7 @@
         "type": "talk",
         "npc": "reeve",
         "talk": "reeve_next",
-        "text": "Find Reeve at the fire in the Hideout",
+        "text": "은신처 모닥불에서 리브 찾기",
         "sets": {
           "next_count": "told"
         }
@@ -283,13 +283,13 @@
         "x": 84,
         "z": 29,
         "radius": 10,
-        "text": "Go out toward the Stilled Reach"
+        "text": "정지된 변경으로 향하기"
       }
     ]
   },
   {
     "id": "the_mended",
-    "name": "The Mended",
+    "name": "봉합된 자들",
     "requires": [],
     "when": [
       {
@@ -305,13 +305,13 @@
         "x": 261,
         "z": 29,
         "radius": 12,
-        "text": "Go into the Mended Ways"
+        "text": "봉합된 길로 들어가기"
       },
       {
         "id": "cut",
         "type": "defeat",
         "monster": "master_patchwright",
-        "text": "Cut the apprentice free in the Mended Ways",
+        "text": "봉합된 길에서 견습생을 해방하기",
         "sets": {
           "thread_cut": "cut"
         }
@@ -321,7 +321,7 @@
         "type": "talk",
         "npc": "thread",
         "talk": "thread_stopped",
-        "text": "Speak with the apprentice",
+        "text": "견습생과 대화하기",
         "sets": {
           "thread_freed": "freed"
         }
@@ -330,13 +330,13 @@
         "id": "loom",
         "type": "defeat",
         "monster": "the_loom",
-        "text": "Stop the Loom"
+        "text": "직조기 저지하기"
       }
     ]
   },
   {
     "id": "the_storm",
-    "name": "The Storm",
+    "name": "폭풍",
     "requires": [],
     "when": [
       {
@@ -352,14 +352,14 @@
         "x": 233,
         "z": 35,
         "radius": 12,
-        "text": "Go out to the Storm Rim"
+        "text": "폭풍의 가장자리로 나가기"
       },
       {
         "id": "warden",
         "type": "talk",
         "npc": "warden_returned",
         "talk": "warden_returned_found",
-        "text": "Find what waits at the far side of the Eye",
+        "text": "폭풍의 눈 반대편에 기다리는 것 찾기",
         "sets": {
           "warden_returned": "returned"
         }
@@ -371,14 +371,14 @@
         "x": 25,
         "z": 38,
         "radius": 10,
-        "text": "Go with the Warden into the Calm"
+        "text": "수호대원과 함께 고요의 영역으로 들어가기"
       },
       {
         "id": "stand",
         "type": "talk",
         "npc": "warden_returned",
         "talk": "warden_returned_stand",
-        "text": "Speak with the Warden",
+        "text": "수호대원과 대화하기",
         "sets": {
           "seeker_stand": "stood"
         }
@@ -387,20 +387,20 @@
         "id": "seeker",
         "type": "defeat",
         "monster": "the_seeker",
-        "text": "Stand beside the Warden against the Seeker"
+        "text": "수호대원과 함께 추적자에 맞서기"
       },
       {
         "id": "fire",
         "type": "talk",
         "npc": "warden_returned",
         "talk": "warden_returned_home",
-        "text": "Find the Warden at the Hideout fire"
+        "text": "은신처 모닥불에서 수호대원 찾기"
       }
     ]
   },
   {
     "id": "a_way_out",
-    "name": "A Way Out",
+    "name": "탈출로",
     "requires": [],
     "when": [
       {
@@ -417,13 +417,13 @@
         "x": 46.5,
         "z": 97,
         "radius": 11,
-        "text": "Follow the broken lamps out of the Calm"
+        "text": "부서진 등불을 따라 고요의 영역 벗어나기"
       },
       {
         "id": "sluice",
         "type": "defeat",
         "monster": "sluice_warden",
-        "text": "Defeat the Sluice Warden to reach the vault"
+        "text": "수문 수호자를 처치하고 수용소에 도달하기"
       },
       {
         "id": "vault",
@@ -432,7 +432,7 @@
         "x": 46.5,
         "z": 19.5,
         "radius": 12,
-        "text": "Follow the occupied cells to the far shutter",
+        "text": "수감자가 있는 감방을 따라 먼 쪽 차단문에 도달하기",
         "sets": {
           "vault_seen": "seen"
         }
@@ -441,7 +441,7 @@
   },
   {
     "id": "the_shared_threshold",
-    "name": "The Shared Threshold",
+    "name": "공동의 문턱",
     "requires": [
       "a_way_out"
     ],
@@ -460,19 +460,19 @@
         "x": 18,
         "z": 58.5,
         "radius": 11,
-        "text": "Find where the crossing is held shut"
+        "text": "통로가 봉쇄된 장소 찾기"
       },
       {
         "id": "marshal",
         "type": "defeat",
         "monster": "crossing_marshal",
-        "text": "Defeat the Crossing Marshal"
+        "text": "통로 원수 처치하기"
       },
       {
         "id": "custodian",
         "type": "defeat",
         "monster": "threshold_custodian",
-        "text": "Defeat the Threshold Custodian"
+        "text": "문턱 관리자 처치하기"
       },
       {
         "id": "choice",
@@ -481,7 +481,7 @@
         "x": 34.5,
         "z": 44.5,
         "radius": 21,
-        "text": "Open the crossing for everyone, or seal it and take the sheltered passage",
+        "text": "모두를 위해 통로를 열거나 봉쇄하고 안전한 통로 이용하기",
         "when": [
           {
             "type": "flag",
@@ -493,7 +493,7 @@
   },
   {
     "id": "left_for_others",
-    "name": "Left for Others",
+    "name": "다른 이를 위해 남긴 것",
     "requires": [],
     "when": [
       {
@@ -513,7 +513,7 @@
         "x": 34.5,
         "z": 22,
         "radius": 3.2,
-        "text": "Visit the supply table at the Landing",
+        "text": "도착지의 보급품 탁자 방문하기",
         "gift": {
           "rarity": "stormtouched",
           "items": 1
@@ -523,7 +523,7 @@
   },
   {
     "id": "the_untouched_again",
-    "name": "Left as You Found It",
+    "name": "발견한 그대로",
     "requires": [],
     "when": [
       {
@@ -541,7 +541,7 @@
         "type": "talk",
         "npc": "reeve",
         "talk": "reeve_column_again",
-        "text": "Speak with Reeve",
+        "text": "리브와 대화하기",
         "gift": {
           "rarity": "stormtouched",
           "items": 1
@@ -551,7 +551,7 @@
   },
   {
     "id": "the_untouched",
-    "name": "What You Left",
+    "name": "당신이 남긴 것",
     "requires": [
       "the_count"
     ],
@@ -571,7 +571,7 @@
         "type": "talk",
         "npc": "reeve",
         "talk": "reeve_column",
-        "text": "Speak with Reeve",
+        "text": "리브와 대화하기",
         "gift": {
           "rarity": "stormtouched",
           "items": 1
@@ -581,7 +581,7 @@
   },
   {
     "id": "the_stilled",
-    "name": "The Stilled",
+    "name": "멈춰 버린 자들",
     "requires": [],
     "when": [
       {
@@ -601,13 +601,13 @@
         "x": 84,
         "z": 29,
         "radius": 10,
-        "text": "Go out into the Stilled Reach"
+        "text": "정지된 변경으로 나가기"
       },
       {
         "id": "clear",
         "type": "defeat",
         "monster": "lamp_row_ringer",
-        "text": "Clear the Still around the lamplighter",
+        "text": "등불지기 주변의 정지된 자들 제거하기",
         "sets": {
           "wick_waking": "woken"
         }
@@ -617,7 +617,7 @@
         "type": "talk",
         "npc": "wick",
         "talk": "wick_woken",
-        "text": "Speak with the lamplighter",
+        "text": "등불지기와 대화하기",
         "sets": {
           "wick_freed": "freed"
         }
@@ -626,14 +626,14 @@
         "id": "first",
         "type": "defeat",
         "monster": "first_to_stop",
-        "text": "Defeat the First to Stop at the heart of the Reach"
+        "text": "변경의 중심부에서 최초로 멈춘 자 처치하기"
       },
       {
         "id": "lamps",
         "type": "talk",
         "npc": "wick",
         "talk": "wick_lamps",
-        "text": "Find Wick at the Hideout"
+        "text": "은신처에서 위크 찾기"
       }
     ]
   }

@@ -42,7 +42,7 @@ export function piecesCaption(readings: readonly PieceReading[]): string {
   const names: string[] = [];
   for (const reading of readings) if (!names.includes(reading.name)) names.push(reading.name);
   const standing: number = readings.filter((reading: PieceReading): boolean => reading.standing).length;
-  return names.length === 0 ? '' : `${names.join(' · ')} · ${standing} left`;
+  return names.length === 0 ? '' : `${names.join(' · ')} · ${standing}개 남음`;
 }
 
 export function createBossPieces(parent: HTMLElement): BossPieces {

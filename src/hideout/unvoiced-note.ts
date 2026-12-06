@@ -1,10 +1,10 @@
 import type { UnvoicedReason } from '../backend/voice-protocol.ts';
 
 export const UNVOICED_NOTES: Readonly<Record<UnvoicedReason, string>> = {
-  guest: 'Sign in to have your lines spoken aloud in the Hideout.',
-  level: 'Your lines are spoken aloud from level 5. Until then they go as text.',
-  daily: 'You have spoken your 60 lines aloud today. The rest go as text until tomorrow.',
-  budget: 'Spoken lines are resting until next month. Yours go as text.',
+  guest: '은신처에서 음성으로 대사를 재생하려면 로그인하세요.',
+  level: '5레벨부터 대사가 음성으로 재생됩니다. 그전에는 텍스트로 표시됩니다.',
+  daily: '오늘의 음성 대사 60회 한도를 모두 사용했습니다. 내일까지 텍스트로 표시됩니다.',
+  budget: '다음 달까지 음성 대사 재생이 중단됩니다. 대사는 텍스트로 표시됩니다.',
 };
 
 export interface UnvoicedNotes {

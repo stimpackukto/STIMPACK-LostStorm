@@ -1,8 +1,8 @@
 export const BROWSER_NOTICES = {
-  webgl: 'This browser cannot draw the game: it needs WebGL 2. Try an up-to-date Chrome, Edge, Firefox or Safari, or turn on hardware acceleration.',
-  old: 'This browser is too old to run the game. Update it, or try an up-to-date Chrome, Edge, Firefox or Safari.',
-  stopped: 'The storm could not finish loading. Reloading usually helps.',
-  reload: 'Reload',
+  webgl: '이 브라우저에서는 게임 화면을 표시할 수 없습니다. WebGL 2가 필요합니다. 최신 Chrome, Edge, Firefox 또는 Safari를 사용하거나 하드웨어 가속을 켜세요.',
+  old: '브라우저 버전이 너무 오래되어 게임을 실행할 수 없습니다. 브라우저를 업데이트하거나 최신 Chrome, Edge, Firefox 또는 Safari를 사용하세요.',
+  stopped: '게임을 불러오지 못했습니다. 새로고침하여 다시 시도하세요.',
+  reload: '새로고침',
 } as const;
 
 export const RETRY = {

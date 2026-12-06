@@ -49,7 +49,7 @@ function showLines(node: HTMLElement, lines: readonly RevealLine[], after: numbe
 
 export function createIdentifyPanel(parent: HTMLElement, context: HudContext): PanelView {
   const element: HTMLDivElement = el('div', 'hud-panel right beside trade-panel appraise-panel', parent);
-  element.dataset['tab'] = 'Identify';
+  element.dataset['tab'] = '감정';
   element.addEventListener('contextmenu', (event: MouseEvent): void => {
     event.preventDefault();
   });

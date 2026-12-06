@@ -8,22 +8,22 @@ import { el, label, setText } from './dom.ts';
 const MOUSE_BUTTONS: ReadonlyMap<number, string> = new Map<number, string>([[2, BINDING.rightMouse]]);
 
 const COPY = {
-  idle: 'Pick an action, then press the new key. Esc cancels.',
-  waiting: 'Press a key for',
-  movement: 'Movement',
-  moved: { click: 'A left click moves the hero again.', keys: 'The keys move the hero. A left click attacks where you point.' },
+  idle: '동작을 선택한 후 새 키를 누르세요. Esc 키로 취소합니다.',
+  waiting: '키를 지정하세요:',
+  movement: '이동 방식',
+  moved: { click: '마우스 왼쪽 버튼으로 이동합니다.', keys: '키보드로 이동하고 마우스 왼쪽 버튼으로 지정한 방향을 공격합니다.' },
 } as const;
 
-const MOVEMENT_LABELS: Readonly<Record<Movement, string>> = { click: 'Click', keys: 'WASD' };
+const MOVEMENT_LABELS: Readonly<Record<Movement, string>> = { click: '마우스 클릭', keys: 'WASD' };
 
-const HELD_LABELS: Readonly<Record<HeldSkills, string>> = { hold: 'Hold', toggle: 'Press to toggle' };
+const HELD_LABELS: Readonly<Record<HeldSkills, string>> = { hold: '누르고 있기', toggle: '눌러서 전환' };
 
 function mountHeldSkills(page: HTMLElement, settings: SettingsStore): () => void {
   const row: HTMLDivElement = el('div', 'set-row', page);
-  label('set-name', 'Held skills', row);
+  label('set-name', '지속형 스킬 조작', row);
   const segment: HTMLDivElement = el('div', 'set-seg wide', row);
   segment.setAttribute('role', 'radiogroup');
-  segment.setAttribute('aria-label', 'Held skills');
+  segment.setAttribute('aria-label', '지속형 스킬 조작');
   segment.style.setProperty('--count', String(HELD_SKILLS.length));
   el('div', 'set-seg-thumb', segment);
   const buttons: Map<HeldSkills, HTMLButtonElement> = new Map<HeldSkills, HTMLButtonElement>();
@@ -100,7 +100,7 @@ export function mountControls(page: HTMLElement, settings: SettingsStore): Contr
   const footer: HTMLDivElement = el('div', 'ctl-foot', page);
   const reset: HTMLButtonElement = el('button', 'set-text-btn', footer);
   reset.type = 'button';
-  reset.textContent = 'Reset to defaults';
+  reset.textContent = '기본값으로 초기화';
   const rows: RowView[] = [];
   const folds: HTMLElement[] = [];
   let pending: ActionDef | null = null;
@@ -163,13 +163,13 @@ export function mountControls(page: HTMLElement, settings: SettingsStore): Contr
     switch (result.kind) {
       case 'ok':
         select(null);
-        say(`${target.label} is now ${keyLabel(code)}.`, false);
+        say(`${target.label}: ${keyLabel(code)} 키로 변경했습니다.`, false);
         return;
       case 'conflict':
-        say(`${keyLabel(code)} is already used by ${result.with.label}. Press another key.`, true);
+        say(`${keyLabel(code)} 키는 이미 ${result.with.label}에 지정되어 있습니다. 다른 키를 누르세요.`, true);
         return;
       case 'refused':
-        say(`${result.reason} Press another key.`, true);
+        say(`${result.reason} 다른 키를 누르세요.`, true);
         return;
     }
   };
@@ -177,7 +177,7 @@ export function mountControls(page: HTMLElement, settings: SettingsStore): Contr
   reset.addEventListener('click', (): void => {
     settings.resetControls();
     select(null);
-    say('Controls are back to their defaults.', false);
+    say('조작 설정을 기본값으로 복원했습니다.', false);
   });
   settings.subscribe(refresh);
   window.addEventListener(

@@ -4,8 +4,8 @@ export const BAG_FULL = {
   shownMs: 1900,
   rootClass: 'bag-full',
   shakeClass: 'shake',
-  title: 'Inventory full',
-  line: 'Make room to pick this up',
+  title: '가방이 가득 찼습니다',
+  line: '아이템을 주우려면 가방 공간을 확보하세요',
 } as const;
 
 export interface BagFull {

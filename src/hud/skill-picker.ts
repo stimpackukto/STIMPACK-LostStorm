@@ -25,7 +25,7 @@ const CLEAR = {
   pointerBinding: 'mouse_left',
   pointerName: '이동만',
   keyName: '비어 있음',
-  pointerLine: 'A left click only moves, talks, opens and picks up. It never attacks.',
+  pointerLine: '마우스 왼쪽 클릭은 이동, 대화, 열기, 아이템 줍기에만 사용되며 공격하지 않습니다.',
   keyLine: '스킬을 지정하기 전까지 이 키는 작동하지 않습니다.',
 } as const;
 
@@ -80,7 +80,7 @@ export function createSkillPicker(parent: HTMLElement, context: HudContext, trac
   clear.type = 'button';
   el('span', 'skill-clear-mark', clear);
   const clearName: HTMLDivElement = label('skill-clear-name', CLEAR.keyName, clear);
-  attachTooltip(context.tooltip, clear, (): HTMLElement | null => (slot === null ? null : clearDetails(pointerSlotOf(context, slot), promptText(context.api.touch, use('empty this slot')))));
+  attachTooltip(context.tooltip, clear, (): HTMLElement | null => (slot === null ? null : clearDetails(pointerSlotOf(context, slot), promptText(context.api.touch, use('이 슬롯 비우기')))));
   clear.addEventListener('click', (event: MouseEvent): void => {
     event.stopPropagation();
     if (slot === null) return;
@@ -97,7 +97,7 @@ export function createSkillPicker(parent: HTMLElement, context: HudContext, trac
     label('skill-choice-level', `${entry.level}`, root);
     const choice: Choice = { root, icon, entry, skill, shown: skill, state: '' };
     attachTooltip(context.tooltip, root, (): HTMLElement => {
-      const details: HTMLElement = skillDetails(choice.shown, choice.state === 'locked' ? 'Not yet learned' : promptText(context.api.touch, use('place it in this slot')), choice.state === 'locked' ? entry.level : null, strongerLine(content, empoweredBy(choice.shown, skill)));
+      const details: HTMLElement = skillDetails(choice.shown, choice.state === 'locked' ? '아직 습득하지 않음' : promptText(context.api.touch, use('이 슬롯에 스킬 지정')), choice.state === 'locked' ? entry.level : null, strongerLine(content, empoweredBy(choice.shown, skill)));
       appendForms(details, content, skill, context.api.world.player.wielding);
       return details;
     });

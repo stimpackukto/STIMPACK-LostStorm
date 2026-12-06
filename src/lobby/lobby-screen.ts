@@ -21,21 +21,21 @@ import { mountTitleLobby } from './title-lobby.ts';
 export const LOBBY_SCREEN = {
   shownClass: 'shown',
   confirmClass: 'confirming',
-  unnamed: 'The one who woke',
-  fresh: 'Not yet woken. Everything starts in the storm.',
-  offlineTitle: 'Ladder',
-  offline: 'Offline. The ladder needs a connection; your character is kept on this device.',
-  enterNew: 'Enter the storm',
-  enterKnown: 'Continue',
+  unnamed: '깨어난 자',
+  fresh: '아직 깨어나지 않았습니다. 모든 것은 폭풍 속에서 시작됩니다.',
+  offlineTitle: '순위표',
+  offline: '오프라인 상태입니다. 순위표는 연결이 필요하며 캐릭터는 이 기기에 저장됩니다.',
+  enterNew: '폭풍 속으로',
+  enterKnown: '계속하기',
   startOver: STRIP_TEXT.deleteLabel,
-  settings: 'Settings',
-  feedback: 'Feedback',
-  back: 'Back to title',
+  settings: '설정',
+  feedback: '의견 보내기',
+  back: '메인 화면으로',
   confirmNo: STRIP_TEXT.keep,
-  playedLabel: 'Played',
-  seenLabel: 'Last seen',
-  levelLabel: 'Level',
-  findsLabel: 'Finds the',
+  playedLabel: '플레이 시간',
+  seenLabel: '마지막 위치',
+  levelLabel: '레벨',
+  findsLabel: '획득 장비:',
   chosenColumnProperty: '--chosen-column',
   chosenRowProperty: '--chosen-row',
   columnsProperty: '--hero-columns',
@@ -126,13 +126,13 @@ export function createLobbyScreen(root: HTMLElement, lobby: Lobby | null, action
   ensureStyles();
   root.classList.add('lobby-screen');
   root.setAttribute('role', 'dialog');
-  root.setAttribute('aria-label', 'Lobby');
+  root.setAttribute('aria-label', '대기실');
   root.inert = true;
 
   const side: HTMLDivElement = el('div', 'lobby-side', root);
   const strip: CharacterStrip = createCharacterStrip(side, { pick: (key: string): void => actions.pick(key), create: (text: string): Promise<string | null> => actions.create(text), suggest: (): string | null => actions.suggest() });
   const sheet: HTMLElement = el('section', 'lobby-sheet', side);
-  sheet.setAttribute('aria-label', 'Your character');
+  sheet.setAttribute('aria-label', '내 캐릭터');
   const name: HTMLHeadingElement = el('h2', 'lobby-name', sheet);
   const account: HTMLDivElement = label('lobby-account', '', sheet);
   const setUsername = (username: string | null): void => {
@@ -251,7 +251,7 @@ export function createLobbyScreen(root: HTMLElement, lobby: Lobby | null, action
   const seen: HTMLDivElement = label('lobby-fact', '', facts);
 
   const ladder: HTMLElement = el('aside', 'lobby-ladder lobby', root);
-  ladder.setAttribute('aria-label', 'Ladder');
+  ladder.setAttribute('aria-label', '순위표');
   if (lobby === null) {
     ladder.classList.add('offline');
     label('lobby-ladder-title', LOBBY_SCREEN.offlineTitle, ladder);
@@ -336,7 +336,7 @@ export function createLobbyScreen(root: HTMLElement, lobby: Lobby | null, action
           setFillScale(`scaleX(${hero.progress.toFixed(3)})`);
           fillStats(stats, hero.stats);
           setText(played, hero.played === null ? '' : `${LOBBY_SCREEN.playedLabel} ${hero.played}`, false);
-          setText(seen, `${LOBBY_SCREEN.seenLabel} in ${hero.seen}`, false);
+          setText(seen, `${LOBBY_SCREEN.seenLabel}: ${hero.seen}`, false);
           if (played.hidden !== (hero.played === null)) played.hidden = hero.played === null;
           break;
       }

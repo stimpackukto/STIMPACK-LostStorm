@@ -20,10 +20,10 @@ export function reachable(status: TreeNodeStatus): boolean {
 }
 
 export function kindWord(node: SkillTreeNodeDef): string {
-  if (node.unlock !== null) return 'ability';
-  if (node.kind === 'keystone') return 'keystone';
-  if (node.variants.length > 0) return 'changes a skill';
-  return node.kind === 'notable' ? 'named place' : 'place';
+  if (node.unlock !== null) return '능력';
+  if (node.kind === 'keystone') return '핵심 특성';
+  if (node.variants.length > 0) return '스킬 변경';
+  return node.kind === 'notable' ? '주요 지점' : '지점';
 }
 
 export function line(svg: SVGElement, points: readonly ChartPoint[], className: string, tint: string): SVGPolylineElement {

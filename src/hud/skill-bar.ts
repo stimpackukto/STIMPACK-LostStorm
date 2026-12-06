@@ -76,7 +76,7 @@ export interface SkillBar {
 }
 
 function emptyTooltip(context: HudContext, index: number, key: string): HTMLElement {
-  const root: HTMLElement = clearDetails(pointerSlotOf(context, index), key === '' ? 'Empty slot' : `Empty slot · ${key}`);
+  const root: HTMLElement = clearDetails(pointerSlotOf(context, index), key === '' ? '빈 슬롯' : `빈 슬롯 · ${key}`);
   label('tip-line', `${promptText(context.api.touch, use('이 슬롯에 사용할 스킬 선택'))}.`, root);
   return root;
 }

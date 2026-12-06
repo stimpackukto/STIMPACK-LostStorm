@@ -96,7 +96,7 @@
   "surge": null,
   "exits": [
     {"id":"up","x":7.5,"z":58.5,"radius":2.2,"to":"holding_vault","toExit":"down","arrival":{"x":16.5,"z":58.5},"requires":[]},
-    {"id":"down","x":97.5,"z":22.5,"radius":2.2,"to":"the_threshold","toExit":"up","arrival":{"x":91.5,"z":32.5},"requires":[{"type":"flag","flag":"crossing_marshal_defeated","is":"defeated"}],"lockedHint":"Defeat the Crossing Marshal","hiddenWhenLocked":false}
+    {"id":"down","x":97.5,"z":22.5,"radius":2.2,"to":"the_threshold","toExit":"up","arrival":{"x":91.5,"z":32.5},"requires":[{"type":"flag","flag":"crossing_marshal_defeated","is":"defeated"}],"lockedHint":"통로 원수를 처치하세요.","hiddenWhenLocked":false}
   ],
   "checkpoints": [],
   "waypoint": null,

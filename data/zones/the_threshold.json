@@ -68,8 +68,8 @@
   "surge": null,
   "exits": [
     {"id":"up","x":33.75,"z":58.75,"radius":2.2,"to":"crossing_works","toExit":"down","arrival":{"x":33.75,"z":53.75},"requires":[]},
-    {"id":"release","x":18.75,"z":10.5,"radius":2.2,"to":"the_landing","toExit":"from_open_crossing","arrival":{"x":18.75,"z":16.25},"requires":[{"type":"flag","flag":"threshold_custodian_defeated","is":"defeated"},{"type":"flag","flag":"threshold_choice","is":"sealed","not":true}],"lockedHint":"Everyone in the party must be able to take this crossing.","hiddenWhenLocked":true,"label":"Open the crossing","sets":{"threshold_choice":"released"}},
-    {"id":"seal","x":48.75,"z":10.5,"radius":2.2,"to":"the_landing","toExit":"from_sheltered_passage","arrival":{"x":48.75,"z":16.25},"requires":[{"type":"flag","flag":"threshold_custodian_defeated","is":"defeated"},{"type":"flag","flag":"threshold_choice","is":"released","not":true}],"lockedHint":"Everyone in the party must be able to take this crossing.","hiddenWhenLocked":true,"label":"Seal the crossing","sets":{"threshold_choice":"sealed"}}
+    {"id":"release","x":18.75,"z":10.5,"radius":2.2,"to":"the_landing","toExit":"from_open_crossing","arrival":{"x":18.75,"z":16.25},"requires":[{"type":"flag","flag":"threshold_custodian_defeated","is":"defeated"},{"type":"flag","flag":"threshold_choice","is":"sealed","not":true}],"lockedHint":"모든 파티원이 이 통로를 이용할 수 있어야 합니다.","hiddenWhenLocked":true,"label":"통로 열기","sets":{"threshold_choice":"released"}},
+    {"id":"seal","x":48.75,"z":10.5,"radius":2.2,"to":"the_landing","toExit":"from_sheltered_passage","arrival":{"x":48.75,"z":16.25},"requires":[{"type":"flag","flag":"threshold_custodian_defeated","is":"defeated"},{"type":"flag","flag":"threshold_choice","is":"released","not":true}],"lockedHint":"모든 파티원이 이 통로를 이용할 수 있어야 합니다.","hiddenWhenLocked":true,"label":"통로 봉인하기","sets":{"threshold_choice":"sealed"}}
   ],
   "checkpoints": [],
   "waypoint": {"x":33.75,"z":46,"radius":1.8,"marker":"waypoint_columns"},

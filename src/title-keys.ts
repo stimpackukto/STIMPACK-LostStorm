@@ -14,12 +14,12 @@ export interface TitleKeyRow {
 }
 
 export const TITLE_KEYS = {
-  primary: { keys: 'Left mouse', does: 'Move, attack, pick up' },
-  inPlace: { keys: 'Shift + left mouse', does: 'Attack in place' },
-  primaryByKeys: { keys: 'Left mouse', does: 'Attack, pick up' },
-  moves: 'Move',
+  primary: { keys: '마우스 왼쪽 버튼', does: '이동, 공격, 아이템 획득' },
+  inPlace: { keys: 'Shift + 마우스 왼쪽 버튼', does: '제자리 공격' },
+  primaryByKeys: { keys: '마우스 왼쪽 버튼', does: '공격, 아이템 획득' },
+  moves: '이동',
   movesJoiner: ' ',
-  zoom: { keys: 'Mouse wheel', does: 'Zoom' },
+  zoom: { keys: '마우스 휠', does: '확대·축소' },
   panelsPerRow: 3,
   or: ' or ',
   joiner: ' · ',

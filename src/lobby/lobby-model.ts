@@ -8,12 +8,12 @@ export interface RankingTab {
 }
 
 export const RANKING_TABS: readonly RankingTab[] = [
-  { by: 'level', label: 'Level', caption: 'Highest level reached, then experience' },
-  { by: 'damage', label: 'Damage', caption: DAMAGE_EXPLAINED },
-  { by: 'life', label: 'Life', caption: 'Maximum life' },
-  { by: 'played', label: 'Time', caption: 'Time played, counted while in the storm' },
-  { by: 'kills', label: 'Kills', caption: 'Monsters slain' },
-  { by: 'deaths', label: 'Deaths', caption: 'Times fallen' },
+  { by: 'level', label: '레벨', caption: '최고 도달 레벨 및 경험치 순' },
+  { by: 'damage', label: '피해량', caption: DAMAGE_EXPLAINED },
+  { by: 'life', label: '생명력', caption: '최대 생명력' },
+  { by: 'played', label: '플레이 시간', caption: '폭풍 속에서 플레이한 누적 시간' },
+  { by: 'kills', label: '처치', caption: '처치한 몬스터 수' },
+  { by: 'deaths', label: '사망', caption: '사망 횟수' },
 ];
 
 const GROUPED: Intl.NumberFormat = new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 });
@@ -45,9 +45,9 @@ export const PLAYED: { readonly msPerMinute: number; readonly minutesPerHour: nu
 export function playedShort(ms: number): string {
   const minutes: number = Number.isFinite(ms) && ms > 0 ? Math.floor(ms / PLAYED.msPerMinute) : 0;
   const hours: number = Math.floor(minutes / PLAYED.minutesPerHour);
-  if (hours === 0) return `${String(minutes)}m`;
-  if (hours >= PLAYED.minutesShownBelowHours) return `${wholeText(hours)}h`;
-  return `${String(hours)}h ${String(minutes % PLAYED.minutesPerHour).padStart(2, '0')}m`;
+  if (hours === 0) return `${String(minutes)}분`;
+  if (hours >= PLAYED.minutesShownBelowHours) return `${wholeText(hours)}시간`;
+  return `${String(hours)}시간 ${String(minutes % PLAYED.minutesPerHour).padStart(2, '0')}분`;
 }
 
 export function rankValueText(row: BoardRow, by: Ranking): string {
@@ -63,13 +63,13 @@ export type NameProblem = NameRefusal | 'limited' | 'unavailable' | 'unreached';
 export const NAME_RULES: { readonly min: number; readonly max: number } = { min: 3, max: 16 };
 
 export const NAME_MESSAGES: Readonly<Record<NameProblem, string>> = {
-  name_length: `Use ${NAME_RULES.min} to ${NAME_RULES.max} characters.`,
-  name_characters: 'Letters, digits and single spaces only.',
-  name_blocked: 'That name is not allowed.',
-  name_taken: 'Someone already has that name.',
-  limited: 'Too many name changes for now. Try again in an hour.',
-  unavailable: 'The ladder is out of reach. Try again in a moment.',
-  unreached: 'The server is out of reach. Press Enter again to keep this name on this device.',
+  name_length: `이름은 ${NAME_RULES.min}~${NAME_RULES.max}자로 입력하세요.`,
+  name_characters: '영문자, 숫자 및 한 칸의 공백만 사용할 수 있습니다.',
+  name_blocked: '사용할 수 없는 이름입니다.',
+  name_taken: '이미 사용 중인 이름입니다.',
+  limited: '이름 변경 횟수가 초과되었습니다. 한 시간 후 다시 시도하세요.',
+  unavailable: '순위표에 연결할 수 없습니다. 잠시 후 다시 시도하세요.',
+  unreached: '서버에 연결할 수 없습니다. Enter 키를 다시 누르면 이 기기에 이름을 저장합니다.',
 };
 
 const ALLOWED: RegExp = /^[A-Za-z0-9 ]+$/;
@@ -90,19 +90,19 @@ export function nameProblem(raw: string): NameRefusal | null {
 }
 
 export function agoText(minutes: number): string {
-  if (minutes < 1) return 'just now';
-  if (minutes < MINUTES_PER_HOUR) return `${minutes}m ago`;
+  if (minutes < 1) return '방금';
+  if (minutes < MINUTES_PER_HOUR) return `${minutes}분 전`;
   const hours: number = Math.floor(minutes / MINUTES_PER_HOUR);
-  if (hours < HOURS_PER_DAY) return `${hours}h ago`;
-  return `${Math.floor(hours / HOURS_PER_DAY)}d ago`;
+  if (hours < HOURS_PER_DAY) return `${hours}시간 전`;
+  return `${Math.floor(hours / HOURS_PER_DAY)}일 전`;
 }
 
 export function levelUpText(note: LevelUpNote): string {
-  return `${note.name} reached level ${note.level}`;
+  return `${note.name}님이 레벨 ${note.level}에 도달했습니다.`;
 }
 
 export function onlineText(count: number): string {
-  return `${count} online`;
+  return `접속 중 ${count}명`;
 }
 
 export interface PresentRow extends OnlineCharacter {
@@ -135,15 +135,15 @@ export function onlineTotal(board: Leaderboard): number {
 }
 
 export function presentLevelText(level: number): string {
-  return `Lv ${level}`;
+  return `레벨 ${level}`;
 }
 
 export function moreText(count: number): string {
-  return count === 1 ? '1 more' : `${count} more`;
+  return `외 ${count}명`;
 }
 
 export function arrivalsText(count: number): string {
-  return count === 1 ? '1 new arrival, not named yet' : `${count} new arrivals, not named yet`;
+  return `이름 미지정 신규 플레이어 ${count}명`;
 }
 
 export function presentKey(view: PresentView | null): string {
@@ -152,7 +152,7 @@ export function presentKey(view: PresentView | null): string {
 }
 
 export function charactersText(count: number): string {
-  return count === 1 ? '1 character' : `${count} characters`;
+  return `캐릭터 ${count}명`;
 }
 
 export function rankText(rank: number): string {

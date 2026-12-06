@@ -30,9 +30,9 @@ export interface AccountFlow {
 
 export const ACCOUNT_NOTES: { readonly none: string; readonly failed: string; readonly blocked: string; readonly unsynced: string } = {
   none: '',
-  failed: 'Sign-in did not work. Try again.',
-  blocked: 'Your browser blocked the Google window. Allow pop-ups for this site and try again.',
-  unsynced: 'Your latest progress has not reached the cloud yet. Try again in a moment.',
+  failed: '로그인에 실패했습니다. 다시 시도하세요.',
+  blocked: '브라우저에서 Google 로그인 창을 차단했습니다. 이 사이트의 팝업을 허용한 후 다시 시도하세요.',
+  unsynced: '최근 진행 상황이 아직 클라우드에 저장되지 않았습니다. 잠시 후 다시 시도하세요.',
 };
 
 export const ACCOUNT_RETRY: { readonly delaysMs: readonly number[] } = { delaysMs: [1500, 3000, 6000, 12_000, 24_000, 48_000] };

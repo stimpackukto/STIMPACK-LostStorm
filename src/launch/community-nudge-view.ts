@@ -33,7 +33,7 @@ export function createCommunityNudgeView(hud: HTMLElement, hooks: CommunityNudge
   const close: HTMLButtonElement = el('button', 'community-nudge-close', head);
   close.type = 'button';
   close.textContent = '×';
-  close.setAttribute('aria-label', 'Dismiss');
+  close.setAttribute('aria-label', '닫기');
   close.addEventListener('click', (): void => hooks.onDismiss());
 
   const body: HTMLParagraphElement = el('p', 'community-nudge-body', root);
@@ -41,16 +41,16 @@ export function createCommunityNudgeView(hud: HTMLElement, hooks: CommunityNudge
 
   const inviteBtn: HTMLButtonElement = el('button', 'community-nudge-btn', actions);
   inviteBtn.type = 'button';
-  inviteBtn.textContent = 'Invite a friend';
+  inviteBtn.textContent = '친구 초대';
   let resetTimer: number = 0;
   const copyInvite = async (): Promise<void> => {
     const url: string | null = hooks.inviteUrl();
     if (url === null || !(await copyToClipboard(url))) return;
-    inviteBtn.textContent = 'Invite link copied';
+    inviteBtn.textContent = '초대 링크 복사 완료';
     inviteBtn.classList.add('copied');
     window.clearTimeout(resetTimer);
     resetTimer = window.setTimeout((): void => {
-      inviteBtn.textContent = 'Invite a friend';
+      inviteBtn.textContent = '친구 초대';
       inviteBtn.classList.remove('copied');
     }, INVITE_LINK.copiedMs);
   };
@@ -63,7 +63,7 @@ export function createCommunityNudgeView(hud: HTMLElement, hooks: CommunityNudge
     discord.href = hooks.discordHref;
     discord.target = '_blank';
     discord.rel = 'noopener';
-    discord.textContent = 'Join Discord';
+    discord.textContent = 'Discord 참여';
   }
 
   let current: NudgeId | null = null;
@@ -80,7 +80,7 @@ export function createCommunityNudgeView(hud: HTMLElement, hooks: CommunityNudge
       }
       title.textContent = NUDGE_COPY[id].title;
       body.textContent = NUDGE_COPY[id].body;
-      inviteBtn.textContent = 'Invite a friend';
+      inviteBtn.textContent = '친구 초대';
       inviteBtn.classList.remove('copied');
       root.dataset['shown'] = COMMUNITY_NUDGE.on;
       root.inert = false;

@@ -20,14 +20,14 @@ interface ChoiceButton {
 }
 
 const CHOICES: readonly ChoiceButton[] = [
-  { choice: 'checkpoint', text: 'Return to checkpoint', hint: 'Enter' },
-  { choice: 'town', text: 'Return to the fire', hint: '' },
+  { choice: 'checkpoint', text: '체크포인트에서 부활', hint: 'Enter' },
+  { choice: 'town', text: '모닥불로 돌아가기', hint: '' },
 ];
 
 function causeText(world: World): string {
   const death = world.player.death;
   if (death === null) return '';
-  return `Slain by ${inSentence(death.killer)} with ${death.skill}`;
+  return `${inSentence(death.killer)}의 ${death.skill} 공격으로 사망했습니다`;
 }
 
 function costText(world: World): string {
@@ -40,7 +40,7 @@ export function createDeathPanel(parent: HTMLElement, api: HudApi): WorldStatus 
   const screen: HTMLDivElement = el('div', 'death-screen', parent);
   const backdrop: DitherLayer = mountDither(screen, { className: 'death-backdrop', layers: BACKDROPS.death, eager: false, marks: 'dithered', maxRatio: DEATH_PANEL.backdropRatio });
   const panel: HTMLDivElement = el('div', 'death-panel', screen);
-  label('death-title', 'You have fallen', panel);
+  label('death-title', '사망했습니다', panel);
   const cause: HTMLDivElement = el('div', 'death-cause', panel);
   const cost: HTMLDivElement = el('div', 'death-cost', panel);
   const actions: HTMLDivElement = el('div', 'death-actions', panel);

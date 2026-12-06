@@ -1,3 +1,4 @@
+@import "@fontsource-variable/noto-sans-kr";
 @import "@fontsource/alegreya-sans/latin-400.css";
 @import "@fontsource/alegreya-sans/latin-500.css";
 @import "@fontsource/alegreya-sans/latin-700.css";
@@ -694,3 +695,6 @@ body.zone-banner .exit-label span {
   scale: 1.06;
 }
 
+
+/* Korean text is bundled locally; keep the original Latin typography. */
+button, input, select, textarea { font-family: inherit; }

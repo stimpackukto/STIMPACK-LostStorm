@@ -10,30 +10,30 @@ import { whereLikely } from './build-page.ts';
 import type { PageBody } from '../layout.ts';
 
 const STAT_MEANINGS: Readonly<Record<StatId, string>> = {
-  maxLife: 'How much you can take before you fall.',
-  maxMana: 'How much you can spend on skills before you wait.',
-  lifeRegen: 'Life that comes back every second, in a fight or out of it.',
-  manaRegen: 'Mana that comes back every second.',
-  damageMin: 'The low end of the damage range. Adds to every hit of every skill.',
-  damageMax: 'The high end of the damage range. Adds to every hit of every skill.',
-  damagePercent: 'A bonus on all your damage, from every skill.',
-  attackSpeed: 'How quickly you swing and shoot. Spells do not cast faster for it.',
-  critChance: 'The chance that a hit is a critical strike.',
-  critMultiplier: 'How much harder a critical strike lands.',
-  moveSpeed: 'How fast you walk.',
-  armour: 'Takes a share off every hit you take.',
-  goldFind: 'More gold from every pile.',
-  stormResist: 'Takes a share off storm hits, after armour.',
-  frostResist: 'Takes a share off frost hits, after armour.',
+  maxLife: '쓰러지기 전까지 버틸 수 있는 피해량입니다.',
+  maxMana: '스킬 사용에 소모할 수 있는 최대 마나입니다.',
+  lifeRegen: '전투 여부와 관계없이 매초 회복되는 생명력입니다.',
+  manaRegen: '매초 회복되는 마나입니다.',
+  damageMin: '최소 피해량입니다. 모든 스킬의 공격에 적용됩니다.',
+  damageMax: '최대 피해량입니다. 모든 스킬의 공격에 적용됩니다.',
+  damagePercent: '모든 스킬에 적용되는 추가 피해량입니다.',
+  attackSpeed: '무기를 휘두르거나 발사하는 속도입니다. 주문 시전 속도에는 영향을 주지 않습니다.',
+  critChance: '공격이 치명타로 적중할 확률입니다.',
+  critMultiplier: '치명타에 적용되는 피해 배율입니다.',
+  moveSpeed: '이동 속도입니다.',
+  armour: '받는 피해를 일정 비율 감소시킵니다.',
+  goldFind: '획득 골드량을 증가시킵니다.',
+  stormResist: '방어력 적용 후 폭풍 피해를 추가로 감소시킵니다.',
+  frostResist: '방어력 적용 후 냉기 피해를 추가로 감소시킵니다.',
 };
 
 function capNote(data: GuideData, stat: StatId): string {
-  if (stat === 'armour') return `Up to ${percent(data.content.player.resistance.armourCap)} off; ${ARMOUR_HALF_POINT} armour is ${percent(armourReduction(ARMOUR_HALF_POINT, data.content.player.resistance.armourCap))}`;
-  if (stat === 'stormResist' || stat === 'frostResist') return `Stops at ${percent(data.content.player.resistance.cap)}`;
+  if (stat === 'armour') return `최대 ${percent(data.content.player.resistance.armourCap)} 감소, 방어력 ${ARMOUR_HALF_POINT}일 때 ${percent(armourReduction(ARMOUR_HALF_POINT, data.content.player.resistance.armourCap))} 감소`;
+  if (stat === 'stormResist' || stat === 'frostResist') return `최대 ${percent(data.content.player.resistance.cap)}`;
   const cap: number | null = statCap(data, stat);
   if (cap === null) return '';
-  if (stat === 'moveSpeed') return 'Has a top speed';
-  return `Stops at ${capPercent(data, stat)}`;
+  if (stat === 'moveSpeed') return '최대 이동 속도 제한';
+  return `최대 ${capPercent(data, stat)}`;
 }
 
 function rarityRows(data: GuideData): string[][] {
@@ -41,7 +41,7 @@ function rarityRows(data: GuideData): string[][] {
   return data.content.rarities.map((rarity: RarityDef): string[] => [
     `<span style="color: ${esc(rarity.color)}">${esc(rarity.name)}</span>`,
     percent(rarity.weight / total),
-    rarity.affixMax === 0 ? 'None' : rarity.affixMin === rarity.affixMax ? String(rarity.affixMin) : `${rarity.affixMin} to ${rarity.affixMax}`,
+    rarity.affixMax === 0 ? '없음' : rarity.affixMin === rarity.affixMax ? String(rarity.affixMin) : `${rarity.affixMin}~${rarity.affixMax}`,
   ]);
 }
 
@@ -57,7 +57,7 @@ function legendaryRows(data: GuideData): string[][] {
 
 function favouredWeapons(data: GuideData, lean: DropLean): string {
   const groups: string[] = leanWeapons(data.content, lean).map((group: WeaponGroup): string => group.needs);
-  const slots: string[] = lean.slots.map((slot: ItemSlot): string => `${SLOT_NAMES[slot]} pieces`);
+  const slots: string[] = lean.slots.map((slot: ItemSlot): string => `${SLOT_NAMES[slot]} 장비`);
   return esc(list([...groups, ...slots]));
 }
 
@@ -69,7 +69,7 @@ function levelsOf(data: GuideData, lean: DropLean): string {
   const levels: number[] = leanZones(data.content, lean).map((zone: ZoneDef): number => zone.level);
   const low: number = Math.min(...levels);
   const high: number = Math.max(...levels);
-  return low === high ? String(low) : `${low} to ${high}`;
+  return low === high ? String(low) : `${low}~${high}`;
 }
 
 function leanRows(data: GuideData): string[][] {
@@ -78,7 +78,7 @@ function leanRows(data: GuideData): string[][] {
     levelsOf(data, lean),
     lean.share > 1 ? favouredWeapons(data, lean) : '',
     lean.share > 1 ? favouredFamilies(data, lean) : '',
-    lean.legendary > 1 ? `×${decimal(lean.legendary, 0)} legendaries` : '',
+    lean.legendary > 1 ? `전설 아이템 ×${decimal(lean.legendary, 0)}` : '',
   ]);
 }
 
@@ -87,20 +87,20 @@ function bossLine(data: GuideData): string {
   if (court === undefined) return '';
   const floorId: string | undefined = [...data.content.monsters.values()].find((monster: MonsterDef): boolean => monster.boss !== null)?.boss?.drop.floor;
   const floor: RarityDef | undefined = data.content.rarities.find((rarity: RarityDef): boolean => rarity.id === floorId);
-  const floorName: string = floor?.name.toLowerCase() ?? 'rare';
-  return `In ${esc(court.name)} every legendary is ${decimal(court.legendary, 0)} times as likely as anywhere else. A boss always drops ${esc(floorName)} items or better, and there ${percent(legendaryShare(data.content, court, floor?.id ?? null))} of them are legendary, against ${percent(legendaryShare(data.content, null, floor?.id ?? null))} elsewhere.`;
+  const floorName: string = floor?.name.toLowerCase() ?? '희귀';
+  return `${esc(court.name)}에서는 전설 아이템의 드롭 가중치가 다른 지역의 ${decimal(court.legendary, 0)}배입니다. 보스는 항상 ${esc(floorName)} 등급 이상의 아이템을 떨어뜨립니다. 이곳의 전설 아이템 비율은 ${percent(legendaryShare(data.content, court, floor?.id ?? null))}, 다른 지역은 ${percent(legendaryShare(data.content, null, floor?.id ?? null))}입니다.`;
 }
 
 function shareWord(data: GuideData): string {
   const shares: number[] = [...new Set(data.content.leans.filter((lean: DropLean): boolean => lean.share > 1).map((lean: DropLean): number => lean.share))];
-  return shares.length === 1 ? `${decimal(shares[0] ?? 1, 1)} times` : 'several times';
+  return shares.length === 1 ? `${decimal(shares[0] ?? 1, 1)}배` : '몇 배';
 }
 
 function affixRows(data: GuideData): string[][] {
   return [...data.content.affixes.values()].map((affix: AffixDef): string[] => [
     esc(affix.label),
-    esc(affix.op === 'percent' ? `more ${statLabel(affix.stat)}` : statLabel(affix.stat)),
-    `+${statAmount(affix.stat, affix.op, affix.min)} to ${statAmount(affix.stat, affix.op, affix.max)}`,
+    esc(affix.op === 'percent' ? `${statLabel(affix.stat)} 증가` : statLabel(affix.stat)),
+    `+${statAmount(affix.stat, affix.op, affix.min)}~${statAmount(affix.stat, affix.op, affix.max)}`,
     esc(list(affix.slots.map((slot: ItemSlot): string => SLOT_NAMES[slot]))),
   ]);
 }
@@ -121,7 +121,7 @@ function weaponRows(data: GuideData): string[][] {
       const high: number = base.implicit.find((mod): boolean => mod.stat === 'damageMax')?.value ?? 0;
       const speed: number = base.implicit.find((mod): boolean => mod.stat === 'attackSpeed')?.value ?? 0;
       const changes: string = base.variants.map((variant): string => data.content.skills.get(variant.becomes)?.name ?? '').filter((name: string): boolean => name.length > 0).join(', ');
-      return [esc(base.name), String(base.minLevel), `${low} to ${high}`, speed === 0 ? '' : `${speed > 0 ? '+' : '−'}${percent(Math.abs(speed))}`, changes.length === 0 ? '' : `Cleave becomes ${esc(changes)}`];
+      return [esc(base.name), String(base.minLevel), `${low}~${high}`, speed === 0 ? '' : `${speed > 0 ? '+' : '−'}${percent(Math.abs(speed))}`, changes.length === 0 ? '' : `기본 베기 스킬이 ${esc(changes)}(으)로 변경`];
     });
 }
 
@@ -136,71 +136,71 @@ export function itemsPage(data: GuideData): PageBody {
   const ratioCap: string = decimal(data.content.itemScaling.implicitRatioMax, 1);
   const quarrel: SkillDef | undefined = data.content.skills.get('quarrel');
   return {
-    kicker: 'Guide',
-    title: 'Items',
-    lede: 'What you can wear, how rare things are, and what every line on an item does for you.',
-    description: 'Items in The Lost Storm: slots, rarities and drop odds, every affix and weapon, the legendaries by family, where each kind drops most, and what each stat does.',
+    kicker: '가이드',
+    title: '아이템',
+    lede: '착용할 수 있는 장비, 희귀도와 아이템 옵션의 효과를 알아봅니다.',
+    description: 'The Lost Storm 아이템 가이드: 장비 슬롯, 희귀도와 드롭 확률, 옵션과 무기, 계열별 전설 아이템, 주요 획득 지역 및 능력치 효과.',
     body: [
       section(
         'slots',
-        'What you wear',
+        '장비 착용',
         para(
-          `You have ${ITEM_SLOTS.length} slots: ${esc(list(ITEM_SLOTS.map((slot: ItemSlot): string => SLOT_NAMES[slot])))}. Your weapon sets your damage range, and every skill you use starts from it, so it is the slot that matters most. Everything else adds life, armour, speed and the rest.`,
-          `Every item has a level, about the level you were when it dropped. Its flat own lines (damage, armour, life, mana and regeneration) grow by ${growth} for every level above the first, while its percentage own lines grow more gently with level up to ${ratioCap} times their level 1 value; its rolled lines grow with level too. A drawback, such as the slower swing of a heavy weapon or the slower step of plate, stays the same at every level. A level 15 sword is a much better sword than a level 2 one.`,
+          `장비 슬롯은 총 ${ITEM_SLOTS.length}개입니다: ${esc(list(ITEM_SLOTS.map((slot: ItemSlot): string => SLOT_NAMES[slot])))}. 무기는 모든 스킬의 기본 피해량 범위를 결정하므로 가장 중요한 장비입니다. 나머지 장비는 생명력, 방어력, 속도 등의 능력치를 높입니다.`,
+          `모든 아이템에는 획득 당시 캐릭터 레벨과 비슷한 아이템 레벨이 있습니다. 고정 수치 기본 옵션(피해량, 방어력, 생명력, 마나, 재생)은 1레벨을 초과할 때마다 ${growth}씩 증가합니다. 비율형 기본 옵션은 더 완만하게 증가하며 1레벨 수치의 최대 ${ratioCap}배까지 높아집니다. 무작위 옵션도 레벨에 따라 증가합니다. 무거운 무기의 공격 속도 감소나 판금 장비의 이동 속도 감소 같은 불이익은 레벨과 관계없이 동일합니다. 15레벨 검은 2레벨 검보다 훨씬 강력합니다.`,
         ),
       ),
       section(
         'weapons',
-        'Weapons',
+        '무기',
         [
-          para(`The heavier weapons swing slower and hit harder. ${quarrel === undefined ? '' : `A crossbow turns Cleave into ${esc(quarrel.name)}, a shot.`} The damage below is for a level 1 item; it grows with the item's level.`),
-          table({ head: ['Weapon', 'From level', 'Damage', 'Attack speed', 'Changes'], rows: weaponRows(data), className: 'wide' }),
+          para(`무거운 무기는 공격 속도가 느리지만 피해량이 높습니다. ${quarrel === undefined ? '' : `석궁을 장착하면 기본 베기 스킬이 원거리 공격인 ${esc(quarrel.name)}(으)로 변경됩니다.`} 아래 피해량은 1레벨 아이템 기준이며 아이템 레벨에 따라 증가합니다.`),
+          table({ head: ['무기', '최소 레벨', '피해량', '공격 속도', '스킬 변경'], rows: weaponRows(data), className: 'wide' }),
         ].join('\n'),
       ),
       section(
         'rarity',
-        'Rarity',
+        '희귀도',
         [
-          para('Most of what drops is common. Magic and rare items carry extra rolled lines on top of what every item of their kind has. Magic and rare packs drop more, and a rare leader always drops something at least magic.'),
-          table({ head: ['Rarity', 'Share of drops', 'Rolled lines'], rows: rarityRows(data) }),
+          para('대부분의 드롭 아이템은 일반 등급입니다. 마법 및 희귀 아이템에는 기본 옵션 외에 무작위 옵션이 추가됩니다. 마법 및 희귀 몬스터 무리는 더 많은 아이템을 떨어뜨리고, 희귀 우두머리는 항상 마법 등급 이상의 아이템을 떨어뜨립니다.'),
+          table({ head: ['희귀도', '드롭 비율', '무작위 옵션 수'], rows: rarityRows(data) }),
         ].join('\n'),
       ),
       section(
         'legendary',
-        'Legendaries',
+        '전설 아이템',
         [
           para(
-            `A ${esc(legendary?.name.toLowerCase() ?? 'legendary')} item is one of a handful of named pieces, each with a power no other item has. You can wear ${legendary?.wornLimit ?? 0} at once at most. They come in ${families.length} families, ${esc(list(families.map((family: FamilyDef): string => family.name)))}, whose powers work together.`,
+            `${esc(legendary?.name.toLowerCase() ?? '전설')} 등급 아이템은 고유한 이름과 특별한 능력을 지닙니다. 동시에 최대 ${legendary?.wornLimit ?? 0}개까지 착용할 수 있습니다. 서로 시너지를 내는 ${families.length}개 계열(${esc(list(families.map((family: FamilyDef): string => family.name)))})로 구성됩니다.`,
           ),
-          table({ head: ['Family', 'Item', 'Slot', 'Power', 'Most likely in'], rows: legendaryRows(data), className: 'wide' }),
-          para(`Each ${link('/guide/builds/', 'build page')} lists the legendaries made for it, what each changes, and which to chase first.`),
+          table({ head: ['계열', '아이템', '슬롯', '특수 능력', '주요 획득 지역'], rows: legendaryRows(data), className: 'wide' }),
+          para(`각 ${link('/guide/builds/', '빌드 페이지')}에서 적합한 전설 아이템과 변경 효과, 우선 획득 순서를 확인할 수 있습니다.`),
         ].join('\n'),
       ),
       section(
         'where',
-        'Where things drop',
+        '아이템 획득 지역',
         [
           para(
-            `Every area drops every item. Some areas lean toward certain kinds: there, each favoured kind of weapon drops about ${shareWord(data)} as often as it does elsewhere, measured against the other kinds, and a legendary from a favoured family gets the same lift. No area drops more items for it, and none drops rarer ones, except where the table says so.`,
+            `모든 지역에서 모든 종류의 아이템이 드롭됩니다. 일부 지역은 특정 종류의 아이템에 유리합니다. 해당 지역에서 선호 무기의 상대적 드롭 가중치는 다른 지역의 약 ${shareWord(data)}이며 선호 계열의 전설 아이템에도 같은 효과가 적용됩니다. 표에 별도로 명시되지 않는 한 전체 드롭 수량이나 희귀도는 증가하지 않습니다.`,
             bossLine(data),
           ),
-          table({ head: ['Area', 'Monster levels', 'Favours', 'Legendaries favoured', 'Rarer drops'], rows: leanRows(data), className: 'wide' }),
+          table({ head: ['지역', '몬스터 레벨', '선호 장비', '선호 전설 계열', '희귀도 보너스'], rows: leanRows(data), className: 'wide' }),
         ].join('\n'),
       ),
       section(
         'affixes',
-        'Rolled lines',
+        '무작위 옵션',
         [
-          para('These are the lines a magic, rare or legendary item can roll. The range is for a level 1 item; higher-level items roll higher. No item rolls the same stat twice.'),
-          table({ head: ['Line', 'Gives', 'Range at level 1', 'Can appear on'], rows: affixRows(data), className: 'wide' }),
+          para('마법, 희귀, 전설 아이템에 부여될 수 있는 무작위 옵션입니다. 수치 범위는 1레벨 아이템 기준이며 높은 레벨에서는 더 높은 수치가 적용됩니다. 동일한 능력치 옵션이 한 아이템에 두 번 부여되지는 않습니다.'),
+          table({ head: ['옵션', '효과', '1레벨 수치 범위', '적용 장비'], rows: affixRows(data), className: 'wide' }),
         ].join('\n'),
       ),
       section(
         'stats',
-        'What each stat does',
+        '능력치별 효과',
         [
-          table({ head: ['Stat', 'What it does', 'Limit'], rows: statsInPlay(data).map((stat: StatId): string[] => [esc(statLabel(stat)), esc(STAT_MEANINGS[stat]), esc(capNote(data, stat))]) }),
-          para(`How damage, armour and resistances work together is on the ${link('/guide/combat/', 'combat')} page.`),
+          table({ head: ['능력치', '효과', '상한'], rows: statsInPlay(data).map((stat: StatId): string[] => [esc(statLabel(stat)), esc(STAT_MEANINGS[stat]), esc(capNote(data, stat))]) }),
+          para(`피해량, 방어력 및 저항의 상호 작용은 ${link('/guide/combat/', '전투')} 페이지에서 확인할 수 있습니다.`),
         ].join('\n'),
       ),
     ].join('\n'),

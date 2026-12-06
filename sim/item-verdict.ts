@@ -326,8 +326,7 @@ function signedPercent(value: number): string {
 }
 
 function listed(types: readonly string[]): string {
-  if (types.length <= 1) return types.join('');
-  return `${types.slice(0, -1).join(', ')} and ${types[types.length - 1] ?? ''}`;
+  return types.map((type): string => type === 'storm' ? '폭풍' : type === 'frost' ? '냉기' : type).join(', ');
 }
 
 interface Part {
@@ -341,47 +340,46 @@ function split(verdict: Verdict): Part | null {
   const ahead: number = percent(verdict.ahead);
   if (here === 0 || ahead === 0 || Math.sign(here) === Math.sign(ahead)) return null;
   const gainAhead: boolean = ahead > 0;
-  const gain: string = gainAhead ? `${signedPercent(verdict.ahead)} ahead` : `${signedPercent(verdict.here)} here`;
-  const loss: string = gainAhead ? `${signedPercent(verdict.here)} here` : `${signedPercent(verdict.ahead)} ahead`;
-  return { value: Math.max(verdict.here, verdict.ahead), text: `toughness ${gain}, ${loss}` };
+  const gain: string = gainAhead ? `다음 지역 ${signedPercent(verdict.ahead)}` : `현재 지역 ${signedPercent(verdict.here)}`;
+  const loss: string = gainAhead ? `현재 지역 ${signedPercent(verdict.here)}` : `다음 지역 ${signedPercent(verdict.ahead)}`;
+  return { value: Math.max(verdict.here, verdict.ahead), text: `생존력: ${gain}, ${loss}` };
 }
 
 export function verdictParts(verdict: Verdict): readonly string[] {
   const parts: Part[] = [];
-  if (percent(verdict.damage) !== 0) parts.push({ value: verdict.damage, text: `${signedPercent(verdict.damage)} damage` });
+  if (percent(verdict.damage) !== 0) parts.push({ value: verdict.damage, text: `피해량 ${signedPercent(verdict.damage)}` });
   const divided: Part | null = split(verdict);
   if (divided !== null) parts.push(divided);
   else if (percent(verdict.toughness) !== 0) {
-    const against: string = verdict.against.length === 0 ? '' : ` against ${listed(verdict.against)}`;
-    parts.push({ value: verdict.toughness, text: `${signedPercent(verdict.toughness)} toughness${against}` });
+    const against: string = verdict.against.length === 0 ? '' : ` (${listed(verdict.against)} 피해 대비)`;
+    parts.push({ value: verdict.toughness, text: `생존력 ${signedPercent(verdict.toughness)}${against}` });
   }
-  if (Math.abs(verdict.speed) >= VERDICT.sharpSpeed && percent(verdict.speed) !== 0) parts.push({ value: verdict.speed, text: `${signedPercent(verdict.speed)} attack speed` });
-  if (Math.abs(verdict.move) >= VERDICT.move && percent(verdict.move) !== 0) parts.push({ value: verdict.move, text: `${signedPercent(verdict.move)} movement speed` });
+  if (Math.abs(verdict.speed) >= VERDICT.sharpSpeed && percent(verdict.speed) !== 0) parts.push({ value: verdict.speed, text: `공격 속도 ${signedPercent(verdict.speed)}` });
+  if (Math.abs(verdict.move) >= VERDICT.move && percent(verdict.move) !== 0) parts.push({ value: verdict.move, text: `이동 속도 ${signedPercent(verdict.move)}` });
   const gained: PowerGain | null = verdict.gained;
   const powers: string[] = [];
-  if (gained !== null) powers.push(gained.of > 1 ? `${gained.name} power, ${gained.count}/${gained.of} worn` : `${gained.name} power`);
-  if (verdict.lost !== null) powers.push(`loses the ${verdict.lost} power`);
+  if (gained !== null) powers.push(gained.of > 1 ? `${gained.name} 효과, ${gained.count}/${gained.of}개 장착` : `${gained.name} 효과`);
+  if (verdict.lost !== null) powers.push(`${verdict.lost} 효과 상실`);
   return [...parts.toSorted((a: Part, b: Part): number => b.value - a.value).map((part: Part): string => part.text), ...powers];
 }
 
 export function placeName(zone: string): string {
   const head: string = zone.split(',')[0]?.trim() ?? zone;
-  return `the ${head.replace(/^the\s+/i, '')}`;
+  return head.replace(/^the\s+/i, '');
 }
 
 function peakText(peak: Peak): string {
-  const verb: string = peak.types.length > 1 ? 'hit' : 'hits';
-  if (!peak.ahead) return `${listed(peak.types)} ${verb} hardest here`;
-  const there: string = percent(peak.toughness) === 0 ? '' : `: ${signedPercent(peak.toughness)} toughness there`;
-  return `${listed(peak.types)} ${verb} hardest in ${placeName(peak.zone)}${there}`;
+  if (!peak.ahead) return `현재 지역에서는 ${listed(peak.types)} 피해가 가장 위협적입니다`;
+  const there: string = percent(peak.toughness) === 0 ? '' : `: 해당 지역 생존력 ${signedPercent(peak.toughness)}`;
+  return `${placeName(peak.zone)}에서는 ${listed(peak.types)} 피해가 가장 위협적입니다${there}`;
 }
 
 function switchText(switched: WeaponSwitch): string {
   const losses: string[] = [];
-  if (switched.places > 0) losses.push(`${switched.places} ${switched.path} ${switched.places === 1 ? 'place stops' : 'places stop'} adding damage`);
-  for (const skill of switched.becomes) losses.push(`${skill.from} becomes ${skill.to}`);
-  const fresh: string = percent(switched.fresh) === 0 ? '' : ` · ${signedPercent(switched.fresh)} damage on an unspent tree`;
-  return `with ${switched.needs} ${listed(losses)}${fresh}`;
+  if (switched.places > 0) losses.push(`${switched.path} 노드 ${switched.places}개의 피해량 증가 효과 상실`);
+  for (const skill of switched.becomes) losses.push(`${skill.from} → ${skill.to}`);
+  const fresh: string = percent(switched.fresh) === 0 ? '' : ` · 미투자 스킬 트리 기준 피해량 ${signedPercent(switched.fresh)}`;
+  return `${switched.needs} 장착 시: ${listed(losses)}${fresh}`;
 }
 
 export function verdictNote(verdict: Verdict): string | null {
@@ -389,8 +387,8 @@ export function verdictNote(verdict: Verdict): string | null {
   if (verdict.switched !== null) notes.push(switchText(verdict.switched));
   const peak: Peak | undefined = verdict.peaks[0];
   if (peak !== undefined) notes.push(peakText(peak));
-  if (verdict.absent.length > 0) notes.push(`no ${listed(verdict.absent)} ${verdict.looksAhead ? 'here or ahead' : 'nearby'}`);
-  if (verdict.capped.length > 0) notes.push(`${listed(verdict.capped)} resistance already capped`);
+  if (verdict.absent.length > 0) notes.push(`${verdict.looksAhead ? '현재 및 다음 지역' : '주변 지역'}에 ${listed(verdict.absent)} 피해 없음`);
+  if (verdict.capped.length > 0) notes.push(`${listed(verdict.capped)} 저항이 이미 상한에 도달했습니다`);
   if (notes.length === 0) return null;
   const text: string = notes.join(' · ');
   return `${text.charAt(0).toUpperCase()}${text.slice(1)}`;

@@ -22,7 +22,7 @@ import type { OneOpen } from '../hud/one-open.ts';
 import { createOneOpen } from '../hud/one-open.ts';
 import type { Mutes } from './mute.ts';
 
-export const HIDEOUT_CHAT = { requestMs: 6000, hintKey: 'the-lost-storm.chat-hint.v1', unsentText: 'Not connected. Try again in a moment.', longText: 'That is too long to send.', noParties: 'Parties are not available here.' } as const;
+export const HIDEOUT_CHAT = { requestMs: 6000, hintKey: 'the-lost-storm.chat-hint.v1', unsentText: '연결되지 않았습니다. 잠시 후 다시 시도하세요.', longText: '메시지가 너무 깁니다.', noParties: '이곳에서는 파티 기능을 사용할 수 없습니다.' } as const;
 
 export interface HideoutChat {
   handle(event: LiveEvent): void;
@@ -116,7 +116,7 @@ export function startHideoutChat(server: HideoutServer, root: HTMLElement, canFo
     if (step.action.kind === 'none') return { clear: true, keepOpen: step.keepOpen };
     if (step.action.kind === 'wayfarer_invite') {
       const result: WayfarerInvite = inviteWayfarer(server.live);
-      if (result === 'unavailable') note('The Wayfarer is unavailable for travel on this server.');
+      if (result === 'unavailable') note('이 서버에서는 여행자를 통한 이동을 이용할 수 없습니다.');
       if (result === 'unsent') note(HIDEOUT_CHAT.unsentText);
       return { clear: result !== 'unsent', keepOpen: result === 'unsent' };
     }

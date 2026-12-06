@@ -15,11 +15,11 @@ import { reloadPage } from '../gpu-release.ts';
 import stepCss from './name-step.css?inline';
 
 export const NAME_STEP = {
-  ask: 'What is your name?',
-  placeholder: 'Your name',
-  choose: 'Choose for me',
-  take: 'Take',
-  suggested: 'Enter to keep it, or type your own.',
+  ask: '캐릭터 이름을 입력하세요.',
+  placeholder: '캐릭터 이름',
+  choose: '이름 추천',
+  take: '선택',
+  suggested: 'Enter 키로 확정하거나 원하는 이름을 입력하세요.',
   nudgeClass: 'nudge',
   tickClass: 'tick',
   retries: 3,

@@ -8,7 +8,7 @@ import { promptText, use } from './prompts.ts';
 const DIALOGUE_BOX = {
   next: 'continue',
   last: 'close',
-  again: 'Hear it again',
+  again: '다시 듣기',
   swapMs: 260,
   voicedFloorMs: 300,
   voiceBeatMs: 450,
@@ -50,7 +50,7 @@ export function createDialogueBox(root: HTMLElement, context: HudContext): Dialo
   dismiss.type = 'button';
   dismiss.tabIndex = -1;
   dismiss.textContent = '\u00d7';
-  dismiss.setAttribute('aria-label', 'Close dialogue');
+  dismiss.setAttribute('aria-label', '대화 닫기');
   const text: HTMLDivElement = el('div', 'dialogue-text', element);
   const foot: HTMLDivElement = el('div', 'dialogue-foot', element);
   const nav: HTMLDivElement = el('div', 'dialogue-nav', foot);
@@ -90,7 +90,7 @@ export function createDialogueBox(root: HTMLElement, context: HudContext): Dialo
         button.type = 'button';
         button.tabIndex = -1;
         button.textContent = String(index + 1);
-        button.setAttribute('aria-label', `Line ${index + 1}`);
+        button.setAttribute('aria-label', `대사 ${index + 1}`);
         button.addEventListener('pointerdown', (event: PointerEvent): void => {
           event.stopPropagation();
           event.preventDefault();

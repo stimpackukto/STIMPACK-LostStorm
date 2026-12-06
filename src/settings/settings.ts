@@ -132,6 +132,6 @@ export function mergeSettings(current: Settings, change: Partial<Settings>): Set
 }
 
 export function describePreset(preset: GraphicsPreset): string {
-  const shadows: string = preset.shadows ? `shadows ${preset.shadowSize}` : 'no shadows';
-  return `pixels x${preset.pixelRatioCap} · ${shadows} · bloom ${preset.bloom ? 'on' : 'off'} · ${preset.lights} lights · effects ${Math.round(preset.effectsDensity * 100)}%`;
+  const shadows: string = preset.shadows ? `그림자 ${preset.shadowSize}` : '그림자 끔';
+  return `픽셀 배율 x${preset.pixelRatioCap} · ${shadows} · 블룸 ${preset.bloom ? '켬' : '끔'} · 조명 ${preset.lights}개 · 효과 ${Math.round(preset.effectsDensity * 100)}%`;
 }

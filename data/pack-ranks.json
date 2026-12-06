@@ -2,7 +2,7 @@
   "ranks": [
     {
       "id": "normal",
-      "name": "Normal",
+      "name": "일반",
       "color": "#dcd8d0",
       "aura": null,
       "look": null,
@@ -12,7 +12,7 @@
     },
     {
       "id": "magic",
-      "name": "Magic",
+      "name": "마법",
       "color": "#7fb0ff",
       "aura": "#4f8cff",
       "look": { "rim": 0.85, "leader": 1 },
@@ -22,7 +22,7 @@
     },
     {
       "id": "rare",
-      "name": "Rare",
+      "name": "희귀",
       "color": "#f1d06b",
       "aura": "#f0b83c",
       "look": { "rim": 0.75, "leader": 1.25 },

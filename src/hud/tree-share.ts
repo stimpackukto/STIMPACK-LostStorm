@@ -73,18 +73,18 @@ export function attachBuildShareButtons(container: HTMLElement, getWorld: () => 
   if (LINK_SET.share !== null) {
     const copyBtn: HTMLButtonElement = el('button', 'chart-share-btn', bar);
     copyBtn.type = 'button';
-    copyBtn.textContent = 'Copy build';
-    copyBtn.setAttribute('aria-label', 'Copy a shareable link to your build');
+    copyBtn.textContent = '빌드 복사';
+    copyBtn.setAttribute('aria-label', '빌드 공유 링크 복사');
     let resetCopy: number = 0;
     const copyBuild = async (): Promise<void> => {
       const world: World = getWorld();
       const url: string | null = buildShareUrl(LINK_SET.share, world.content, currentBuildOf(world));
       if (url === null || !(await copyToClipboard(url))) return;
-      copyBtn.textContent = 'Build copied';
+      copyBtn.textContent = '빌드 복사 완료';
       copyBtn.classList.add('done');
       window.clearTimeout(resetCopy);
       resetCopy = window.setTimeout((): void => {
-        copyBtn.textContent = 'Copy build';
+        copyBtn.textContent = '빌드 복사';
         copyBtn.classList.remove('done');
       }, INVITE_LINK.copiedMs);
     };
@@ -95,18 +95,18 @@ export function attachBuildShareButtons(container: HTMLElement, getWorld: () => 
   }
   const cardBtn: HTMLButtonElement = el('button', 'chart-share-btn', bar);
   cardBtn.type = 'button';
-  cardBtn.textContent = 'Build card';
-  cardBtn.setAttribute('aria-label', 'Download a PNG image card of your build');
+  cardBtn.textContent = '빌드 카드';
+  cardBtn.setAttribute('aria-label', '빌드 카드 PNG 이미지 저장');
   let resetCard: number = 0;
   cardBtn.addEventListener('click', (event: MouseEvent): void => {
     event.stopPropagation();
     const world: World = getWorld();
     if (!downloadBuildCard(world.content, currentBuildOf(world), currentStatsOf(world), siteLabel())) return;
-    cardBtn.textContent = 'Card saved';
+    cardBtn.textContent = '카드 저장 완료';
     cardBtn.classList.add('done');
     window.clearTimeout(resetCard);
     resetCard = window.setTimeout((): void => {
-      cardBtn.textContent = 'Build card';
+      cardBtn.textContent = '빌드 카드';
       cardBtn.classList.remove('done');
     }, TREE_SHARE.feedbackMs);
   });
@@ -131,7 +131,7 @@ export function attachTreeShare(head: HTMLElement, viewport: HTMLElement, conten
   const text: HTMLSpanElement = label('tree-guide-text', '', pill);
   const clear: HTMLButtonElement = el('button', 'tree-guide-clear', pill);
   clear.type = 'button';
-  clear.textContent = 'Clear';
+  clear.textContent = '지우기';
 
   const applyGuide = (): void => {
     const shared: SharedBuild | null = readStoredBuild(content, session);
@@ -145,7 +145,7 @@ export function attachTreeShare(head: HTMLElement, viewport: HTMLElement, conten
     let matched: number = 0;
     for (const id of targets) if (taken.has(id)) matched += 1;
     const summary: BuildSummary = summarizeBuild(content, shared);
-    text.textContent = `Shared build: ${summary.title} (${String(matched)}/${String(targets.size)} nodes)`;
+    text.textContent = `공유 빌드: ${summary.title} (노드 ${String(matched)}/${String(targets.size)}개)`;
     pill.hidden = false;
     for (const node of nodes) node.button.classList.toggle('shared-target', targets.has(node.id) && !taken.has(node.id));
   };

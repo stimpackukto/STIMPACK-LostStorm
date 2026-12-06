@@ -139,7 +139,7 @@ export function mountControls(page: HTMLElement, settings: SettingsStore): Contr
       const fold: HTMLElement | null = group === 'Movement' ? el('div', 'ctl-fold', list) : null;
       const parent: HTMLElement = fold === null ? list : el('div', 'ctl-fold-in', fold);
       if (fold !== null) folds.push(fold);
-      label('ctl-group', group, parent);
+      label('ctl-group', ({ Movement: '이동', Combat: '전투', Flasks: '물약', Panels: '화면 패널', System: '시스템' } as const)[group], parent);
       for (const { id, label: text } of defs) {
         const row: HTMLButtonElement = el('button', 'ctl-row', parent);
         row.type = 'button';

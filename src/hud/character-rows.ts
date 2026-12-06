@@ -29,48 +29,48 @@ function single(name: string, id: StatId, format: SheetRow['format']): SheetRow 
 }
 
 export const DEFENCE_ROWS: readonly SheetRow[] = [
-  single('Life', 'maxLife', whole),
-  single('Mana', 'maxMana', whole),
-  single('Life regeneration', 'lifeRegen', perSecond),
-  single('Mana regeneration', 'manaRegen', perSecond),
-  single('Armour', 'armour', whole),
+  single('생명력', 'maxLife', whole),
+  single('마나', 'maxMana', whole),
+  single('생명력 재생', 'lifeRegen', perSecond),
+  single('마나 재생', 'manaRegen', perSecond),
+  single('방어력', 'armour', whole),
   {
-    name: 'Hit reduction',
-    note: `Every hit taken is cut by armour ÷ (armour + ${ARMOUR_HALF_POINT}), at any level.`,
+    name: '피해 감소',
+    note: `레벨과 관계없이 받는 피해는 방어력 ÷ (방어력 + ${ARMOUR_HALF_POINT})의 비율만큼 감소합니다.`,
     read: (sheet: CharacterSheet, source: Source): readonly number[] => (source === 'total' ? [sheet.armourReduction] : [0]),
     format: percent,
   },
   {
-    name: 'Storm resistance',
-    note: 'Cuts storm hits, up to the cap. Deeper storm tiers take some of it away.',
+    name: '폭풍 저항',
+    note: '폭풍 피해를 최대 저항 한도까지 감소시킵니다. 높은 폭풍 단계에서는 저항이 일부 감소합니다.',
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'stormResist', source)],
     format: percent,
   },
   {
-    name: 'Frost resistance',
-    note: 'Cuts frost hits, up to the cap. Deeper storm tiers take some of it away.',
+    name: '냉기 저항',
+    note: '냉기 피해를 최대 저항 한도까지 감소시킵니다. 높은 폭풍 단계에서는 저항이 일부 감소합니다.',
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'frostResist', source)],
     format: percent,
   },
-  single('Movement speed', 'moveSpeed', tenths),
+  single('이동 속도', 'moveSpeed', tenths),
 ];
 
 export const OFFENCE_ROWS: readonly SheetRow[] = [
   {
-    name: 'Weapon damage',
+    name: '무기 피해량',
     note: null,
     read: (sheet: CharacterSheet, source: Source): readonly number[] => [stat(sheet, 'damageMin', source), stat(sheet, 'damageMax', source)],
     format: range,
   },
-  single('Damage bonus', 'damagePercent', bonus),
-  single('Attack speed', 'attackSpeed', percent),
-  single('Critical chance', 'critChance', percentTenth),
-  single('Critical multiplier', 'critMultiplier', percent),
-  single('Gold found', 'goldFind', percent),
+  single('추가 피해량', 'damagePercent', bonus),
+  single('공격 속도', 'attackSpeed', percent),
+  single('치명타 확률', 'critChance', percentTenth),
+  single('치명타 피해 배율', 'critMultiplier', percent),
+  single('골드 획득량', 'goldFind', percent),
 ];
 
 export const SOURCES: readonly { readonly source: Source; readonly title: string }[] = [
-  { source: 'base', title: 'Base' },
-  { source: 'gear', title: 'Gear' },
-  { source: 'tree', title: 'Skill Tree' },
+  { source: 'base', title: '기본' },
+  { source: 'gear', title: '장비' },
+  { source: 'tree', title: '스킬 트리' },
 ];

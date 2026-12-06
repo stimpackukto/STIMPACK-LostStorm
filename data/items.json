@@ -4661,7 +4661,7 @@
       },
       "power": {
         "family": "forkweather",
-        "text": "An echo you kill releases a Forkline from where it stood.",
+        "text": "메아리를 처치하면 해당 위치에서 연쇄 번개가 발동합니다.",
         "triggers": [
           {
             "on": "kill",
@@ -4708,7 +4708,7 @@
       },
       "power": {
         "family": "forkweather",
-        "text": "Lightning chains +2. Each hop hits harder instead of weaker.",
+        "text": "번개 연쇄 횟수 +2. 연쇄될 때마다 피해량이 감소하는 대신 증가합니다.",
         "skillMods": [
           {
             "group": "lightning",
@@ -4749,7 +4749,7 @@
       ],
       "power": {
         "family": "forkweather",
-        "text": "Storm Bolt splits into a Forkline on its first hit.",
+        "text": "폭풍 화살이 처음 적중할 때 연쇄 번개로 갈라집니다.",
         "triggers": [
           {
             "on": "hit",
@@ -4803,7 +4803,7 @@
       },
       "power": {
         "family": "millwheel",
-        "text": "Cleave becomes the Millwheel: hold it to keep turning as you run, and every enemy struck builds momentum.",
+        "text": "휩쓸기가 물레바퀴로 변합니다. 스킬을 누르고 있으면 이동하면서 계속 회전하며, 적을 타격할 때마다 기세가 쌓입니다.",
         "variants": [
           {
             "skill": "cleave",
@@ -4846,7 +4846,7 @@
       },
       "power": {
         "family": "millwheel",
-        "text": "Each enemy a Cleave form hits gives +3% attack speed and +2% damage for 3 s (stacks 10).",
+        "text": "휩쓸기 계열 스킬로 적을 타격할 때마다 3초 동안 공격 속도 +3%, 피해량 +2% (최대 10중첩).",
         "triggers": [
           {
             "on": "hit",
@@ -4918,7 +4918,7 @@
       },
       "power": {
         "family": "millwheel",
-        "text": "While spinning you pull enemies in, and every third turn lets out a Thunderclap.",
+        "text": "회전하는 동안 적을 끌어당기며, 3회 회전할 때마다 천둥 강타가 발동합니다.",
         "skillMods": [
           {
             "group": "spin",
@@ -4995,7 +4995,7 @@
       ],
       "power": {
         "family": "quietshot",
-        "text": "Quarrels pass through two more enemies, and for 3 s after a Dodge Roll you deal +60% damage.",
+        "text": "석궁 화살이 적 2명을 추가로 관통하며, 회피 구르기 후 3초 동안 피해량 +60%.",
         "skillMods": [
           {
             "skill": "quarrel",
@@ -5060,7 +5060,7 @@
       },
       "power": {
         "family": "quietshot",
-        "text": "For 2 s after a Dodge Roll, every Quarrel looses two more bolts in a fan beside it.",
+        "text": "회피 구르기 후 2초 동안 석궁 화살을 발사할 때마다 양옆으로 화살 2개를 부채꼴 형태로 추가 발사합니다.",
         "triggers": [
           {
             "on": "use",
@@ -5130,7 +5130,7 @@
       },
       "power": {
         "family": "quietshot",
-        "text": "Quarrels fly 40% further and hit 25% harder, and every shot throws what it strikes three times as far back.",
+        "text": "석궁 화살의 사거리가 40%, 피해량이 25% 증가하며, 적중한 적을 기존보다 3배 멀리 밀쳐냅니다.",
         "skillMods": [
           {
             "skill": "quarrel",
@@ -5197,7 +5197,7 @@
       },
       "power": {
         "family": "groundbreaker",
-        "text": "Every third enemy Cleave strikes is hit by a Thunderclap, and each strike gives +5 Armour for 4 s (stacks 10).",
+        "text": "휩쓸기로 적 3명을 타격할 때마다 세 번째 적에게 천둥 강타가 발동하며, 타격할 때마다 4초 동안 방어력 +5 (최대 10중첩).",
         "triggers": [
           {
             "on": "hit",
@@ -5262,7 +5262,7 @@
       },
       "power": {
         "family": "groundbreaker",
-        "text": "Every fourth blow that lands on you answers with a Thunderclap around you, and Thunderclap reaches 20% wider.",
+        "text": "공격에 4회 적중당할 때마다 주변에 천둥 강타가 발동하며, 천둥 강타의 범위가 20% 증가합니다.",
         "skillMods": [
           {
             "skill": "thunderclap",
@@ -5318,7 +5318,7 @@
       },
       "power": {
         "family": "groundbreaker",
-        "text": "Letting go of a Heaving Cleave also slams a Thunderclap around you, and each enemy a Thunderclap strikes gives +4 Armour for 5 s (stacks 15).",
+        "text": "육중한 휩쓸기를 발동할 때 주변에 천둥 강타가 함께 발동하며, 천둥 강타로 적을 타격할 때마다 5초 동안 방어력 +4 (최대 15중첩).",
         "triggers": [
           {
             "on": "use",
@@ -5391,7 +5391,7 @@
       },
       "power": {
         "family": "rainmaker",
-        "text": "Every Squall you call also breaks over you, and area skills last 20% longer.",
+        "text": "돌풍을 시전할 때마다 자신의 위치에도 돌풍이 발생하며, 범위 스킬의 지속시간이 20% 증가합니다.",
         "skillMods": [
           {
             "group": "spread",
@@ -5458,7 +5458,7 @@
       },
       "power": {
         "family": "mist_treader",
-        "text": "Every roll leaves an Undertow where you land, at most once a second, and your roll comes back 15% sooner.",
+        "text": "구를 때마다 착지 지점에 소용돌이가 생성됩니다(초당 최대 1회). 구르기의 재사용 대기시간이 15% 감소합니다.",
         "skillMods": [
           {
             "group": "roll",
@@ -5524,7 +5524,7 @@
       },
       "power": {
         "family": "unbroken_wheel",
-        "text": "Cleave becomes the Millwheel. Its momentum holds you steady at a quarter of the build-up, lasts half again as long between hits and climbs a quarter higher.",
+        "text": "휩쓸기가 물레바퀴로 변합니다. 최대 기세의 25%에 도달하면 자세를 안정적으로 유지하며, 타격 사이의 기세 유지시간이 50%, 최대 기세가 25% 증가합니다.",
         "variants": [
           {
             "skill": "cleave",
@@ -5588,7 +5588,7 @@
       },
       "power": {
         "family": "unbroken_wheel",
-        "text": "Every enemy a spin strikes gives +3% Movement Speed for 1.5 s (stacks 8), and spinning momentum lasts 25% longer between hits.",
+        "text": "회전 공격으로 적을 타격할 때마다 1.5초 동안 이동 속도 +3% (최대 8중첩). 타격 사이의 회전 기세 유지시간이 25% 증가합니다.",
         "skillMods": [
           {
             "group": "spin",
@@ -5661,7 +5661,7 @@
       },
       "power": {
         "family": "hillfall",
-        "text": "Main attacks deal 40% more damage and throw enemies 30% further, and a main attack that kills slams a Thunderclap where the enemy fell.",
+        "text": "기본 공격의 피해량이 40%, 밀쳐내기 거리가 30% 증가합니다. 기본 공격으로 적을 처치하면 해당 위치에 천둥 강타가 발동합니다.",
         "skillMods": [
           {
             "group": "main",
@@ -5729,7 +5729,7 @@
       },
       "power": {
         "family": "hillfall",
-        "text": "Every blow you take gives +6 Armour and +0.5 Life Regeneration for 5 s (stacks 15).",
+        "text": "공격받을 때마다 5초 동안 방어력 +6, 초당 생명력 재생 +0.5 (최대 15중첩).",
         "triggers": [
           {
             "on": "struck",
@@ -5809,7 +5809,7 @@
       ],
       "power": {
         "family": "tumbler",
-        "text": "For 2 s after a Dodge Roll your shots deal 50% more damage and pass through one more enemy.",
+        "text": "회피 구르기 후 2초 동안 사격 피해량이 50% 증가하고 적 1명을 추가로 관통합니다.",
         "triggers": [
           {
             "on": "use",
@@ -5879,7 +5879,7 @@
       },
       "power": {
         "family": "tumbler",
-        "text": "Shots deal 25% more damage, and every kill with a shot gives +3% Critical Strike Chance for 4 s (stacks 5).",
+        "text": "사격 피해량이 25% 증가하며, 사격으로 적을 처치할 때마다 4초 동안 치명타 확률 +3% (최대 5중첩).",
         "skillMods": [
           {
             "group": "shot",
@@ -5953,7 +5953,7 @@
       ],
       "power": {
         "family": "fencewright",
-        "text": "Walls last 40% longer and deal 30% more damage, and every enemy a wall kills gives back 6 Mana.",
+        "text": "벽 스킬의 지속시간이 40%, 피해량이 30% 증가하며, 벽 스킬로 적을 처치할 때마다 마나 6을 회복합니다.",
         "skillMods": [
           {
             "group": "wall",
@@ -6020,7 +6020,7 @@
       },
       "power": {
         "family": "fencewright",
-        "text": "Every sixth time a wall strikes, a Forkline leaps from the struck enemy.",
+        "text": "벽 스킬이 6회 적중할 때마다 해당 적에게서 연쇄 번개가 발동합니다.",
         "triggers": [
           {
             "on": "hit",

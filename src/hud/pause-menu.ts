@@ -27,7 +27,7 @@ import type { OverlayManager } from './overlays.ts';
 
 const PAUSE_ROWS: { readonly base: number } = { base: 3 };
 
-const SECTION_LABELS: Readonly<Record<SettingsSection, string>> = { graphics: 'Graphics', sound: 'Sound', controls: 'Controls', loot: 'Loot' };
+const SECTION_LABELS: Readonly<Record<SettingsSection, string>> = { graphics: '그래픽', sound: '사운드', controls: '조작 설정', loot: '전리품' };
 
 export interface PauseHooks {
   readonly settings: SettingsStore;
@@ -79,7 +79,7 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
   let section: SettingsSection = 'graphics';
 
   const main: HTMLDivElement = el('div', 'pause-view pause-main', card);
-  label('pause-title', 'Menu', main);
+  label('pause-title', '메뉴', main);
   const settingsView: HTMLDivElement = el('div', 'pause-view pause-settings', card);
 
   const head: HTMLDivElement = el('div', 'set-head', settingsView);
@@ -92,7 +92,7 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
       button(tabs, 'set-tab', SECTION_LABELS[id], (): void => showSection(id)),
     );
   }
-  button(head, 'set-text-btn', 'Back', (): void => setView('main'));
+  button(head, 'set-text-btn', '뒤로', (): void => setView('main'));
 
   const body: HTMLDivElement = el('div', 'set-body', settingsView);
   const pages: Map<SettingsSection, HTMLDivElement> = new Map<SettingsSection, HTMLDivElement>();
@@ -141,8 +141,8 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
 
   const resume = (): void => api.close();
 
-  button(main, 'pause-btn', 'Back to the game', resume);
-  button(main, 'pause-btn', 'Settings', (): void => setView('settings'));
+  button(main, 'pause-btn', '게임으로 돌아가기', resume);
+  button(main, 'pause-btn', '환경설정', (): void => setView('settings'));
   let rows: number = PAUSE_ROWS.base;
   if (LINK_SET.share !== null) {
     rows += 1;
@@ -150,25 +150,25 @@ export function createPauseMenu(root: HTMLElement, hooks: PauseHooks): PauseMenu
     const copyPauseInvite = async (target: HTMLButtonElement): Promise<void> => {
       const url: string | null = buildInviteUrl(LINK_SET.share, readHeroName(createBrowserStore()));
       if (url === null || !(await copyToClipboard(url))) return;
-      target.textContent = 'Invite link copied';
+      target.textContent = '초대 링크를 복사했습니다';
       window.clearTimeout(inviteReset);
       inviteReset = window.setTimeout((): void => {
-        target.textContent = 'Invite a friend';
+        target.textContent = '친구 초대';
       }, INVITE_LINK.copiedMs);
     };
-    const inviteButton: HTMLButtonElement = button(main, 'pause-btn', 'Invite a friend', (): void => {
+    const inviteButton: HTMLButtonElement = button(main, 'pause-btn', '친구 초대', (): void => {
       void copyPauseInvite(inviteButton);
     });
   }
   const feedback: (() => void) | null = hooks.feedback;
   if (feedback !== null) {
     rows += 1;
-    button(main, 'pause-btn', 'Feedback', (): void => {
+    button(main, 'pause-btn', '의견 보내기', (): void => {
       api.close();
       feedback();
     });
   }
-  button(main, 'pause-btn', 'Back to lobby', (): void => {
+  button(main, 'pause-btn', '대기실로 돌아가기', (): void => {
     api.close();
     hooks.onTitle();
   });

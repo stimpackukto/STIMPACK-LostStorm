@@ -2,7 +2,7 @@ import type { OneOpen } from '../hud/one-open.ts';
 import type { FriendRow, FriendsState } from './friends.ts';
 import { friendRows, friendsSummary } from './friends.ts';
 
-export const FRIENDS_VIEW = { title: 'Friends', empty: 'No friends yet. Click a name in chat to add one.', leaveMs: 600 } as const;
+export const FRIENDS_VIEW = { title: '친구', empty: '아직 친구가 없습니다. 채팅에서 이름을 클릭하여 친구를 추가하세요.', leaveMs: 600 } as const;
 
 export interface FriendsViewOptions {
   readonly slot: HTMLElement;
@@ -75,7 +75,7 @@ export function createFriendsView(options: FriendsViewOptions): FriendsView {
   const message = (parent: HTMLElement, name: string): void => {
     const button: HTMLButtonElement = make('button', 'friends-action', parent);
     button.type = 'button';
-    button.textContent = 'Message';
+    button.textContent = '메시지';
     button.addEventListener('click', (): void => {
       collapse();
       options.message(name);
@@ -90,13 +90,13 @@ export function createFriendsView(options: FriendsViewOptions): FriendsView {
     make('span', 'friends-name', line).textContent = row.name;
     switch (row.kind) {
       case 'incoming':
-        make('span', 'friends-note', line).textContent = 'asks to be friends';
-        action(line, 'Accept', (): void => options.accept(row.name));
-        action(line, 'Decline', (): void => options.remove(row.name));
+        make('span', 'friends-note', line).textContent = '친구 요청';
+        action(line, '수락', (): void => options.accept(row.name));
+        action(line, '거절', (): void => options.remove(row.name));
         break;
       case 'outgoing':
-        make('span', 'friends-note', line).textContent = 'request sent';
-        action(line, 'Cancel', (): void => options.remove(row.name));
+        make('span', 'friends-note', line).textContent = '요청 보냄';
+        action(line, '취소', (): void => options.remove(row.name));
         break;
       case 'friend':
         message(line, row.name);

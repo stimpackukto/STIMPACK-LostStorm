@@ -2,8 +2,8 @@ import type { Play } from '../backend/play.ts';
 import { el, label } from './dom.ts';
 
 export const ELSEWHERE_CARD = {
-  text: 'This character was opened in another tab or on another device.',
-  action: 'Play here instead',
+  text: '이 캐릭터가 다른 탭 또는 다른 기기에서 열려 있습니다.',
+  action: '이곳에서 플레이',
   shownClass: 'on',
 } as const;
 

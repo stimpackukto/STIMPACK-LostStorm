@@ -7,9 +7,9 @@ export interface ArmedLine {
   readonly subtitle: string | null;
 }
 
-const PLACES: Readonly<Record<ArmedWhere | 'unknown', string>> = { hand: 'in your hand', bag: 'in your bag', ground: 'at your feet', unknown: 'for you' };
+const PLACES: Readonly<Record<ArmedWhere | 'unknown', string>> = { hand: '손에 장착되었습니다', bag: '가방에 지급되었습니다', ground: '발밑에 놓였습니다', unknown: '지급되었습니다' };
 
 export function armedLine(content: Content, group: string, base: string, where: ArmedWhere | null): ArmedLine {
-  const needs: string = weaponGroup(content, group)?.needs ?? 'a weapon';
-  return { title: `${needs.charAt(0).toUpperCase()}${needs.slice(1)} was laid ${where === null ? PLACES.unknown : PLACES[where]}`, subtitle: content.itemBases.get(base)?.name ?? null };
+  const needs: string = weaponGroup(content, group)?.needs ?? '무기';
+  return { title: `${needs} · ${where === null ? PLACES.unknown : PLACES[where]}`, subtitle: content.itemBases.get(base)?.name ?? null };
 }

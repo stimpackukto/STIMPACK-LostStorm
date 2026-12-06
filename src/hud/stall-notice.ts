@@ -1,8 +1,8 @@
 import { el, label } from './dom.ts';
 
 export const STALL_NOTICE = {
-  text: 'The world stopped moving.',
-  action: 'Resume',
+  text: '게임 진행이 멈췄습니다.',
+  action: '계속하기',
   shownClass: 'on',
 } as const;
 

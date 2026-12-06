@@ -12,12 +12,12 @@ export function placeFamily(content: Content, node: SkillTreeNodeDef): WeaponGro
   return node.weapon === null || !placeBound(node) ? null : weaponGroup(content, node.weapon);
 }
 
-export const ANY_WEAPON_LINE: string = 'Works with any weapon';
+export const ANY_WEAPON_LINE: string = '모든 무기로 사용 가능';
 
 export function strongerLine(content: Content, empowerment: SkillEmpowerment | null): string | null {
   if (empowerment === null) return null;
   const group: WeaponGroup | null = weaponGroup(content, empowerment.weapon);
-  return group === null ? null : `Stronger with ${group.needs}: ${empowerment.mods.map(describeEmpoweredMod).join(', ')}`;
+  return group === null ? null : `${group.needs} 장착 시 강화: ${empowerment.mods.map(describeEmpoweredMod).join(', ')}`;
 }
 
 function placeSkills(content: Content, node: SkillTreeNodeDef): SkillDef[] {
@@ -31,7 +31,7 @@ function placeSkills(content: Content, node: SkillTreeNodeDef): SkillDef[] {
 export function placeWeaponLine(content: Content, node: SkillTreeNodeDef): string {
   const empowerment: SkillEmpowerment | null = placeSkills(content, node).find((skill: SkillDef): boolean => skill.empowered !== null)?.empowered ?? null;
   const group: WeaponGroup | null = empowerment === null ? null : weaponGroup(content, empowerment.weapon);
-  return group === null ? ANY_WEAPON_LINE : `${ANY_WEAPON_LINE} · stronger with ${group.needs}`;
+  return group === null ? ANY_WEAPON_LINE : `${ANY_WEAPON_LINE} · ${group.needs} 장착 시 강화`;
 }
 
 export function familyArm(content: Content, group: WeaponGroup): string {
@@ -39,11 +39,11 @@ export function familyArm(content: Content, group: WeaponGroup): string {
 }
 
 export function familyLine(content: Content, group: WeaponGroup): string {
-  return `${group.name} · ${familyArm(content, group)} skills are stronger with it`;
+  return `${group.name} · ${familyArm(content, group)} 계열 스킬 강화`;
 }
 
 export function needLine(group: WeaponGroup): string {
-  return `Needs ${group.needs}: ${group.holds}`;
+  return `필요 무기: ${group.needs} (${group.holds})`;
 }
 
 export function pathFamily(content: Content, path: string): WeaponGroup | null {

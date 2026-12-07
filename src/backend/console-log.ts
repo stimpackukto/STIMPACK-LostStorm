@@ -1,6 +1,6 @@
 import type { Logger } from './backend.ts';
 
-const PREFIX: string = 'Cloud save:';
+const PREFIX: string = '클라우드 저장:';
 
 export function createConsoleLogger(): Logger {
   return {

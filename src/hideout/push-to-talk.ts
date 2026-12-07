@@ -3,7 +3,7 @@ import { LIVE_LIMITS } from '../backend/live-protocol.ts';
 
 export const PUSH_TO_TALK = {
   key: 'KeyV',
-  lang: 'en-US',
+  lang: 'ko-KR',
   maxListenMs: 15000,
   finishMs: 4000,
 } as const;
@@ -49,7 +49,7 @@ export interface PushToTalk {
 }
 
 const SPACES: RegExp = /\s+/g;
-const GRAPHEMES: Intl.Segmenter = new Intl.Segmenter('en', { granularity: 'grapheme' });
+const GRAPHEMES: Intl.Segmenter = new Intl.Segmenter('ko', { granularity: 'grapheme' });
 
 function fitSay(text: string): string {
   let kept: string = '';

@@ -34,8 +34,8 @@ void test('a bag click equips whether or not the trader is open, and never sells
   assert.deepEqual(bagAction(world, 4, 'click'), { kind: 'send', command: { type: 'equip', inventoryIndex: 4 } });
   assert.deepEqual(bagAction(world, 4, 'ctrl'), { kind: 'send', command: { type: 'equip', inventoryIndex: 4 } });
   assert.deepEqual(bagAction(world, 4, 'right'), { kind: 'send', command: { type: 'drop', inventoryIndex: 4 } });
-  assert.equal(inventoryHint(world, item, false, false), 'Click to equip · Right click to drop');
-  assert.equal(inventoryHint(world, item, true, false), 'Tap to equip');
+  assert.equal(inventoryHint(world, item, false, false), '클릭: 장착 · 우클릭: 버리기');
+  assert.equal(inventoryHint(world, item, true, false), '터치: 장착');
   atVendor(world);
   assert.deepEqual(bagAction(world, 4, 'click'), { kind: 'send', command: { type: 'equip', inventoryIndex: 4 } });
   assert.deepEqual(bagAction(world, 4, 'ctrl'), { kind: 'send', command: { type: 'equip', inventoryIndex: 4 } });
@@ -50,10 +50,10 @@ void test('at the trader a right click offers the item and shows its price befor
   const world: World = atVendor(holding({ 1: item }));
   assert.deepEqual(bagAction(world, 1, 'right'), { kind: 'offer', uid: 4002 });
   const price: number = sellPrice(content, item);
-  assert.equal(inventoryHint(world, item, false, false), `Click to equip · Right click to offer for ${price} gold`);
-  assert.equal(SALE_WORDS.button(price), `Sell · ${price} gold`);
-  assert.equal(saleEmptyText(false), 'Shift-click or right-click bag items to select them');
-  assert.equal(saleEmptyText(true), 'Hold each bag item to select it for sale');
+  assert.equal(inventoryHint(world, item, false, false), `클릭: 장착 · 우클릭: ${price} 골드에 판매 선택`);
+  assert.equal(SALE_WORDS.button(price), `판매 · ${price} 골드`);
+  assert.equal(saleEmptyText(false), 'Shift 키를 누른 채 클릭하거나 우클릭하여 판매할 아이템을 선택하세요.');
+  assert.equal(saleEmptyText(true), '가방의 아이템을 길게 눌러 판매할 물건을 선택하세요.');
 });
 
 void test('the sell button sells the offered item wherever it sits, and nothing once it has left the bag', (): void => {
@@ -90,7 +90,7 @@ void test('at the stash every bag click stores the item', (): void => {
   const world: World = holding({ 2: item });
   world.service = { kind: 'stash', owner: 'any', anchor: { x: 0, z: 0 } };
   for (const click of CLICKS) assert.deepEqual(bagAction(world, 2, click), { kind: 'send', command: { type: 'trade', action: { type: 'stash', inventoryIndex: 2 } } });
-  assert.equal(inventoryHint(world, item, false, false), 'Click to stash');
+  assert.equal(inventoryHint(world, item, false, false), '클릭: 보관');
 });
 
 void test('at the auctioneer a bag click picks the item to sell instead of sending a command', (): void => {
@@ -102,7 +102,7 @@ void test('at the auctioneer a bag click picks the item to sell instead of sendi
   assert.deepEqual(bagAction(world, 1, 'click'), { kind: 'pick' });
   assert.deepEqual(bagAction(world, 1, 'ctrl'), { kind: 'pick' });
   assert.deepEqual(bagAction(world, 1, 'right'), { kind: 'deny' });
-  assert.equal(inventoryHint(world, item, false, false), 'Click to pick to sell');
+  assert.equal(inventoryHint(world, item, false, false), '클릭: 판매할 아이템 선택');
   assert.equal(inventoryHint(world, { ...item, ledger: null }, false, true), UNSELLABLE_HINT);
   assert.equal(inventoryHint(world, { ...item, ledger: null }, false, false), '');
 });
@@ -120,10 +120,10 @@ void test('a bag click uses a usable good, and the trader is never offered it', 
   const world: World = holding({ 2: good });
   assert.deepEqual(bagAction(world, 2, 'click'), { kind: 'send', command: { type: 'use_item', inventoryIndex: 2 } });
   assert.deepEqual(bagAction(world, 2, 'right'), { kind: 'send', command: { type: 'drop', inventoryIndex: 2 } });
-  assert.equal(inventoryHint(world, good, false, false), 'Click to use · Right click to drop');
+  assert.equal(inventoryHint(world, good, false, false), '클릭: 사용 · 우클릭: 버리기');
   atVendor(world);
   assert.deepEqual(bagAction(world, 2, 'click'), { kind: 'send', command: { type: 'use_item', inventoryIndex: 2 } });
   assert.deepEqual(bagAction(world, 2, 'right'), { kind: 'deny' });
   assert.equal(offeredItem(world, good.uid), null);
-  assert.equal(inventoryHint(world, good, false, false), 'Click to use');
+  assert.equal(inventoryHint(world, good, false, false), '클릭: 사용');
 });

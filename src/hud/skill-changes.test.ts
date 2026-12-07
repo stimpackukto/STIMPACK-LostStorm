@@ -19,12 +19,12 @@ function node(id: string): SkillTreeNodeDef {
 
 void test('a skill with two changes offers both by place name, and lights the first taken whatever weapon is in hand', (): void => {
   const choices: SkillChanges = must(skillChanges(content, owner(both, {}), 'storm_bolt'), 'storm bolt changes');
-  assert.equal(choices.title, 'Storm Bolt uses');
+  assert.equal(choices.title, `${must(content.skills.get('storm_bolt'), 'storm bolt').name} 사용 형태`);
   assert.deepEqual(
     choices.choices.map((choice: ChangeChoice): readonly [string, boolean] => [choice.name, choice.lit]),
     [
-      ['Storm Lance', true],
-      ['Twice-Told Bolt', false],
+      [node('storm_lance').name, true],
+      [node('twice_told_bolt').name, false],
     ],
   );
   const chosen: SkillChanges = must(skillChanges(content, owner(both, { storm_bolt: 'storm_bolt_echo' }), 'storm_bolt'), 'chosen');

@@ -21,9 +21,9 @@ function table(): World {
 
 void test('the reward line names a lean beside the gains, and alone when there are none', (): void => {
   assert.equal(rewardText(NOTHING), '');
-  assert.equal(rewardText(NOTHING, 1), "+100% lean toward this level's gear");
-  assert.equal(rewardText({ xp: 0.2, gold: 0.2, items: 0.2, rarity: 0.08 }, 0.5), "+20% experience, gold and items, 8% of drops at least magic, +50% lean toward this level's gear");
-  assert.equal(rewardText({ xp: 0.2, gold: 0.2, items: 0.2, rarity: 0 }, 0), '+20% experience, gold and items');
+  assert.equal(rewardText(NOTHING, 1), "+100% 지역 선호 장비 드롭 가중치");
+  assert.equal(rewardText({ xp: 0.2, gold: 0.2, items: 0.2, rarity: 0.08 }, 0.5), "경험치, 골드 및 아이템 +20%, 드롭의 8%가 마법 등급 이상, +50% 지역 선호 장비 드롭 가중치");
+  assert.equal(rewardText({ xp: 0.2, gold: 0.2, items: 0.2, rarity: 0 }, 0), '경험치, 골드 및 아이템 +20%');
 });
 
 void test('favoured spoils shows its lean on its row and in the total once pinned', (): void => {
@@ -31,9 +31,9 @@ void test('favoured spoils shows its lean on its row and in the total once pinne
   const start: TablePick = firstPick(world);
   const plain: TableView = tableView(world, start);
   const row: ConditionRow = must(plain.conditions.find((entry: ConditionRow): boolean => entry.id === 'favoured'), 'favoured');
-  assert.equal(row.reward, "+100% lean toward this level's gear");
-  assert.equal(row.danger, 'No added danger');
+  assert.equal(row.reward, "+100% 지역 선호 장비 드롭 가중치");
+  assert.equal(row.danger, '추가 위험 없음');
   assert.equal(plain.reward, '');
   const pinned: TableView = tableView(world, togglePin(world, start, 'favoured'));
-  assert.equal(pinned.reward, "+100% lean toward this level's gear");
+  assert.equal(pinned.reward, "+100% 지역 선호 장비 드롭 가중치");
 });

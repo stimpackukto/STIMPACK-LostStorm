@@ -117,11 +117,11 @@ void test('a change of state fades out first and swaps the content only after th
 void test('a note appears with the same fade and is cleared the same way', async (): Promise<void> => {
   const ui: Screen = screen();
   ui.view.show({ kind: 'guest', google: true, email: false }, '');
-  ui.view.show({ kind: 'guest', google: true, email: false }, 'Sign-in did not work. Try again.');
+  ui.view.show({ kind: 'guest', google: true, email: false }, '로그인에 실패했습니다. 다시 시도하세요.');
   assert.ok(!ui.classes.has('shown'));
   assert.equal(visible(ui.note), false);
   await ui.timers.advance(TITLE_ACCOUNT.swapMs);
-  assert.equal(ui.note.textContent, 'Sign-in did not work. Try again.');
+  assert.equal(ui.note.textContent, '로그인에 실패했습니다. 다시 시도하세요.');
   assert.equal(visible(ui.note), true);
   assert.equal(visible(ui.button), true);
   ui.view.show({ kind: 'guest', google: true, email: false }, '');
@@ -173,7 +173,7 @@ void test('a guest sees only the sign-in methods the server offers', (): void =>
 void test('a signed-in player sees which method was used beside the name', (): void => {
   const ui: Screen = screen();
   ui.view.show({ kind: 'signed-in', method: 'email', name: 'a•••@example.com' }, '');
-  assert.equal(ui.method.textContent, 'Email');
+  assert.equal(ui.method.textContent, '이메일');
   assert.equal(ui.name.textContent, 'a•••@example.com');
   assert.ok(!visible(ui.email));
   const google: Screen = screen();
@@ -223,7 +223,7 @@ void test('the Google control is the page\'s own button, dressed by the same rul
 void test('the Signing in label swaps with the idle label by a spring fade, never as a jump', (): void => {
   const css: string = readFileSync(new URL('./title-account.css', import.meta.url), 'utf8');
   const page: string = readFileSync(new URL('../play/index.html', import.meta.url), 'utf8');
-  assert.match(page, /<span class="title-signin-idle">Sign in with Google<\/span><span class="title-signin-busy" aria-hidden="true">Signing in…<\/span>/);
+  assert.match(page, /<span class="title-signin-idle">Google 로그인<\/span><span class="title-signin-busy" aria-hidden="true">로그인 중…<\/span>/);
   for (const label of ['.title-signin-idle', '.title-signin-busy']) {
     const moving: string[] = rulesFor(css, label).filter((body: string): boolean => /transition\s*:/.test(body));
     assert.ok(moving.length > 0, `${label} has no transition`);

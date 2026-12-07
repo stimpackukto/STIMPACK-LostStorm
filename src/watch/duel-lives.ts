@@ -1,8 +1,8 @@
 import type { ArenaOutcome } from '../../sim/rl/arena.ts';
 
 export const DUEL_LIVES = {
-  names: ['First model', 'Second model'],
-  tags: ['First', 'Second'],
+  names: ['첫 번째 모델', '두 번째 모델'],
+  tags: ['1번', '2번'],
   firstSeat: /(?:^|[^a-z])first([0-9]+)(?:[^0-9]|$)/i,
 } as const;
 
@@ -41,7 +41,7 @@ function sideOf(seat: number, first: number): number {
 
 const STANDING_OF: Readonly<Record<ArenaOutcome, LifeStanding>> = { running: 'fighting', won: 'won', died: 'down', timeout: 'time' };
 
-const RESULT_OF: Readonly<Record<LifeStanding, string>> = { fighting: '', won: 'Wins', down: 'Down', time: 'Time' };
+const RESULT_OF: Readonly<Record<LifeStanding, string>> = { fighting: '', won: '승리', down: '패배', time: '시간 초과' };
 
 function fractionOf(seat: SeatLife): number {
   if (!(seat.maxLife > 0) || !Number.isFinite(seat.life)) return 0;
@@ -49,7 +49,7 @@ function fractionOf(seat: SeatLife): number {
 }
 
 function nameOf(side: number, names: readonly string[]): string {
-  return names[side] ?? `Model ${side + 1}`;
+  return names[side] ?? `모델 ${side + 1}`;
 }
 
 export function duelLives(label: string, seats: readonly SeatLife[], named: SeatNames = DUEL_LIVES): LifeRow[] {
@@ -65,7 +65,7 @@ export function duelVerdict(rows: readonly LifeRow[]): string | null {
   if (rows.length === 0 || rows.some((row: LifeRow): boolean => row.standing === 'fighting')) return null;
   const winners: LifeRow[] = rows.filter((row: LifeRow): boolean => row.standing === 'won');
   const winner: LifeRow | undefined = winners[0];
-  if (winners.length === 1 && winner !== undefined) return `${winner.name} wins`;
-  if (rows.every((row: LifeRow): boolean => row.standing === 'down')) return 'Both fell';
-  return 'No winner, time ran out';
+  if (winners.length === 1 && winner !== undefined) return `${winner.name} 승리`;
+  if (rows.every((row: LifeRow): boolean => row.standing === 'down')) return '양측 모두 쓰러짐';
+  return '시간 초과로 무승부';
 }

@@ -36,7 +36,7 @@ function setup(): { readonly element: Line; readonly timers: FakeTimers; readonl
 void test('the first state is shown at once and fades in', (): void => {
   const { element, show } = setup();
   show('offline');
-  assert.equal(element.textContent, 'Offline');
+  assert.equal(element.textContent, '오프라인');
   assert.equal(element.dataset['state'], 'offline');
   assert.ok(element.classes.has('shown'));
 });
@@ -46,11 +46,11 @@ void test('a change hides the line first and swaps the text only after the fade'
   show('offline');
   show('cloud');
   assert.ok(!element.classes.has('shown'));
-  assert.equal(element.textContent, 'Offline');
+  assert.equal(element.textContent, '오프라인');
   await timers.advance(279);
-  assert.equal(element.textContent, 'Offline');
+  assert.equal(element.textContent, '오프라인');
   await timers.advance(1);
-  assert.equal(element.textContent, 'Cloud save on');
+  assert.equal(element.textContent, '클라우드 저장 활성화');
   assert.equal(element.dataset['state'], 'cloud');
   assert.ok(element.classes.has('shown'));
 });
@@ -70,7 +70,7 @@ void test('a quick flip away and back ends on the right label, never the one in 
   await timers.advance(100);
   show('offline');
   await timers.advance(1000);
-  assert.equal(element.textContent, 'Offline');
+  assert.equal(element.textContent, '오프라인');
   assert.equal(element.dataset['state'], 'offline');
   assert.ok(element.classes.has('shown'));
   assert.equal(timers.pending(), 0);

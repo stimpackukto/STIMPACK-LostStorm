@@ -52,13 +52,13 @@ void test('a fresh or unnamed character is asked for a name, a named one is not'
 });
 
 void test('times and counts read as short words', (): void => {
-  assert.equal(agoText(0), 'just now');
-  assert.equal(agoText(7), '7m ago');
-  assert.equal(agoText(125), '2h ago');
-  assert.equal(agoText(60 * 50), '2d ago');
-  assert.equal(charactersText(1), '1 character');
-  assert.equal(charactersText(12), '12 characters');
-  assert.equal(levelUpText({ name: 'Wren', level: 4, minutesAgo: 1 }), 'Wren reached level 4');
+  assert.equal(agoText(0), '방금');
+  assert.equal(agoText(7), '7분 전');
+  assert.equal(agoText(125), '2시간 전');
+  assert.equal(agoText(60 * 50), '2일 전');
+  assert.equal(charactersText(1), '캐릭터 1명');
+  assert.equal(charactersText(12), '캐릭터 12명');
+  assert.equal(levelUpText({ name: 'Wren', level: 4, minutesAgo: 1 }), 'Wren님이 레벨 4에 도달했습니다.');
 });
 
 void test('only a name the player chose is ever spoken', (): void => {
@@ -70,21 +70,21 @@ void test('only a name the player chose is ever spoken', (): void => {
 
 void test('there is one tab per ranking, in order, and the damage tab says what it measures in one line', (): void => {
   assert.deepEqual(RANKING_TABS.map((tab) => tab.by), [...RANKINGS]);
-  assert.deepEqual(RANKING_TABS.map((tab) => tab.label), ['Level', 'Damage', 'Life', 'Time', 'Kills', 'Deaths']);
+  assert.deepEqual(RANKING_TABS.map((tab) => tab.label), ['레벨', '피해량', '생명력', '플레이 시간', '처치', '사망']);
   assert.equal(tabOf('damage').caption, DAMAGE_EXPLAINED);
   for (const tab of RANKING_TABS) assert.ok(tab.caption.length > 0 && !tab.caption.includes('\n'));
 });
 
 void test('every ranked value is a whole number with thousands grouped', (): void => {
   const entry: BoardRow = { ...row(1, 'Ash', 12), damage: 12345.8, life: 987, playedMs: 7_380_000, kills: 12_034, deaths: 4 };
-  assert.deepEqual(RANKINGS.map((by) => rankValueText(entry, by)), ['12', '12,345', '987', '2h 03m', '12,034', '4']);
+  assert.deepEqual(RANKINGS.map((by) => rankValueText(entry, by)), ['12', '12,345', '987', '2시간 03분', '12,034', '4']);
   assert.equal(wholeText(1_000_000_000), '1,000,000,000');
   assert.equal(wholeText(-4), '0');
   assert.equal(wholeText(Number.NaN), '0');
 });
 
 void test('time played reads in minutes, then hours and minutes, then whole hours once it is long', (): void => {
-  assert.deepEqual([0, 59_999, 60_000, 3_540_000, 3_600_000, 35_940_000, 36_000_000, 4_320_000_000, -5, Number.NaN].map(playedShort), ['0m', '0m', '1m', '59m', '1h 00m', '9h 59m', '10h', '1,200h', '0m', '0m']);
+  assert.deepEqual([0, 59_999, 60_000, 3_540_000, 3_600_000, 35_940_000, 36_000_000, 4_320_000_000, -5, Number.NaN].map(playedShort), ['0분', '0분', '1분', '59분', '1시간 00분', '9시간 59분', '10시간', '1,200시간', '0분', '0분']);
 });
 
 void test('the same answer has the same shown key', (): void => {
@@ -176,10 +176,10 @@ void test('an older server has no list and the label keeps its plain count', ():
 });
 
 void test('the list lines read as short words, and a change in the list redraws the ladder', (): void => {
-  assert.equal(moreText(1), '1 more');
-  assert.equal(moreText(3), '3 more');
-  assert.equal(arrivalsText(1), '1 new arrival, not named yet');
-  assert.equal(arrivalsText(4), '4 new arrivals, not named yet');
+  assert.equal(moreText(1), '외 1명');
+  assert.equal(moreText(3), '외 3명');
+  assert.equal(arrivalsText(1), '이름 미지정 신규 플레이어 1명');
+  assert.equal(arrivalsText(4), '이름 미지정 신규 플레이어 4명');
   const base: Leaderboard = { ...board([row(1, 'Rook', 5)], null), present: PRESENT };
   assert.equal(shownKey(base, 10), shownKey({ ...base }, 10));
   assert.notEqual(shownKey({ ...base, present: { ...PRESENT, visitors: 2 } }, 10), shownKey(base, 10));

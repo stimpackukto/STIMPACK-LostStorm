@@ -2,8 +2,8 @@
   "id": "/",
   "name": "The Lost Storm",
   "short_name": "Lost Storm",
-  "description": "A free 3D hack-and-slash action RPG that runs in your browser: three voiced acts, a deep skill tree, and loot.",
-  "lang": "en",
+  "description": "브라우저에서 즐기는 무료 3D 핵앤슬래시 액션 RPG. 음성 지원 3개 막, 깊이 있는 스킬 트리와 장비 수집.",
+  "lang": "ko",
   "start_url": "/play/",
   "scope": "/",
   "display": "standalone",
@@ -18,7 +18,7 @@
     { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
   ],
   "screenshots": [
-    { "src": "/landing/tree-1200.webp", "sizes": "1200x675", "type": "image/webp", "form_factor": "wide", "label": "The Skill Tree" },
-    { "src": "/landing/hideout-1200.webp", "sizes": "1200x675", "type": "image/webp", "form_factor": "wide", "label": "The Hideout at night" }
+    { "src": "/landing/tree-1200.webp", "sizes": "1200x675", "type": "image/webp", "form_factor": "wide", "label": "스킬 트리" },
+    { "src": "/landing/hideout-1200.webp", "sizes": "1200x675", "type": "image/webp", "form_factor": "wide", "label": "밤의 은신처" }
   ]
 }

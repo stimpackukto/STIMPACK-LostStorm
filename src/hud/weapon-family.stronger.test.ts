@@ -12,13 +12,13 @@ function place(id: string): SkillTreeNodeDef {
 }
 
 void test('a skill from a weapon arm says which weapon makes it stronger and by how much', (): void => {
-  assert.equal(strongerLine(content, must(content.skills.get('storm_bolt'), 'storm_bolt').empowered), 'Stronger with a staff: +25% damage');
-  assert.equal(strongerLine(content, must(content.skills.get('held_breath'), 'held_breath').empowered), 'Stronger with a heavy weapon: +25% duration');
+  assert.equal(strongerLine(content, must(content.skills.get('storm_bolt'), 'storm_bolt').empowered), '지팡이 장착 시 강화: +25% 피해량');
+  assert.equal(strongerLine(content, must(content.skills.get('held_breath'), 'held_breath').empowered), '중량 무기 장착 시 강화: +25% 지속시간');
   assert.equal(strongerLine(content, must(content.skills.get('cleave'), 'cleave').empowered), null);
 });
 
 void test('a place that gives or changes a weapon arm skill works with any weapon and says which makes it stronger', (): void => {
-  assert.equal(placeWeaponLine(content, place('storm_storm_bolt')), 'Works with any weapon · stronger with a staff');
-  assert.equal(placeWeaponLine(content, place('twice_told_bolt')), 'Works with any weapon · stronger with a staff');
+  assert.equal(placeWeaponLine(content, place('storm_storm_bolt')), '모든 무기로 사용 가능 · 지팡이 장착 시 강화');
+  assert.equal(placeWeaponLine(content, place('twice_told_bolt')), '모든 무기로 사용 가능 · 지팡이 장착 시 강화');
   assert.equal(placeWeaponLine(content, place('forked_bolt')), ANY_WEAPON_LINE);
 });

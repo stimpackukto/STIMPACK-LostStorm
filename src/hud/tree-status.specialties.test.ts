@@ -39,8 +39,8 @@ function routeTo(target: string, start: string): string[] {
 void test('a place of a fourth specialty reads as closed, names the three followed, and is never reachable', (): void => {
   const held: readonly string[] = [...routeTo('maelstrom_1', 'blade_thunderhead'), 'spring_tide_1', 'tidal_bore_1'];
   const status = treeNodeStatus(CONTENT, held, 4, node('hailfall_1'));
-  assert.deepEqual(status, { kind: 'closed', chosen: ['The Maelstrom', 'The Spring Tide', 'The Tidal Bore'] });
-  assert.equal(statusLine(status, false), 'Closed · you follow The Maelstrom, The Spring Tide and The Tidal Bore · give one up to follow this');
+  assert.deepEqual(status, { kind: 'closed', chosen: ['대소용돌이', '대조', '해일'] });
+  assert.equal(statusLine(status, false), '잠김 · 현재 대소용돌이, 대조, 해일 선택 중 · 이 노드를 선택하려면 하나를 반환하세요');
   assert.equal(lockedLine(status, 6, false), statusLine(status, false));
   assert.equal(reachable(status), false);
   assert.deepEqual(treeNodeStatus(CONTENT, held, 4, node('maelstrom_2')), { kind: 'available' });

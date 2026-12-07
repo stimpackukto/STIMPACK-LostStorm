@@ -35,7 +35,7 @@ void test('a monster lists its own skill with the chart category, and what it re
   const lines: MonsterLine[] = monsterLines(world, monster);
   const skill: SkillDef = must(content.skills.get(monster.def.skill), 'skill');
   assert.deepEqual(lines.find((line: MonsterLine): boolean => line.kind === 'ability'), { kind: 'ability', name: skill.name, tags: CATEGORY_NAMES[skill.category], effect: skill.description });
-  assert.deepEqual(texts(lines, 'resist'), ['Resists knockback', 'Resists stagger']);
+  assert.deepEqual(texts(lines, 'resist'), ['밀쳐내기 저항', '경직 저항']);
   assert.deepEqual(texts(lines, 'weak'), []);
 });
 
@@ -43,18 +43,18 @@ void test('a monster with default poise shows no resistance line, and a ranged o
   const { world, monster } = spawn('mender');
   const lines: MonsterLine[] = monsterLines(world, monster);
   assert.deepEqual(texts(lines, 'resist'), []);
-  assert.ok(texts(lines, 'state').includes('Keeps its distance'));
+  assert.ok(texts(lines, 'state').includes('거리를 유지함'));
   assert.ok(texts(lines, 'ability').includes(must(content.skills.get('mender_stitch'), 'stitch').name));
 });
 
 void test('a swarm says it surrounds you', (): void => {
   const { world, monster } = spawn('rat');
-  assert.ok(texts(monsterLines(world, monster), 'state').includes('Surrounds you with its kind'));
+  assert.ok(texts(monsterLines(world, monster), 'state').includes('동족과 함께 포위함'));
 });
 
 void test('an ambusher says it waits, then springs', (): void => {
   const { world, monster } = spawn('spider');
-  assert.ok(texts(monsterLines(world, monster), 'state').includes('Waits for you to come close, then springs'));
+  assert.ok(texts(monsterLines(world, monster), 'state').includes('가까이 접근할 때까지 기다렸다가 기습함'));
 });
 
 void test('a boss names every phase skill once, takes no stagger and is marked as a boss', (): void => {
@@ -62,24 +62,24 @@ void test('a boss names every phase skill once, takes no stagger and is marked a
   const lines: MonsterLine[] = monsterLines(world, monster);
   const phases: string[] = [...new Set<string>([monster.def.skill, ...(monster.def.boss?.phases.flatMap((phase): string[] => phase.skills.map((entry): string => entry.skill)) ?? [])])];
   assert.deepEqual(texts(lines, 'ability'), phases.map((id: string): string => must(content.skills.get(id), id).name));
-  assert.ok(texts(lines, 'resist').includes('Immune to stagger'));
-  assert.ok(texts(lines, 'state').includes('Boss'));
+  assert.ok(texts(lines, 'resist').includes('경직 면역'));
+  assert.ok(texts(lines, 'state').includes('보스'));
 });
 
 void test('an elite says so, and a guard reads as a resistance and a weakness', (): void => {
   const { world, monster } = spawn('mended', ['hulking']);
-  assert.ok(texts(monsterLines(world, monster), 'state').includes('Elite'));
+  assert.ok(texts(monsterLines(world, monster), 'state').includes('정예'));
   const guarded: MonsterDef = { ...monster.def, guard: { arcDegrees: 120, damageTaken: 0.2, breakStagger: 0.4, breakTime: 1 }, poise: { knockback: 0, stagger: 1.5, resolve: 0 } };
   const lines: MonsterLine[] = monsterLines(world, { ...monster, def: guarded });
-  assert.deepEqual(texts(lines, 'resist'), ['Immune to knockback', 'Guards its front']);
-  assert.deepEqual(texts(lines, 'weak'), ['Easily staggered', 'Open from behind, and a heavy blow breaks its guard']);
+  assert.deepEqual(texts(lines, 'resist'), ['밀쳐내기 면역', '정면 방어']);
+  assert.deepEqual(texts(lines, 'weak'), ['경직에 취약', '후방 공격에 취약하며 강력한 일격으로 방어를 무너뜨릴 수 있습니다.']);
 });
 
 void test('a summon reads from the monster it calls, with count and cooldown and no tag', (): void => {
   const { world, monster } = spawn('mended');
   const caller: MonsterDef = { ...monster.def, summon: { monster: 'mender', count: 2, cooldown: 7.5, limit: 4 } };
-  const line: MonsterLine | undefined = monsterLines(world, { ...monster, def: caller }).find((entry: MonsterLine): boolean => entry.kind === 'ability' && entry.name.startsWith('Calls'));
-  assert.deepEqual(line, { kind: 'ability', name: `Calls 2 ${must(content.monsters.get('mender'), 'mender').name} every 7.5s`, tags: '', effect: '' });
+  const line: MonsterLine | undefined = monsterLines(world, { ...monster, def: caller }).find((entry: MonsterLine): boolean => entry.kind === 'ability' && entry.name.endsWith('마리 소환'));
+  assert.deepEqual(line, { kind: 'ability', name: `7.5초마다 ${must(content.monsters.get('mender'), 'mender').name} 2마리 소환`, tags: '', effect: '' });
 });
 
 void test('a turned echo is a hostile echo bound to its moment', (): void => {
@@ -92,7 +92,7 @@ void test('a turned echo is a hostile echo bound to its moment', (): void => {
   for (let step: number = 0; step < 2; step += 1) stepWorld(world, [], DT);
   const echo: MonsterState = must(echoesOf(world, moment)[0], 'echo');
   const states: string[] = texts(monsterLines(world, echo), 'state');
-  assert.ok(states.includes('Hostile echo') && states.includes('Bound to a moment'));
+  assert.ok(states.includes('적대적인 메아리') && states.includes('순간에 속박됨'));
 });
 
 void test('every skill a shipped monster uses carries a category the chart can name', (): void => {
@@ -104,20 +104,20 @@ void test('every skill a shipped monster uses carries a category the chart can n
 
 void test('the phone summary keeps one short word per line and drops repeats', (): void => {
   const lines: MonsterLine[] = [
-    { kind: 'state', text: 'Elite' },
-    { kind: 'ability', name: 'Haymaker', tags: 'Melee', effect: '' },
-    { kind: 'ability', name: 'Sweep', tags: 'Melee', effect: '' },
-    { kind: 'ability', name: 'Calls for help', tags: '', effect: '' },
-    { kind: 'resist', text: 'Resists knockback' },
+    { kind: 'state', text: '정예' },
+    { kind: 'ability', name: '강타', tags: '근접', effect: '' },
+    { kind: 'ability', name: '휩쓸기', tags: '근접', effect: '' },
+    { kind: 'ability', name: '지원군 호출', tags: '', effect: '' },
+    { kind: 'resist', text: '밀쳐내기 저항' },
   ];
-  assert.equal(monsterSummary(lines), 'Elite · Melee · Calls for help · Resists knockback');
-  assert.deepEqual(monsterSummaryParts(lines), ['Elite', 'Melee', 'Calls for help', 'Resists knockback']);
+  assert.equal(monsterSummary(lines), '정예 · 근접 · 지원군 호출 · 밀쳐내기 저항');
+  assert.deepEqual(monsterSummaryParts(lines), ['정예', '근접', '지원군 호출', '밀쳐내기 저항']);
 });
 
 void test('a new summary keeps every phrase still shown in order and makes only the new ones', (): void => {
-  assert.deepEqual(reusedPhrases(['Hostile echo', 'Melee'], ['Hostile echo', 'Bound to a moment', 'Melee']), [0, null, 1]);
-  assert.deepEqual(reusedPhrases(['Asleep until it hears you', 'Melee'], ['Melee']), [1]);
-  assert.deepEqual(reusedPhrases(['Melee', 'Area'], ['Area', 'Melee']), [1, null]);
+  assert.deepEqual(reusedPhrases(['적대적인 메아리', '근접'], ['적대적인 메아리', '순간에 속박됨', '근접']), [0, null, 1]);
+  assert.deepEqual(reusedPhrases(['소리를 듣기 전까지 잠들어 있음', '근접'], ['근접']), [1]);
+  assert.deepEqual(reusedPhrases(['근접', '범위'], ['범위', '근접']), [1, null]);
 });
 
 void test('the plate shows a ranked monster in its rank colour and lists a rare leader’s modifiers under its name', (): void => {
@@ -167,11 +167,11 @@ void test('a sleeper that wakes drops its sleeping line from the kept info', ():
   const { world, monster } = spawn('cinder_mite');
   monster.aggro = false;
   const asleep: MonsterInfo = monsterInfo(null, world, monster);
-  assert.ok(asleep.states.includes('Asleep until it hears you'));
+  assert.ok(asleep.states.includes('소리를 듣기 전까지 잠들어 있음'));
   assertFresh(asleep, world, monster);
   monster.aggro = true;
   const awake: MonsterInfo = monsterInfo(asleep, world, monster);
-  assert.ok(!awake.states.includes('Asleep until it hears you'));
+  assert.ok(!awake.states.includes('소리를 듣기 전까지 잠들어 있음'));
   assertFresh(awake, world, monster);
 });
 

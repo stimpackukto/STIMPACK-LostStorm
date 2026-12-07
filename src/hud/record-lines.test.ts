@@ -13,13 +13,13 @@ import type { RecordLine } from './record-lines.ts';
 const content: Content = loadContent();
 
 void test('time played reads in hours and minutes, and under a minute says so', (): void => {
-  assert.equal(playedText(0), 'Under a minute');
-  assert.equal(playedText(59.9), 'Under a minute');
-  assert.equal(playedText(60), '1m');
-  assert.equal(playedText(49 * 60 + 30), '49m');
-  assert.equal(playedText(2 * 3600 + 5 * 60), '2h 05m');
-  assert.equal(playedText(120 * 3600), '120h 00m');
-  assert.equal(playedText(Number.NaN), 'Under a minute');
+  assert.equal(playedText(0), '1분 미만');
+  assert.equal(playedText(59.9), '1분 미만');
+  assert.equal(playedText(60), '1분');
+  assert.equal(playedText(49 * 60 + 30), '49분');
+  assert.equal(playedText(2 * 3600 + 5 * 60), '2시간 05분');
+  assert.equal(playedText(120 * 3600), '120시간 00분');
+  assert.equal(playedText(Number.NaN), '1분 미만');
 });
 
 void test('counts are whole, never negative, and grouped by thousands', (): void => {
@@ -43,7 +43,7 @@ void test('your own record comes from the save: every line in order, the zone by
   const lines: readonly RecordLine[] = recordLines(ownFigures(content, playerStats(content, toSave(world))));
   assert.deepEqual(lines.map((line: RecordLine): string => line.id), ['played', 'kills', 'bosses', 'deaths', 'level', 'furthest', 'hit', 'gold', 'found', 'quests', 'moments']);
   const text = (id: string): string => valueText(must(lines.find((line: RecordLine): boolean => line.id === id), id).value);
-  assert.equal(text('played'), '1h 02m');
+  assert.equal(text('played'), '1시간 02분');
   assert.equal(text('kills'), '1,500');
   assert.equal(text('deaths'), '4');
   assert.equal(text('furthest'), must(content.zones.get(world.zone.id), 'zone').name);

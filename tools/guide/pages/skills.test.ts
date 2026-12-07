@@ -5,7 +5,7 @@ import { howToGet, itemChanges, placeChanges } from './skills.ts';
 
 void test('every skill a player can use says how to get it', (): void => {
   const data = guideData();
-  for (const entry of playerSkills(data)) assert.notEqual(howToGet(data, entry), 'Not yet in the game', entry.id);
+  for (const entry of playerSkills(data)) assert.notEqual(howToGet(data, entry), '아직 게임에 구현되지 않음', entry.id);
 });
 
 void test('the changes to a skill come from the tree and from weapons', (): void => {

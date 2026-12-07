@@ -29,12 +29,12 @@ function recordingName(id: string, marks: Map<string, boolean>): SpecialtyName {
 
 void test('a card names a common place as Common, a specialty place by its specialty and an arm place by its arm', (): void => {
   assert.equal(placeHome(content, placeOf('common_blade_wind_1')), content.chart.common.name);
-  assert.equal(placeHome(content, placeOf('maelstrom_1')), 'The Maelstrom');
-  assert.equal(placeHome(content, placeOf('blade_gate')), 'The Turning Tide');
+  assert.equal(placeHome(content, placeOf('maelstrom_1')), '대소용돌이');
+  assert.equal(placeHome(content, placeOf('blade_gate')), '회전하는 조수');
 });
 
 void test('only a specialty place says how many specialties can be followed', (): void => {
-  assert.equal(specialtyLine(content, placeOf('maelstrom_1')), 'A specialty of The Turning Tide. Up to three specialties can be followed across the whole tree.');
+  assert.equal(specialtyLine(content, placeOf('maelstrom_1')), '회전하는 조수 계열 전문화입니다. 전체 스킬 트리에서 최대 3개의 전문화를 선택할 수 있습니다.');
   assert.equal(specialtyLine(content, placeOf('blade_gate')), null);
   assert.equal(specialtyLine(content, placeOf('common_blade_wind_1')), null);
 });

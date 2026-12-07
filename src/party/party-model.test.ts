@@ -49,24 +49,24 @@ void test('invites are kept one per inviter, answered or run out, and joining a 
   );
   assert.equal(answered(state, 9), state);
   assert.deepEqual(partyStep(state, { type: 'party_state', members: LED.members, open: false }).state.invites, []);
-  assert.equal(invitedText({ id: 1, from: 'Ash', level: 9, expiresAt: 0 }), 'Ash, level 9, invites you to a party');
+  assert.equal(invitedText({ id: 1, from: 'Ash', level: 9, expiresAt: 0 }), 'Ash님(레벨 9)이 파티에 초대했습니다.');
 });
 
 void test('notes are worded from the player own seat, using the state that came before them', (): void => {
-  assert.equal(noteText(LED, 'joined', 'Wren'), 'You joined the party.');
-  assert.equal(noteText(LED, 'joined', 'Ash'), 'Ash joined the party.');
-  assert.equal(noteText(FOLLOWING, 'lead', 'Wren'), 'You lead the party now.');
-  assert.equal(noteText(LED, 'kicked', 'Ash'), 'Ash was removed from the party.');
-  assert.equal(noteText(NO_PARTY, 'kicked', 'Wren'), 'You were removed from the party.');
-  assert.equal(noteText(NO_PARTY, 'disbanded', 'Ash'), 'Ash left, so the party disbanded.');
-  assert.equal(noteText(NO_PARTY, 'disbanded', ''), 'The party disbanded.');
-  assert.equal(partyStep(LED, { type: 'party_note', kind: 'declined', name: 'Bo' }).note, 'Bo declined your party invite.');
+  assert.equal(noteText(LED, 'joined', 'Wren'), '파티에 참여했습니다.');
+  assert.equal(noteText(LED, 'joined', 'Ash'), 'Ash님이 파티에 참여했습니다.');
+  assert.equal(noteText(FOLLOWING, 'lead', 'Wren'), '이제 파티장입니다.');
+  assert.equal(noteText(LED, 'kicked', 'Ash'), 'Ash님이 파티에서 추방되었습니다.');
+  assert.equal(noteText(NO_PARTY, 'kicked', 'Wren'), '파티에서 추방되었습니다.');
+  assert.equal(noteText(NO_PARTY, 'disbanded', 'Ash'), 'Ash님이 나가 파티가 해산되었습니다.');
+  assert.equal(noteText(NO_PARTY, 'disbanded', ''), '파티가 해산되었습니다.');
+  assert.equal(partyStep(LED, { type: 'party_note', kind: 'declined', name: 'Bo' }).note, 'Bo님이 파티 초대를 거절했습니다.');
 });
 
 void test('every refusal reads as a plain sentence', (): void => {
-  assert.equal(refusalText('offline', 'Bo'), 'Bo is not online.');
-  assert.equal(refusalText('in_party', 'Bo'), 'Bo is already in a party.');
-  assert.equal(refusalText('in_party', null), 'You are already in a party.');
-  assert.equal(refusalText('not_leader', null), 'Only the party leader can do that.');
-  assert.equal(partyStep(NO_PARTY, { type: 'party_refused', reason: 'full', name: null }).note, 'The party is full.');
+  assert.equal(refusalText('offline', 'Bo'), 'Bo님은 접속 중이 아닙니다.');
+  assert.equal(refusalText('in_party', 'Bo'), 'Bo님은 이미 파티에 참여하고 있습니다.');
+  assert.equal(refusalText('in_party', null), '이미 파티에 참여하고 있습니다.');
+  assert.equal(refusalText('not_leader', null), '파티장만 할 수 있습니다.');
+  assert.equal(partyStep(NO_PARTY, { type: 'party_refused', reason: 'full', name: null }).note, '파티 인원이 가득 찼습니다.');
 });

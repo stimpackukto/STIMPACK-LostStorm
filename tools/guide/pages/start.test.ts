@@ -6,13 +6,13 @@ import { controlRows, gateLevel, keyName } from './start.ts';
 void test('key codes are written as the key a player presses', (): void => {
   assert.equal(keyName('KeyI'), 'I');
   assert.equal(keyName('Digit2'), '2');
-  assert.equal(keyName('mouse_right'), 'Right mouse');
+  assert.equal(keyName('mouse_right'), '마우스 오른쪽 버튼');
   assert.equal(keyName('AltLeft'), 'Alt');
 });
 
 void test('the controls list one key for each flask the game has', (): void => {
   const rows: readonly string[][] = controlRows(guideData());
-  const flasks: readonly string[][] = rows.filter((row: readonly string[]): boolean => (row[0] ?? '').startsWith('Flask'));
+  const flasks: readonly string[][] = rows.filter((row: readonly string[]): boolean => (row[0] ?? '').startsWith('물약'));
   assert.equal(flasks.length, guideData().content.flasks.length);
 });
 

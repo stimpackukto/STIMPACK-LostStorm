@@ -5,17 +5,17 @@ import { DESK_WORDS } from '../../sim/content/hints.ts';
 import { alternate, openWith, promptText, use } from './prompts.ts';
 
 void test('a prompt says click on a desk and tap on a phone', (): void => {
-  assert.equal(promptText(false, use('equip'), alternate('drop')), 'Click to equip · Right click to drop');
-  assert.equal(promptText(true, use('equip'), alternate('drop')), 'Tap to equip');
-  assert.equal(promptText(true, use('close')), 'Tap to close');
-  assert.equal(promptText(false, use('close', 'Enter')), 'Click or press Enter to close');
-  assert.equal(promptText(true, use('close', 'Enter')), 'Tap to close');
+  assert.equal(promptText(false, use('장착'), alternate('버리기')), '클릭: 장착 · 우클릭: 버리기');
+  assert.equal(promptText(true, use('장착'), alternate('버리기')), '터치: 장착');
+  assert.equal(promptText(true, use('닫기')), '터치: 닫기');
+  assert.equal(promptText(false, use('닫기', 'Enter')), '클릭 또는 Enter 키: 닫기');
+  assert.equal(promptText(true, use('닫기', 'Enter')), '터치: 닫기');
 });
 
 void test('opening a panel names the bound key on a desk and the top bar on a phone', (): void => {
-  assert.equal(openWith(false, 'map', 'M'), 'Open the map with M');
-  assert.equal(openWith(true, 'map', 'M'), 'Open the map from the top bar');
-  assert.ok(!DESK_WORDS.test(openWith(true, 'map', 'M')));
+  assert.equal(openWith(false, '지도', 'M'), 'M 키로 지도 열기');
+  assert.equal(openWith(true, '지도', 'M'), '상단 메뉴에서 지도 열기');
+  assert.ok(!DESK_WORDS.test(openWith(true, '지도', 'M')));
 });
 
 void test('no screen writes a click or tap prompt of its own', (): void => {

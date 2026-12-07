@@ -33,7 +33,7 @@ void test('a change to their side is marked with the time and a line, a change t
   assert.equal(mine.note, null);
   const theirs: TradeState = tradeStep(mine, { type: 'trade_state', revision: 2, mine: { ...EMPTY, gold: 5 }, theirs: { ...EMPTY, items: [BLADE] }, countdownEndsAt: null }, NOW + 2);
   assert.equal(openOf(theirs).changedAt, NOW + 2);
-  assert.equal(theirs.note?.text, 'Ash changed their offer. Check it before you confirm.');
+  assert.equal(theirs.note?.text, 'Ash님이 거래 물품을 변경했습니다. 확인하기 전에 다시 살펴보세요.');
   const confirmedOnly: TradeState = tradeStep(theirs, { type: 'trade_state', revision: 2, mine: { ...EMPTY, gold: 5 }, theirs: { items: [BLADE], gold: 0, confirmed: true }, countdownEndsAt: null }, NOW + 3);
   assert.equal(openOf(confirmedOnly).changedAt, NOW + 2);
 });
@@ -46,8 +46,8 @@ void test('closing and finishing end the trade with a line that says what happen
   const closed: TradeState = tradeStep(opened(), { type: 'trade_closed', reason: 'walked_away' }, NOW);
   assert.deepEqual([closed.open, closed.note], [null, { text: closeText('walked_away'), tone: 'refusal' }]);
   const done: TradeState = tradeStep(opened(), { type: 'trade_done', gave: { items: [BLADE], gold: 0 }, got: { items: [], gold: 75 } }, NOW);
-  assert.deepEqual(done.note, { text: 'Trade done. You gave 1 item and got 75 gold.', tone: 'done' });
-  assert.equal(doneText({ items: [BLADE, BLADE], gold: 3 }, { items: [], gold: 0 }), 'Trade done. You gave 2 items and 3 gold and got nothing.');
+  assert.deepEqual(done.note, { text: '거래 완료. 지급: 아이템 1개 / 수령: 75 골드.', tone: 'done' });
+  assert.equal(doneText({ items: [BLADE, BLADE], gold: 3 }, { items: [], gold: 0 }), '거래 완료. 지급: 아이템 2개, 3 골드 / 수령: 없음.');
 });
 
 void test('a refusal keeps the trade open and drops an ask that was refused', (): void => {
@@ -84,9 +84,9 @@ void test('confirm waits out a fresh change, needs something on the table and ro
   assert.equal(confirmBlock(base, 1, NOW), 'no_room');
   assert.equal(confirmBlock({ ...base, mine: { ...EMPTY, items: [BLADE] } }, 1, NOW), 'none');
   assert.equal(confirmBlock({ ...base, mine: { ...EMPTY, confirmed: true } }, 0, NOW), 'confirmed');
-  assert.equal(blockText('no_room', base, 1), 'Your bags are full: make room for 1 more item.');
-  assert.equal(blockText('no_room', base, 0), 'Your bags are full: make room for 2 more items.');
-  assert.equal(blockText('confirmed', base, 0), 'Waiting for Ash to confirm.');
+  assert.equal(blockText('no_room', base, 1), '가방 공간이 부족합니다. 아이템 1개를 더 보관할 공간을 확보하세요.');
+  assert.equal(blockText('no_room', base, 0), '가방 공간이 부족합니다. 아이템 2개를 더 보관할 공간을 확보하세요.');
+  assert.equal(blockText('confirmed', base, 0), 'Ash님의 확인을 기다리는 중입니다.');
   assert.equal(blockText('none', base, 0), null);
 });
 
@@ -100,7 +100,7 @@ void test('the card shows an ask to you first, waits on your own ask, and shows 
   const incoming: TradeState = tradeStep(asked(NO_TRADE, 'Bo'), { type: 'trade_asked', from: 'h1', name: 'Ash', expiresAt: NOW + 10 }, NOW);
   assert.equal(tradeCard(incoming, 0).kind, 'incoming');
   assert.deepEqual(tradeCard(asked(NO_TRADE, 'Bo'), 0), { kind: 'asking', name: 'Bo' });
-  assert.equal(askingText('Bo'), 'Waiting for Bo to answer.');
+  assert.equal(askingText('Bo'), 'Bo님의 응답을 기다리는 중입니다.');
   assert.deepEqual(tradeCard(opened(), 0), { kind: 'none' });
   const done: TradeState = tradeStep(opened(), { type: 'trade_done', gave: { items: [], gold: 5 }, got: { items: [BLADE], gold: 0 } }, NOW);
   assert.equal(tradeCard(done, TRADE_MODEL.noteMs - 1).kind, 'note');

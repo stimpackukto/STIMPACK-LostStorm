@@ -18,9 +18,9 @@ function family(found: WeaponGroup | null): WeaponGroup {
 }
 
 void test('a weapon names its family and the arm whose skills are stronger with it', (): void => {
-  assert.equal(familyLine(content, family(baseFamily(content, base('tempest_greatsword')))), 'Heavy weapon · The Banked Fire skills are stronger with it');
-  assert.equal(familyLine(content, family(baseFamily(content, base('woodsman_hatchet')))), 'Blade · The Turning Tide skills are stronger with it');
-  assert.equal(familyLine(content, family(baseFamily(content, base('keepers_rod')))), 'Staff · The Gathering Storm skills are stronger with it');
+  assert.equal(familyLine(content, family(baseFamily(content, base('tempest_greatsword')))), '중량 무기 · 축적된 불꽃 계열 스킬 강화');
+  assert.equal(familyLine(content, family(baseFamily(content, base('woodsman_hatchet')))), '칼날 무기 · 회전하는 조수 계열 스킬 강화');
+  assert.equal(familyLine(content, family(baseFamily(content, base('keepers_rod')))), '지팡이 · 모여드는 폭풍 계열 스킬 강화');
   assert.equal(baseFamily(content, base('traveller_coat')), null);
   assert.equal(baseFamily(content, null), null);
 });
@@ -28,7 +28,7 @@ void test('a weapon names its family and the arm whose skills are stronger with 
 void test('a place with a weapon damage line says which weapons it needs, and a skill change place needs none', (): void => {
   const hands: SkillTreeNodeDef | undefined = content.skillTree.find((node: SkillTreeNodeDef): boolean => node.id === 'heavy_hands');
   assert.ok(hands !== undefined);
-  assert.equal(needLine(family(placeFamily(content, hands))), 'Needs a blade: swords, sabres, knives, dirks and axes');
+  assert.equal(needLine(family(placeFamily(content, hands))), '필요 무기: 칼날 무기 (검, 세이버, 단검, 더크 및 도끼)');
   const turn: SkillTreeNodeDef | undefined = content.skillTree.find((node: SkillTreeNodeDef): boolean => node.id === 'endless_turn');
   assert.ok(turn !== undefined);
   assert.equal(placeFamily(content, turn), null);

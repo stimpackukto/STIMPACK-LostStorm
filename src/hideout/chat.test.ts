@@ -205,9 +205,9 @@ void test('/r answers the last whisper, or says no one has whispered', (): void 
 void test('an unknown command, a whisper with no name and /help add a line and send nothing', (): void => {
   const unknown: ChatStep = typed(EVERYONE, '/dance');
   assert.deepEqual(unknown.action, { kind: 'none' });
-  assert.deepEqual(texts(unknown.state), ['(/dance is not a command. Try /dm name, /r, /g, /invite name or /p.)']);
+  assert.deepEqual(texts(unknown.state), ['(/dance은 지원하지 않는 명령어입니다. /dm 이름, /r, /g, /invite 이름 또는 /p를 사용하세요.)']);
   const nameless: ChatStep = typed(EVERYONE, '/dm');
-  assert.deepEqual(texts(nameless.state), ['(Name a player: /dm name message)']);
+  assert.deepEqual(texts(nameless.state), ['(플레이어 이름을 입력하세요: /dm 이름 메시지)']);
   const help: ChatStep = typed(EVERYONE, '/help');
   assert.equal(help.state.entries[0]?.kind === 'note' ? help.state.entries[0].note : '', 'hint');
 });

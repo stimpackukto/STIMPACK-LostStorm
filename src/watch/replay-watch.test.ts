@@ -45,5 +45,5 @@ void test('a replay stops when its actions run out and says how it ended', (): v
   for (let frame: number = 0; frame < 20; frame += 1) watchTicks(short, RL.tick * RL.ticksPerDecision);
   assert.ok(watchDone(short));
   assert.equal(watchedTicks(short), RL.ticksPerDecision * 2);
-  assert.match(watchCaption(short), /waves cleared/);
+  assert.match(watchCaption(short), /웨이브 \d+\/\d+ 완료/);
 });

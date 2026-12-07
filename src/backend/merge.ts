@@ -24,7 +24,7 @@ export interface ConflictInput {
 }
 
 export function describe(save: SaveData): string {
-  return `level ${save.level}, ${Math.floor(save.xp)} xp, ${Math.floor(save.tally.played)} s played`;
+  return `레벨 ${save.level}, 경험치 ${Math.floor(save.xp)}, 플레이 ${Math.floor(save.tally.played)}초`;
 }
 
 export function compareProgress(left: SaveData, right: SaveData): number {
@@ -40,29 +40,29 @@ function timeOf(text: string | null): number {
 
 function diverged(local: SaveData, cloud: CloudCopy, record: SyncRecord | null): Decision {
   const ahead: number = compareProgress(local, cloud.save);
-  if (ahead > 0) return { side: 'local', reason: `this device is further along (${describe(local)}) than the cloud copy (${describe(cloud.save)})` };
-  if (ahead < 0) return { side: 'cloud', reason: `the cloud copy is further along (${describe(cloud.save)}) than this device (${describe(local)})` };
+  if (ahead > 0) return { side: 'local', reason: `이 기기(${describe(local)})의 진행 상황이 클라우드 사본(${describe(cloud.save)})보다 앞섭니다` };
+  if (ahead < 0) return { side: 'cloud', reason: `클라우드 사본(${describe(cloud.save)})의 진행 상황이 이 기기(${describe(local)})보다 앞섭니다` };
   const localLater: boolean = timeOf(record?.savedAt ?? null) > timeOf(cloud.updatedAt);
-  return localLater ? { side: 'local', reason: `both copies are at ${describe(local)}, this device saved last` } : { side: 'cloud', reason: `both copies are at ${describe(local)}, the cloud saved last` };
+  return localLater ? { side: 'local', reason: `두 사본의 진행 상황이 동일합니다(${describe(local)}). 이 기기에서 마지막으로 저장했습니다` } : { side: 'cloud', reason: `두 사본의 진행 상황이 동일합니다(${describe(local)}). 클라우드에서 마지막으로 저장했습니다` };
 }
 
 export function chooseOnLoad(input: LoadInput): LoadDecision {
   const { local, record, cloud } = input;
-  if (record?.overwriteCloud === true) return local === null ? { side: 'none' } : { side: 'local', reason: 'a reset on this device has not reached the cloud yet' };
-  if (cloud.save === null) return local === null ? { side: 'none' } : { side: 'local', reason: 'the cloud has no save yet' };
-  if (local === null) return { side: 'cloud', reason: 'this device has no save' };
+  if (record?.overwriteCloud === true) return local === null ? { side: 'none' } : { side: 'local', reason: '이 기기의 초기화가 아직 클라우드에 반영되지 않았습니다' };
+  if (cloud.save === null) return local === null ? { side: 'none' } : { side: 'local', reason: '클라우드에 저장 데이터가 없습니다' };
+  if (local === null) return { side: 'cloud', reason: '이 기기에 저장 데이터가 없습니다' };
   const known: number = record?.revision ?? 0;
-  if (cloud.revision === known && record !== null) return { side: 'local', reason: 'this device is up to date with the cloud' };
-  if (cloud.revision > known && record !== null && !record.pending) return { side: 'cloud', reason: 'the cloud has a newer revision and this device has no unsynced changes' };
+  if (cloud.revision === known && record !== null) return { side: 'local', reason: '이 기기와 클라우드의 저장 데이터가 동기화되어 있습니다' };
+  if (cloud.revision > known && record !== null && !record.pending) return { side: 'cloud', reason: '클라우드에 더 최신 버전이 있으며 이 기기에 미동기화 변경 사항이 없습니다' };
   return diverged(local, cloud, record);
 }
 
 export function chooseOnConflict(input: ConflictInput): Decision {
   const { local, current, overwriteCloud } = input;
-  if (overwriteCloud) return { side: 'local', reason: 'a reset on this device has not reached the cloud yet' };
-  if (current.save === null) return { side: 'local', reason: 'the cloud copy is gone' };
+  if (overwriteCloud) return { side: 'local', reason: '이 기기의 초기화가 아직 클라우드에 반영되지 않았습니다' };
+  if (current.save === null) return { side: 'local', reason: '클라우드 사본이 삭제되었습니다' };
   const ahead: number = compareProgress(local, current.save);
-  if (ahead > 0) return { side: 'local', reason: `this device is further along (${describe(local)}) than the cloud copy (${describe(current.save)})` };
-  if (ahead === 0) return { side: 'local', reason: `both copies are at ${describe(local)}` };
-  return { side: 'cloud', reason: `the cloud copy is further along (${describe(current.save)}) than this device (${describe(local)})` };
+  if (ahead > 0) return { side: 'local', reason: `이 기기(${describe(local)})의 진행 상황이 클라우드 사본(${describe(current.save)})보다 앞섭니다` };
+  if (ahead === 0) return { side: 'local', reason: `두 사본의 진행 상황이 동일합니다(${describe(local)})` };
+  return { side: 'cloud', reason: `클라우드 사본(${describe(current.save)})의 진행 상황이 이 기기(${describe(local)})보다 앞섭니다` };
 }

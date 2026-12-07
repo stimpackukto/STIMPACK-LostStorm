@@ -96,7 +96,7 @@ export function watchTicks(watching: Watching, dt: number): WorldEvent[] {
 }
 
 function labelOf(label: string): string {
-  return label === '' ? 'replay' : label;
+  return label === '' ? '다시보기' : label;
 }
 
 export function duelRows(replayer: DuelReplayer): LifeRow[] {
@@ -115,9 +115,9 @@ export function watchLives(watching: Watching): LifeRow[] | null {
 
 function duelCaption(replayer: DuelReplayer, done: boolean): string {
   const label: string = labelOf(replayer.replay.label);
-  if (!done) return `Model duel ${label} · seed ${replayer.replay.options.seed} · ${Math.ceil(Math.max(0, DUEL.timeLimit - (replayer.duel.world.time - replayer.duel.start)))} s left`;
+  if (!done) return `모델 대결 ${label} · 시드 ${replayer.replay.options.seed} · 남은 시간 ${Math.ceil(Math.max(0, DUEL.timeLimit - (replayer.duel.world.time - replayer.duel.start)))}초`;
   const verdict: string | null = duelVerdict(duelRows(replayer));
-  return `Model duel ${label} · ${verdict ?? replayer.duel.seats.map((seat: DuelSeat): string => seat.outcome).join(' · ')}`;
+  return `모델 대결 ${label} · ${verdict ?? replayer.duel.seats.map((seat: DuelSeat): string => ({ running: '진행 중', won: '승리', died: '패배', timeout: '시간 초과' }[seat.outcome])).join(' · ')}`;
 }
 
 export function watchCaption(watching: Watching): string {
@@ -126,6 +126,6 @@ export function watchCaption(watching: Watching): string {
   const replay = watched.replayer.replay;
   const arena = watched.replayer.arena;
   const label: string = labelOf(replay.label);
-  if (!replayerDone(watched.replayer)) return `Model replay ${label} · seed ${replay.options.seed} · wave ${arena.wave} of ${replay.options.waves}`;
-  return `Model replay ${label} · ${arena.outcome} · ${arena.tally.waves} of ${replay.options.waves} waves cleared`;
+  if (!replayerDone(watched.replayer)) return `모델 다시보기 ${label} · 시드 ${replay.options.seed} · 웨이브 ${arena.wave}/${replay.options.waves}`;
+  return `모델 다시보기 ${label} · ${{ running: '진행 중', won: '승리', died: '사망', timeout: '시간 초과' }[arena.outcome]} · 웨이브 ${arena.tally.waves}/${replay.options.waves} 완료`;
 }

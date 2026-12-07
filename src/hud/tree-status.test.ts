@@ -19,10 +19,10 @@ void test('before the first pick only the starting places are open, and every ot
   assert.deepEqual(treeNodeStatus(CONTENT, [], 0, node('stone_thunderclap')), { kind: 'no_points' });
   assert.deepEqual(treeNodeStatus(CONTENT, [], 3, node('bedrock')), { kind: 'locked', needs: 'begin' });
   assert.deepEqual(treeNodeStatus(CONTENT, [], 3, node('storm_blade_near')), { kind: 'locked', needs: 'begin' });
-  assert.equal(statusLine({ kind: 'locked', needs: 'begin' }, false), 'Begin at a starting place first');
-  assert.equal(pointsPrompt(2, 0), 'Choose where you begin');
-  assert.equal(pointsPrompt(2, 1), '2 points: choose a place');
-  assert.equal(pointsPrompt(1, 3), '1 point: choose a place');
+  assert.equal(statusLine({ kind: 'locked', needs: 'begin' }, false), '먼저 시작 노드를 선택하세요');
+  assert.equal(pointsPrompt(2, 0), '시작 노드를 선택하세요');
+  assert.equal(pointsPrompt(2, 1), '남은 포인트 2개: 노드를 선택하세요');
+  assert.equal(pointsPrompt(1, 3), '남은 포인트 1개: 노드를 선택하세요');
 });
 
 void test('after the first pick a place is open only beside what is held, and the other centres lock', (): void => {
@@ -31,25 +31,25 @@ void test('after the first pick a place is open only beside what is held, and th
   assert.deepEqual(treeNodeStatus(CONTENT, held, 3, node('tempered_body')), { kind: 'available' });
   assert.deepEqual(treeNodeStatus(CONTENT, held, 3, node('storm_storm_bolt')), { kind: 'locked', needs: 'connect' });
   assert.deepEqual(treeNodeStatus(CONTENT, ['blade_thunderhead', 'heavy_hands', 'blade_1'], 1, node('storm_blade_near')), { kind: 'available' });
-  assert.equal(statusLine({ kind: 'locked', needs: 'connect' }, false), 'Connect to a place you hold');
+  assert.equal(statusLine({ kind: 'locked', needs: 'connect' }, false), '습득한 노드에 연결하세요');
   assert.deepEqual(treeNodeStatus(CONTENT, ['storm_storm_bolt', 'blade_thunderhead', 'heavy_hands'], 1, node('stormcallers_focus')), { kind: 'locked', needs: 'branch' });
-  assert.equal(statusLine({ kind: 'locked', needs: 'branch' }, false), 'Only your largest group of places can grow');
-  assert.equal(lockedLine({ kind: 'locked', needs: 'connect' }, 3, false), 'Connect to a place you hold · 3 points along the lit route');
-  assert.equal(lockedLine({ kind: 'locked', needs: 'connect' }, 0, false), 'Connect to a place you hold');
+  assert.equal(statusLine({ kind: 'locked', needs: 'branch' }, false), '가장 큰 연결 노드 그룹만 확장할 수 있습니다');
+  assert.equal(lockedLine({ kind: 'locked', needs: 'connect' }, 3, false), '습득한 노드에 연결하세요 · 강조된 경로에 필요한 포인트 3개');
+  assert.equal(lockedLine({ kind: 'locked', needs: 'connect' }, 0, false), '습득한 노드에 연결하세요');
 });
 
 void test('a taken place says why it cannot be given back', (): void => {
-  assert.equal(takenLine(null), 'Taken');
-  assert.equal(takenLine('split'), 'Taken · giving it back would cut off places beyond it');
-  assert.equal(takenLine('root'), 'Taken · everything you hold grows from here');
+  assert.equal(takenLine(null), '습득함');
+  assert.equal(takenLine('split'), '습득함 · 반환하면 이후 연결 노드가 끊어집니다');
+  assert.equal(takenLine('root'), '습득함 · 모든 습득 노드의 시작점입니다');
 });
 
 void test('the card lines name the cost and the reason', (): void => {
-  assert.equal(costLine(), 'Cost 1 skill point');
-  assert.equal(statusLine({ kind: 'no_points' }, false), 'No skill points to spend');
-  assert.equal(statusLine({ kind: 'available' }, false), 'Click to allocate');
-  assert.equal(statusLine({ kind: 'available' }, true), 'Tap to allocate');
-  assert.equal(statusLine({ kind: 'allocated' }, false), 'Allocated');
+  assert.equal(costLine(), '필요 스킬 포인트: 1');
+  assert.equal(statusLine({ kind: 'no_points' }, false), '사용 가능한 스킬 포인트가 없습니다');
+  assert.equal(statusLine({ kind: 'available' }, false), '클릭: 습득');
+  assert.equal(statusLine({ kind: 'available' }, true), '터치: 습득');
+  assert.equal(statusLine({ kind: 'allocated' }, false), '습득 완료');
 });
 
 void test('a place that changes a skill a held place already changes is open like any other place', (): void => {

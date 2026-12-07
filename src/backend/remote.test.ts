@@ -165,7 +165,7 @@ void test('on load the cloud save wins when it is newer and this device has noth
   assert.equal(loaded, 5);
   assert.equal(storedLevel(harness), 5);
   assert.equal(record(harness).revision, 2);
-  assert.ok(harness.infos.some((line: string): boolean => line.includes('loaded the cloud save')));
+  assert.ok(harness.infos.some((line: string): boolean => line.includes('클라우드 저장 데이터 불러오기 완료')));
 });
 
 void test('on load a pending local save that is further along beats a cloud copy that moved, and overwrites it', async (): Promise<void> => {
@@ -203,7 +203,7 @@ void test('a conflict while playing keeps this device when it is further along, 
   harness.server.plant(account(harness), makeSave(3, 0));
   backend.save(makeSave(4, 0));
   await harness.timers.advance(TIMING.routinePushMs);
-  assert.ok(harness.infos.some((line: string): boolean => line.includes("keeping this device's save")));
+  assert.ok(harness.infos.some((line: string): boolean => line.includes('이 기기의 저장 데이터 유지')));
   await harness.timers.advance(0);
   assert.equal(account(harness).save?.level, 4);
   assert.equal(account(harness).revision, 3);
@@ -215,7 +215,7 @@ void test('a conflict while playing keeps the cloud copy when it is further alon
   harness.server.plant(account(harness), makeSave(9, 0));
   backend.save(makeSave(4, 0));
   await harness.timers.advance(TIMING.routinePushMs);
-  assert.ok(harness.warns.some((line: string): boolean => line.includes('keeping the cloud save') && line.includes('Reload')));
+  assert.ok(harness.warns.some((line: string): boolean => line.includes('클라우드 저장 데이터 유지') && line.includes('새로고침')));
   assert.equal(storedLevel(harness), 9);
   const puts: number = harness.server.count('PUT', '/v1/save');
   assert.equal(backend.save(makeSave(10, 0)), true);
@@ -244,7 +244,7 @@ void test('a refused save is not retried in a loop, but the next save tries agai
   harness.server.plan(422);
   backend.save(makeSave(2, 0));
   await harness.timers.advance(1000);
-  assert.ok(harness.warns.some((line: string): boolean => line.includes('refused')));
+  assert.ok(harness.warns.some((line: string): boolean => line.includes('거부')));
   await harness.timers.advance(120_000);
   assert.equal(harness.server.count('PUT', '/v1/save'), 1);
   backend.save(makeSave(3, 0));
@@ -325,7 +325,7 @@ void test('start over with the server down finishes quickly, and the next load t
   harness.server.goDown();
   await backend.reset();
   assert.equal(record(harness).overwriteCloud, true);
-  assert.ok(harness.warns.some((line: string): boolean => line.includes('Start over')));
+  assert.ok(harness.warns.some((line: string): boolean => line.includes('처음부터 시작')));
   harness.server.comeUp();
   assert.equal(await harness.open().load(), null);
   assert.equal(account(harness).save?.level, 1);
@@ -584,7 +584,7 @@ void test('a cloud save on an older game keeps this device saving locally, says 
   assert.equal(harness.timers.nextDelay(), 2000);
   await harness.timers.advance(2000);
   assert.equal(harness.timers.nextDelay(), 4000);
-  assert.equal(harness.warns.filter((line: string): boolean => line.includes('older game')).length, 1);
+  assert.equal(harness.warns.filter((line: string): boolean => line.includes('이전 게임 버전')).length, 1);
   assert.equal(backend.state(), 'cloud');
   harness.server.catchUp();
   await harness.timers.advance(4000);

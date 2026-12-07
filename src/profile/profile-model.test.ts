@@ -43,8 +43,8 @@ void test('every slot is listed in order, worn ones as items that cannot share a
 
 void test('the headline reads level, who woke and how far, and leaves out an unknown zone', (): void => {
   const name: string = must(hero, 'a hero').name;
-  assert.equal(profileHeadline(content, profile()), `Level 7 · ${name} · Stillhold`);
-  assert.equal(profileHeadline(content, profile({ furthest: '' })), `Level 7 · ${name}`);
+  assert.equal(profileHeadline(content, profile()), `레벨 7 · ${name} · Stillhold`);
+  assert.equal(profileHeadline(content, profile({ furthest: '' })), `레벨 7 · ${name}`);
 });
 
 void test('the build names the skills on the bar once each and counts the tree points', (): void => {
@@ -52,8 +52,8 @@ void test('the build names the skills on the bar once each and counts the tree p
   const second = must(other, 'another skill');
   assert.deepEqual(buildSkills(content, { bar: [first.id, null, second.id, first.id], places: 3 }), [first.name, second.name]);
   assert.deepEqual(buildSkills(content, null), []);
-  assert.equal(placesText(1), '1 Skill Tree point spent');
-  assert.equal(placesText(12), '12 Skill Tree points spent');
+  assert.equal(placesText(1), '사용한 스킬 트리 포인트 1개');
+  assert.equal(placesText(12), '사용한 스킬 트리 포인트 12개');
 });
 
 void test('the figure is dressed by the same rule as everyone else in the world', (): void => {

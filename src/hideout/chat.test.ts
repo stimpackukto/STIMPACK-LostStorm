@@ -52,12 +52,12 @@ void test('a server without chat sends no history and the chat stays empty', ():
 
 void test('a server with chat everywhere makes General everyone online, and an older one only the Hideout', (): void => {
   assert.equal(EVERYONE.scope, 'everyone');
-  assert.equal(readers(EVERYONE), 'Everyone online reads this.');
+  assert.equal(readers(EVERYONE), '접속 중인 모든 플레이어에게 표시됩니다.');
   const hideout: ChatState = receive(EMPTY_CHAT, { type: 'present', you: 'me', players: [], chat: [] });
   assert.equal(hideout.scope, 'hideout');
-  assert.equal(readers(hideout), 'Everyone in the Hideout reads this.');
+  assert.equal(readers(hideout), '은신처의 모든 플레이어에게 표시됩니다.');
   assert.equal(receive(EVERYONE, { type: 'present', you: 'h1', players: [], chat: [] }).scope, 'everyone');
-  assert.equal(destination(GENERAL), 'To General');
+  assert.equal(destination(GENERAL), '전체 채팅');
 });
 
 void test('the welcome history marks own lines by the server flag, or by handle on an older server', (): void => {
@@ -73,7 +73,7 @@ void test('a refusal becomes a dimmed note, and name_needed offers the name fiel
   state = receive(state, { type: 'refused', reason: 'name_needed' });
   assert.deepEqual(
     state.entries.map((entry: ChatEntry): string => (entry.kind === 'note' ? `${entry.note}:${entry.text}` : '')),
-    ['plain:Too fast. Wait a moment.', 'name:Choose a name to speak.'],
+    ['plain:요청이 너무 빠릅니다. 잠시 후 다시 시도하세요.', 'name:채팅하려면 이름을 정하세요.'],
   );
 });
 
@@ -95,23 +95,23 @@ function stamp(month: number, date: number, hour: number, year: number = 2026): 
 
 void test('a day is named Today, Yesterday, or by its date, with the year only when it is another year', (): void => {
   const now: number = local(11, 15, 12);
-  assert.equal(dayLabel(local(11, 15, 0), now), 'Today');
-  assert.equal(dayLabel(local(11, 14, 23), now), 'Yesterday');
-  assert.equal(dayLabel(local(11, 13, 12), now), '13 Nov');
-  assert.equal(dayLabel(local(12, 31, 12, 2025), now), '31 Dec 2025');
-  assert.equal(dayLabel(local(2, 28, 12), local(3, 1, 12)), 'Yesterday');
-  assert.equal(dayLabel(local(12, 31, 12, 2025), local(1, 1, 12)), 'Yesterday');
+  assert.equal(dayLabel(local(11, 15, 0), now), '오늘');
+  assert.equal(dayLabel(local(11, 14, 23), now), '어제');
+  assert.equal(dayLabel(local(11, 13, 12), now), '11월 13일');
+  assert.equal(dayLabel(local(12, 31, 12, 2025), now), '2025년 12월 31일');
+  assert.equal(dayLabel(local(2, 28, 12), local(3, 1, 12)), '어제');
+  assert.equal(dayLabel(local(12, 31, 12, 2025), local(1, 1, 12)), '어제');
 });
 
 void test('a divider is drawn where the day changes, and before the first line unless it is from today', (): void => {
   const now: number = local(11, 15, 12);
   assert.equal(dayDivider(null, stamp(11, 15, 9), now), null);
-  assert.equal(dayDivider(null, stamp(11, 14, 9), now), 'Yesterday');
+  assert.equal(dayDivider(null, stamp(11, 14, 9), now), '어제');
   assert.equal(dayDivider(stamp(11, 14, 9), stamp(11, 14, 23), now), null);
-  assert.equal(dayDivider(stamp(11, 14, 23), stamp(11, 15, 1), now), 'Today');
-  assert.equal(dayDivider(stamp(11, 10, 9), stamp(11, 11, 9), now), '11 Nov');
+  assert.equal(dayDivider(stamp(11, 14, 23), stamp(11, 15, 1), now), '오늘');
+  assert.equal(dayDivider(stamp(11, 10, 9), stamp(11, 11, 9), now), '11월 11일');
   assert.equal(dayDivider(stamp(11, 14, 9), null, now), null);
-  assert.equal(dayDivider('not a time', stamp(11, 14, 9), now), 'Yesterday');
+  assert.equal(dayDivider('not a time', stamp(11, 14, 9), now), '어제');
 });
 
 void test('a welcome older than the panel keeps every line, then lines on a reconnect and in the Hideout are added once', (): void => {
@@ -126,15 +126,15 @@ void test('a welcome older than the panel keeps every line, then lines on a reco
 });
 
 void test('every report and friend answer has words for the player', (): void => {
-  assert.equal(reportText('reported'), 'Reported. Thank you.');
-  assert.equal(reportText('unsupported'), 'Reports are not available here.');
-  assert.equal(friendText({ kind: 'ok', state: 'requested' }, 'Ash'), 'Friend request sent to Ash.');
-  assert.equal(friendText({ kind: 'ok', state: 'friends' }, 'Ash'), 'You and Ash are friends.');
-  assert.equal(friendText({ kind: 'refused', reason: 'no_such_character' }, 'Ash'), 'No one is called Ash.');
-  assert.equal(friendText({ kind: 'unsupported' }, 'Ash'), 'Friends are not available here.');
-  assert.equal(renameText({ kind: 'ok', name: 'Wren' }), 'You are Wren now. Say it again.');
-  assert.equal(renameText({ kind: 'invalid', reason: 'name_taken' }), 'Someone already has that name.');
-  assert.equal(renameText({ kind: 'retry', afterMs: null }), 'The ladder is out of reach. Try again in a moment.');
+  assert.equal(reportText('reported'), '신고가 접수되었습니다. 감사합니다.');
+  assert.equal(reportText('unsupported'), '이곳에서는 신고 기능을 사용할 수 없습니다.');
+  assert.equal(friendText({ kind: 'ok', state: 'requested' }, 'Ash'), 'Ash님에게 친구 요청을 보냈습니다.');
+  assert.equal(friendText({ kind: 'ok', state: 'friends' }, 'Ash'), 'Ash님과 친구가 되었습니다.');
+  assert.equal(friendText({ kind: 'refused', reason: 'no_such_character' }, 'Ash'), 'Ash이라는 플레이어가 없습니다.');
+  assert.equal(friendText({ kind: 'unsupported' }, 'Ash'), '이곳에서는 친구 기능을 사용할 수 없습니다.');
+  assert.equal(renameText({ kind: 'ok', name: 'Wren' }), '이제 이름은 Wren입니다. 메시지를 다시 보내세요.');
+  assert.equal(renameText({ kind: 'invalid', reason: 'name_taken' }), '이미 사용 중인 이름입니다.');
+  assert.equal(renameText({ kind: 'retry', afterMs: null }), '순위표에 연결할 수 없습니다. 잠시 후 다시 시도하세요.');
 });
 
 void test('a whisper in and out is shown with its direction, and one from someone sets who /r answers', (): void => {
@@ -149,15 +149,15 @@ void test('a whisper in and out is shown with its direction, and one from someon
 });
 
 void test('every reason a whisper was not sent has a plain line', (): void => {
-  assert.equal(unsentText('no_such_player', 'Cold'), 'No one is called Cold. Put a name with spaces in quotes: /dm "Ash Walker" hello');
-  assert.equal(unsentText('offline', 'Bo Reed'), 'Bo Reed is not online.');
-  assert.equal(unsentText('ignored', 'Bo Reed'), 'Bo Reed is not taking your whispers.');
-  assert.equal(unsentText('self', 'Wren'), 'That is you.');
-  assert.equal(unsentText('slow_down', 'Bo'), 'Too fast. Wait a moment.');
+  assert.equal(unsentText('no_such_player', 'Cold'), 'Cold이라는 플레이어가 없습니다. 공백이 있는 이름은 따옴표로 감싸세요: /dm "Ash Walker" 안녕하세요');
+  assert.equal(unsentText('offline', 'Bo Reed'), 'Bo Reed님은 접속 중이 아닙니다.');
+  assert.equal(unsentText('ignored', 'Bo Reed'), 'Bo Reed님은 귓속말을 받지 않습니다.');
+  assert.equal(unsentText('self', 'Wren'), '본인입니다.');
+  assert.equal(unsentText('slow_down', 'Bo'), '요청이 너무 빠릅니다. 잠시 후 다시 시도하세요.');
   const state: ChatState = receive(EVERYONE, { type: 'unsent', reason: 'name_needed', to: 'Bo' });
   assert.deepEqual(
     state.entries.map((entry: ChatEntry): string => (entry.kind === 'note' ? `${entry.note}:${entry.text}` : '')),
-    ['name:Choose a name to whisper.'],
+    ['name:귓속말할 상대를 선택하세요.'],
   );
 });
 
@@ -165,8 +165,8 @@ void test('/dm name message whispers and keeps talking to that player until /g',
   let step: ChatStep = typed(EVERYONE, '/dm Bo hello');
   assert.deepEqual(step.action, { kind: 'whisper', to: 'Bo', text: 'hello' });
   assert.deepEqual(step.state.target, { kind: 'whisper', name: 'Bo' });
-  assert.equal(readers(step.state), 'Only you and Bo read this.');
-  assert.equal(destination(step.state.target), 'To Bo');
+  assert.equal(readers(step.state), '본인과 Bo님에게만 표시됩니다.');
+  assert.equal(destination(step.state.target), 'Bo님에게');
   step = typed(step.state, 'still you?');
   assert.deepEqual(step.action, { kind: 'whisper', to: 'Bo', text: 'still you?' });
   step = typed(step.state, '/g');
@@ -222,7 +222,7 @@ void test('on a server without whispers a whisper says so and General stays the 
 
 void test('choosing Message on a name aims the chat at that player and General puts it back', (): void => {
   const aimed: ChatState = target(EVERYONE, { kind: 'whisper', name: 'Cy' });
-  assert.equal(destination(aimed.target), 'To Cy');
+  assert.equal(destination(aimed.target), 'Cy님에게');
   assert.deepEqual(aimed.names, ['Cy']);
   assert.deepEqual(target(aimed, GENERAL).target, GENERAL);
   assert.equal(target(EVERYONE, GENERAL), EVERYONE);

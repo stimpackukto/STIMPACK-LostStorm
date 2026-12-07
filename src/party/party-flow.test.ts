@@ -83,7 +83,7 @@ void test('an invite is answered once and leaves the card, and notes reach the c
   assert.deepEqual(r.flow.state().invites, []);
   r.frame({ type: 'party_state', members: MEMBERS, open: false });
   r.frame({ type: 'party_note', kind: 'joined', name: 'Wren' });
-  assert.deepEqual(r.notes, ['You joined the party.']);
+  assert.deepEqual(r.notes, ['파티에 참여했습니다.']);
 });
 
 void test('an answer that cannot be sent keeps the invite and says so', (): void => {

@@ -18,7 +18,7 @@ export const CHAT_WORDS = {
   general: '전체',
   party: '파티',
   hint: '귓속말: /dm 이름, 답장: /r, 전체 채팅: /g.',
-  help: '/dm name message whispers to one player. /r message answers the last whisper. /g goes back to General. /invite Wayfarer asks him along on a Descent. /invite name asks a player into your party, /p message speaks to it, /leave leaves it. The leader can /kick name and /lead name. In a whisper, put a name with spaces in quotes.',
+  help: '/dm 이름 메시지: 특정 플레이어에게 귓속말을 보냅니다. /r 메시지: 마지막 귓속말에 답장합니다. /g: 전체 채팅으로 돌아갑니다. /invite Wayfarer: 방랑자를 하강 탐험에 초대합니다. /invite 이름: 플레이어를 파티에 초대합니다. /p 메시지: 파티 채팅을 보냅니다. /leave: 파티에서 나갑니다. 파티장은 /kick 이름으로 추방하고 /lead 이름으로 파티장 권한을 넘길 수 있습니다. 귓속말 상대의 이름에 공백이 있다면 따옴표로 감싸세요.',
   noWhispers: '아직 귓속말을 사용할 수 없습니다.',
   noReply: '아직 받은 귓속말이 없습니다.',
   noParty: '참여 중인 파티가 없습니다. /invite 이름으로 초대하세요.',

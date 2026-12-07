@@ -11,7 +11,7 @@ function names(order: readonly string[]): string[] {
 
 void test('the Maelstrom reaches the Millwheel in seven places, with a blade worn and Cleave held', (): void => {
   const facts = signatureFacts(CONTENT, 'whirlwind');
-  assert.deepEqual(names(facts.route), ['Thunderhead', 'Heavy Hands', 'Keen Edge', 'Whetstone', 'Follow Through', 'Whirling Cleave', 'Endless Turn']);
+  assert.deepEqual(names(facts.route), ['뇌운', '무거운 손', '예리한 칼날', '숫돌', '후속 타격', '회전 휩쓸기', '끝없는 회전']);
   assert.equal(facts.family?.id, 'blade');
   assert.equal(facts.held, 'cleave');
   assert.equal(facts.becomes, 'cleave_millwheel');

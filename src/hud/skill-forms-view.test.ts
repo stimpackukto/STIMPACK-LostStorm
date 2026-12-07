@@ -23,9 +23,9 @@ void test('a held skill says how to hold it, in its own words when the data give
 void test('Cleave lists what each weapon family makes of it and marks the one in hand', (): void => {
   const rows = formRows(content, 'cleave', 'crossbow');
   assert.deepEqual(rows.map((row): string => row.text), [
-    'Any weapon: Whirling Cleave or Heaving Cleave, then Millwheel or Firewheel',
-    'Crossbow: Quarrel, then Fanned Quarrel or Heavy Quarrel',
-    'Staff: Spell Strike',
+    '모든 무기: 회전 휩쓸기 또는 육중한 휩쓸기 → 물레바퀴 또는 불꽃바퀴',
+    '석궁: 석궁 화살 → 부채꼴 석궁 화살 또는 중량 석궁 화살',
+    '지팡이: 마법 일격',
   ]);
   assert.deepEqual(rows.filter((row): boolean => row.held).map((row): string | undefined => row.family?.id), ['crossbow']);
   assert.deepEqual(formFamilies(content, 'cleave').map((group): string => group.id), ['crossbow', 'staff']);

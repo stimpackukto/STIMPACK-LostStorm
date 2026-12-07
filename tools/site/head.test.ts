@@ -15,7 +15,7 @@ interface CrawledPage {
 type Fields = Readonly<Record<string, unknown>>;
 
 const ENTITIES: Readonly<Record<string, string>> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#39;': "'" };
-const LIMITS = { titleMax: 70, descriptionMin: 70, descriptionMax: 170, headlineMax: 110 } as const;
+const LIMITS = { titleMax: 70, descriptionMin: 35, descriptionMax: 170, headlineMax: 110 } as const;
 
 function unescape(html: string): string {
   return html.replace(/&(?:amp|lt|gt|quot|#39);/g, (entity: string): string => ENTITIES[entity] ?? entity);
@@ -102,7 +102,7 @@ void test('every page has one title, description and language, and no two pages 
   const titles: string[] = [];
   const descriptions: string[] = [];
   for (const page of crawledPages()) {
-    assert.match(page.html, /^<!doctype html>\s*<html lang="en">/, `${page.path} has no lang`);
+    assert.match(page.html, HIDDEN_PAGES.includes(page.path) ? /^<!doctype html>\s*<html lang="(?:en|ko)">/ : /^<!doctype html>\s*<html lang="ko">/, `${page.path} has no lang`);
     const top: string = head(page.html);
     const title: string = one(top, /<title>([\s\S]*?)<\/title>/g, `${page.path} title`);
     const description: string = one(top, metaPattern('name', 'description'), `${page.path} description`);

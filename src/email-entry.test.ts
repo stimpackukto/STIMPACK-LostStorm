@@ -62,9 +62,9 @@ void test('a wrong code counts down, and the last wrong one or an expired code a
   const checking: EmailEntry = checkingEntry(codeEntry());
   assert.ok(!canCheck(checking));
   const wrong: EmailEntry = afterVerify(checking, { kind: 'wrong', attemptsLeft: 2 });
-  assert.equal(wrong.note, 'That code is not right. 2 tries left.');
+  assert.equal(wrong.note, '인증 코드가 올바르지 않습니다. 남은 시도 횟수: 2회.');
   assert.ok(canCheck(wrong));
-  assert.equal(wrongNote(1), 'That code is not right. 1 try left.');
+  assert.equal(wrongNote(1), '인증 코드가 올바르지 않습니다. 남은 시도 횟수: 1회.');
   const last: EmailEntry = afterVerify(checking, { kind: 'wrong', attemptsLeft: 0 });
   assert.equal(last.note, EMAIL_NOTES.lastWrong);
   assert.ok(!canCheck(last));

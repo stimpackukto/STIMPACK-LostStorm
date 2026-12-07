@@ -158,7 +158,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     if (stored !== null) keep({ ...stored, pending: false, overwriteCloud: false });
   };
   const playedElsewhere = (): void => {
-    log.warn('this character was opened in another tab or on another device, so this one stopped saving');
+    log.warn('다른 탭 또는 기기에서 이 캐릭터를 열어 현재 기기의 저장을 중단했습니다');
     stop();
     options.play?.replace();
   };
@@ -169,7 +169,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     try {
       await options.prepare(signal);
     } catch {
-      log.warn('the character list could not be read from the server; this device keeps its own list until the next reload');
+      log.warn('서버에서 캐릭터 목록을 불러오지 못했습니다. 새로고침할 때까지 이 기기의 목록을 유지합니다');
     }
     record = parseSyncRecord(store.read(SYNC_KEY), serverUrl);
   };
@@ -229,7 +229,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
   const announceOffline = (): void => {
     if (announced) return;
     announced = true;
-    log.warn('the cloud save is not reachable; the game keeps saving on this device and will retry');
+    log.warn('클라우드 저장소에 연결할 수 없습니다. 이 기기에 계속 저장하고 다시 시도합니다');
   };
 
   const fail = (afterMs: number | null): void => {
@@ -240,7 +240,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
   };
 
   const waitForServer = (): void => {
-    if (!behindAnnounced) log.warn('the cloud save runs an older game than this one; the game keeps saving on this device and sends it again later');
+    if (!behindAnnounced) log.warn('클라우드가 이전 게임 버전을 사용하고 있습니다. 이 기기에 계속 저장한 뒤 나중에 다시 전송합니다');
     behindAnnounced = true;
     failures += 1;
     schedule(backoffMs(failures));
@@ -261,7 +261,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     const base: SyncRecord = record ?? held;
     const decision: Decision = chooseOnConflict({ local: sending, current, overwriteCloud: base.overwriteCloud });
     if (decision.side === 'cloud' && current.save !== null) {
-      log.warn(`keeping the cloud save: ${decision.reason}. Reload to continue from it.`);
+      log.warn(`클라우드 저장 데이터 유지: ${decision.reason}. 이어서 플레이하려면 새로고침하세요.`);
       local.save(current.save);
       keep({ ...base, revision: current.revision, updatedAt: current.updatedAt, pending: false, overwriteCloud: false });
       latest = null;
@@ -269,7 +269,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
       setState('cloud');
       return;
     }
-    log.info(`keeping this device's save: ${decision.reason}.`);
+    log.info(`이 기기의 저장 데이터 유지: ${decision.reason}.`);
     keep({ ...base, revision: current.revision, updatedAt: current.updatedAt });
     quickRetries += 1;
     schedule(quickRetries > TIMING.maxQuickRetries ? backoffMs(quickRetries - TIMING.maxQuickRetries) : 0);
@@ -278,7 +278,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
   const dropStale = (current: number): void => {
     epochs.raise(current);
     epochs.drop();
-    log.warn('every save was reset on the server, so this save from before the reset was dropped. Reload to start a new character.');
+    log.warn('서버의 모든 저장 데이터가 초기화되어 초기화 이전의 저장 데이터를 폐기했습니다. 새 캐릭터를 시작하려면 새로고침하세요.');
     void local.reset();
     if (record !== null) keep({ ...record, pending: false, overwriteCloud: false });
     latest = null;
@@ -290,13 +290,13 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     const owner: StashOwner | null = sharing;
     if (owner !== null && quickRetries < TIMING.maxQuickRetries && options.shared?.rebase(owner, cloud, sending.stash, gold === null ? null : sending.gold) === true) {
       quickRetries += 1;
-      log.info('the shared stash on the server is one this device sent, so saving goes on from its revision.');
+      log.info('서버의 공유 보관함은 이 기기에서 전송한 데이터입니다. 해당 버전에서 저장을 계속합니다.');
       schedule(0);
       return;
     }
     if (owner !== null) options.shared?.adopt({ items: cloud.items, gold: cloud.gold, account: owner.account, epoch: owner.epoch, revision: cloud.revision });
     sharing = null;
-    log.warn('the shared stash was changed by another character or device, so this one stopped saving. Reload to continue from it.');
+    log.warn('다른 캐릭터 또는 기기에서 공유 보관함을 변경하여 현재 저장을 중단했습니다. 이어서 사용하려면 새로고침하세요.');
     latest = null;
     frozen = true;
     setState('cloud');
@@ -330,7 +330,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
         }
         restamp(latest, result.epoch);
         keep({ ...(record ?? held), revision: 0, updatedAt: null, overwriteCloud: false });
-        log.info('the save epoch moved on since Start over; this new character is kept and sent again under the new epoch.');
+        log.info('처음부터 시작한 이후 저장 세대가 변경되었습니다. 새 캐릭터를 유지하고 새 세대로 다시 전송합니다.');
         schedule(0);
         return;
       case 'behind':
@@ -344,7 +344,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
         return;
       case 'refused':
         blocked = true;
-        log.warn(`the cloud save refused this save (status ${result.status}); it will try again after the next save`);
+        log.warn(`클라우드가 저장을 거부했습니다(상태 ${result.status}). 다음 저장 이후 다시 시도합니다`);
         return;
       case 'retry':
         fail(result.afterMs);
@@ -438,7 +438,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     }
     if (result.kind === 'refused') {
       blocked = true;
-      log.warn(`the cloud save refused the replacement for a reset (status ${result.status}); it will try again after the next save`);
+      log.warn(`클라우드가 초기화 데이터의 교체를 거부했습니다(상태 ${result.status}). 다음 저장 이후 다시 시도합니다`);
       return;
     }
     fail(result.kind === 'retry' ? result.afterMs : null);
@@ -452,7 +452,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
     if (read.kind === 'refused') blocked = true;
     if (read.kind === 'unreadable') {
       cloudUnreadable = true;
-      log.warn('the cloud save was written by a newer or different version of the game and cannot be read here, so it is left as it is and this device saves locally only until a reload');
+      log.warn('클라우드 저장 데이터가 더 최신 또는 다른 게임 버전에서 작성되어 불러올 수 없습니다. 기존 데이터를 유지하며 새로고침할 때까지 이 기기에만 저장합니다');
     }
     if (read.kind !== 'unauthorized') return null;
     keep(null);
@@ -522,13 +522,13 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
         await local.reset();
         return null;
       }
-      log.info(`loaded the cloud save (${describe(cloud.save)}): ${decision.reason}.`);
+      log.info(`클라우드 저장 데이터 불러오기 완료(${describe(cloud.save)}): ${decision.reason}.`);
       local.save(cloud.save);
       return cloud.save;
     }
     if (decision.side === 'local' && localSave !== null) {
       const pending: boolean = cloud.save === null || cloud.revision !== held.revision || held.pending;
-      if (cloud.save !== null && pending) log.info(`loaded this device's save (${describe(localSave)}): ${decision.reason}.`);
+      if (cloud.save !== null && pending) log.info(`이 기기의 저장 데이터 불러오기 완료(${describe(localSave)}): ${decision.reason}.`);
       keep({ ...held, revision: cloud.revision, updatedAt: cloud.updatedAt, pending });
       if (pending) {
         latest = withSharedGold(localSave);
@@ -589,7 +589,7 @@ export function createRemoteBackend(options: RemoteOptions): Backend {
         }
       }
       keep({ ...held, pending: false, overwriteCloud: true });
-      log.warn('Start over could not reach the cloud save; it will replace the cloud copy the next time the cloud is reachable');
+      log.warn('처음부터 시작하는 중 클라우드에 연결하지 못했습니다. 연결이 복구되면 클라우드 사본을 교체합니다');
     },
     leave(): void {
       const play: Play | undefined = options.play;

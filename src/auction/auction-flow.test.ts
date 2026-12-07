@@ -162,7 +162,7 @@ void test('an unverified item cannot be picked and says why', async (): Promise<
   state.flow.pick({ place: 'bag', index: 0 });
   assert.equal(state.flow.state().picked, null);
   assert.equal(state.flow.state().tab, 'sell');
-  assert.match(state.flow.state().line?.text ?? '', /never recorded/);
+  assert.match(state.flow.state().line?.text ?? '', /장부에 기록되지 않은/);
 });
 
 void test('an item still being recorded says so instead of never recorded', async (): Promise<void> => {
@@ -202,7 +202,7 @@ void test('a price outside the rules is refused before any request', async (): P
   state.flow.setPrice('5000');
   await state.flow.list();
   assert.equal(named(state.calls, 'list').length, 0);
-  assert.match(state.flow.state().line?.text ?? '', /from 1 to 1000/);
+  assert.match(state.flow.state().line?.text ?? '', /1~1000 골드/);
 });
 
 void test('buying takes a second click on the same row, flushes the save first and pays the price seen', async (): Promise<void> => {
@@ -234,7 +234,7 @@ void test('a refused or failed buy changes nothing and says so', async (): Promi
   state.flow.ask(LISTING.id);
   state.answers.buy = { kind: 'refused', code: 'listing_gone' };
   await state.flow.buy(LISTING.id);
-  assert.match(state.flow.state().line?.text ?? '', /gone/);
+  assert.match(state.flow.state().line?.text ?? '', /해당 상품의 등록이 종료되었습니다/);
   state.flow.ask(LISTING.id);
   state.answers.buy = { kind: 'failed' };
   await state.flow.buy(LISTING.id);
@@ -262,7 +262,7 @@ void test('collecting applies the entries and names what came back', async (): P
   state.answers.collect = { kind: 'ok', value: entries };
   await state.flow.collect();
   assert.deepEqual(state.sent, [{ type: 'purse', entries, stripped: [], unverified: [] }]);
-  assert.equal(state.flow.state().line?.text, 'Collected 90 gold and 1 item.');
+  assert.equal(state.flow.state().line?.text, '수령 완료: 90 골드, 아이템 1개');
 });
 
 void test('changing a filter starts again from the first page', async (): Promise<void> => {
@@ -304,7 +304,7 @@ void test('a hero under the selling level is told so before any request', async 
   state.flow.setPrice('20');
   await state.flow.list();
   assert.equal(named(state.calls, 'list').length, 0);
-  assert.equal(state.flow.state().line?.text, 'Selling needs level 3.');
+  assert.equal(state.flow.state().line?.text, '판매하려면 레벨 3 이상이어야 합니다.');
 });
 
 void test('the history tab asks for the public sales when it is chosen and when the panel opens on it', async (): Promise<void> => {
@@ -458,5 +458,5 @@ void test('at the listing cap the count is full and listing is refused before an
   state.flow.setPrice('120');
   await state.flow.list();
   assert.equal(named(state.calls, 'list').length, 0);
-  assert.equal(state.flow.state().line?.text, 'All 10 of your listings are open. Cancel one or wait for a sale.');
+  assert.equal(state.flow.state().line?.text, '등록 한도 10개에 도달했습니다. 기존 상품을 취소하거나 판매될 때까지 기다리세요.');
 });

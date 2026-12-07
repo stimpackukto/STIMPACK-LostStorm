@@ -39,13 +39,13 @@ void test('numbers measured on other balance are marked as old on every page tha
   const now: GuideData = measuredAt(guideData().balance);
   for (const page of MEASURED_PAGES) {
     const stale: string = visibleText(renderGuideBody(old, page).html);
-    assert.ok(stale.includes('show the game as it was, not as it is now'), page.key);
-    assert.ok(stale.includes('measured on balance 0000000000000000'), page.key);
+    assert.ok(stale.includes('측정 이후 게임 밸런스가 변경되었습니다.'), page.key);
+    assert.ok(stale.includes('측정 당시 밸런스: 0000000000000000'), page.key);
     const fresh: string = visibleText(renderGuideBody(now, page).html);
-    assert.ok(!fresh.includes('as it was'), page.key);
-    assert.ok(fresh.includes(`as it is now, balance ${now.balance}`), page.key);
+    assert.ok(!fresh.includes('측정 이후 게임 밸런스가 변경되었습니다.'), page.key);
+    assert.ok(fresh.includes(`현재 게임 밸런스(${now.balance})에서 측정했습니다.`), page.key);
   }
-  for (const page of GUIDE_PAGES.filter((entry: GuidePage): boolean => !entry.measured)) assert.ok(!visibleText(renderGuideBody(old, page).html).includes('as it was'), page.key);
+  for (const page of GUIDE_PAGES.filter((entry: GuidePage): boolean => !entry.measured)) assert.ok(!visibleText(renderGuideBody(old, page).html).includes('측정 이후 게임 밸런스가 변경되었습니다.'), page.key);
 });
 
 void test('every build in the guide has measurements, notes and a page, and nothing else does', (): void => {

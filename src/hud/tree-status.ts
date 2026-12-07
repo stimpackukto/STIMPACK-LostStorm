@@ -28,7 +28,7 @@ export function costLine(): string {
 
 const SETTLED_LINES: Readonly<Record<Exclude<TreeNodeStatus['kind'], 'locked' | 'closed'>, string>> = {
   allocated: '습득 완료',
-  available: 'allocate',
+  available: '습득',
   no_points: '사용 가능한 스킬 포인트가 없습니다',
 };
 
@@ -40,7 +40,7 @@ const LOCKED_LINES: Readonly<Record<JoinBlock, string>> = {
 
 function spokenList(names: readonly string[]): string {
   if (names.length <= 1) return names.join('');
-  return `${names.slice(0, -1).join(', ')} and ${names[names.length - 1] ?? ''}`;
+  return `${names.join(', ')}`;
 }
 
 export function closedLine(chosen: readonly string[]): string {
@@ -66,10 +66,10 @@ export function takenLine(block: RefundBlock | null): string {
 
 export function lockedLine(status: TreeNodeStatus, steps: number, touch: boolean): string {
   const line: string = statusLine(status, touch);
-  return steps > 0 && status.kind !== 'closed' ? `${line} · ${steps * TREE_NODE_COST} points along the lit route` : line;
+  return steps > 0 && status.kind !== 'closed' ? `${line} · 강조된 경로에 필요한 포인트 ${steps * TREE_NODE_COST}개` : line;
 }
 
 export function pointsPrompt(points: number, held: number): string {
   if (held === 0) return '시작 노드를 선택하세요';
-  return `${points} ${points === 1 ? 'point' : 'points'}: choose a place`;
+  return `남은 포인트 ${points}개: 노드를 선택하세요`;
 }

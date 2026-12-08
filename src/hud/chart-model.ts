@@ -32,7 +32,7 @@ export interface SpecialtyLabel {
 }
 
 function words(text: string): string[] {
-  return text.toLowerCase().split(/[^a-z0-9']+/).filter((word: string): boolean => word.length > 0);
+  return text.toLowerCase().split(/[^\p{L}\p{N}']+/u).filter((word: string): boolean => word.length > 0);
 }
 
 function searchText(content: Content, node: SkillTreeNodeDef): string {

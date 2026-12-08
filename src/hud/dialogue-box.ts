@@ -6,8 +6,8 @@ import { el, retrigger, setAttr, setText } from './dom.ts';
 import { promptText, use } from './prompts.ts';
 
 const DIALOGUE_BOX = {
-  next: 'continue',
-  last: 'close',
+  next: '계속',
+  last: '닫기',
   again: '다시 듣기',
   swapMs: 260,
   voicedFloorMs: 300,

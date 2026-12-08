@@ -31,7 +31,7 @@ void test('defaults resolve in both directions', (): void => {
   assert.equal(keys.actionOf('KeyZ'), null);
   assert.deepEqual(keys.bindingsOf('skill:2'), ['KeyW', 'mouse_right']);
   assert.equal(keys.labelOf('inventory'), 'I');
-  assert.equal(keys.labelOf('primary'), 'LMB');
+  assert.equal(keys.labelOf('primary'), '좌클릭');
 });
 
 void test('rebinding replaces the action keys and frees the old ones', (): void => {
@@ -81,7 +81,7 @@ void test('a saved key wins over a default that arrived later, which then goes u
 void test('labels read plainly', (): void => {
   assert.equal(keyLabel('KeyQ'), 'Q');
   assert.equal(keyLabel('Digit3'), '3');
-  assert.equal(keyLabel('mouse_right'), 'RMB');
+  assert.equal(keyLabel('mouse_right'), '우클릭');
   assert.equal(keyLabel('Escape'), 'Esc');
   assert.equal(keyLabel('Numpad4'), 'Num 4');
   assert.equal(keyLabel('F5'), 'F5');
@@ -127,11 +127,11 @@ void test('with the keys moving the hero W, A, S and D move, and a skill that sh
   const keys: ResolvedKeys = resolveKeys(KEYS_TABLE, {});
   assert.deepEqual(MOVE_ACTIONS.map((action): string | undefined => keys.bindingsOf(action)[0]), ['KeyW', 'KeyA', 'KeyS', 'KeyD']);
   assert.deepEqual(keys.bindingsOf('skill:2'), ['mouse_right']);
-  assert.equal(keys.labelOf('skill:2'), 'RMB');
+  assert.equal(keys.labelOf('skill:2'), '우클릭');
   assert.equal(keys.actionOf('KeyQ'), 'skill:1');
   const codes: string[] = KEYS_TABLE.flatMap((def: ActionDef): readonly string[] => def.defaults);
   assert.equal(new Set(codes).size, codes.length);
-  assert.equal(KEYS_TABLE.find((def: ActionDef): boolean => def.id === 'primary')?.label, 'Attack');
+  assert.equal(KEYS_TABLE.find((def: ActionDef): boolean => def.id === 'primary')?.label, '공격');
 });
 
 void test('a move key can be rebound, and no other action can take a key that moves', (): void => {

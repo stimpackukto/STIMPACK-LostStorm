@@ -15,5 +15,5 @@ void test('a count shows from two up, hides at one or an empty slot, and a chang
 });
 
 void test('the tooltip says how many are held and how many a stack holds', (): void => {
-  assert.equal(heldText(7, 20), '7 held · stacks to 20');
+  assert.equal(heldText(7, 20), '보유 7개 · 최대 중첩 20개');
 });

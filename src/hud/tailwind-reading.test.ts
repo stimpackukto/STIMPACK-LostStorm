@@ -70,7 +70,7 @@ void test('a spent streak holds its best tier and windfall, then falls away soft
   assert.equal(held.phase, 'ended');
   assert.equal(held.name, DEF.tiers[3]?.name);
   assert.equal(held.count, '41');
-  assert.equal(held.windfall, '+37 gold  +120 experience');
+  assert.equal(held.windfall, '골드 +37  경험치 +120');
   assert.ok(held.shown > 0.9);
   assert.ok(held.fuse < 1);
   const fading: TailwindReading = settle(state, calmTailwind(), TAILWIND_METER.endHold - TAILWIND_METER.endFade + 0.05);
@@ -91,6 +91,6 @@ void test('a new streak cuts the spent one short, and a streak that never reache
 
 void test('the windfall line names only what was paid', (): void => {
   assert.equal(windfallText(0, 0), '');
-  assert.equal(windfallText(15, 0), '+15 experience');
-  assert.equal(windfallText(0, 8), '+8 gold');
+  assert.equal(windfallText(15, 0), '경험치 +15');
+  assert.equal(windfallText(0, 8), '골드 +8');
 });

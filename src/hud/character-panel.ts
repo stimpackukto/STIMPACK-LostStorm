@@ -131,8 +131,8 @@ export function createCharacterPanel(parent: HTMLElement, context: HudContext, i
   const views: Animated[] = [];
 
   const head: HTMLDivElement = el('div', 'cs-head', element);
-  const levelView: Animated = animated(label('cs-level', '', head), (values: readonly number[]): string => `Level ${Math.round(values[0] ?? 0)}`);
-  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? '최대 레벨' : `${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)} XP`));
+  const levelView: Animated = animated(label('cs-level', '', head), (values: readonly number[]): string => `레벨 ${Math.round(values[0] ?? 0)}`);
+  const xpView: Animated = animated(label('cs-xp', '', head), (values: readonly number[]): string => (sheet.atMaxLevel ? '최대 레벨' : `경험치 ${Math.round(values[0] ?? 0)} / ${Math.round(values[1] ?? 0)}`));
   const track: HTMLDivElement = el('div', 'cs-track', element);
   const fill: HTMLDivElement = el('div', 'cs-fill', track);
   views.push(levelView, xpView);

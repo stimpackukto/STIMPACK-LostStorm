@@ -23,14 +23,14 @@ void test('a new aura shows its name, icon, whole seconds left and a fuse that f
   const state: AuraSignState = createAuraSignState();
   const first: AuraChipReading = only(readAuraSign(state, [held(29.98)], DT));
   assert.equal(first.up, true);
-  assert.equal(first.name, 'Static Field');
+  assert.equal(first.name, '정전기장');
   assert.equal(first.icon, 'static_field');
-  assert.equal(first.seconds, '30s');
+  assert.equal(first.seconds, '30초');
   assert.ok(Math.abs(first.fuse - 29.98 / 30) < 0.001, `${first.fuse}`);
   let reading: AuraChipReading = first;
   for (let frame: number = 0; frame < 90; frame += 1) reading = readAuraSign(state, [held(29.98 - frame * DT)], DT)[0] ?? reading;
   assert.ok(Math.abs(reading.fuse - 28.48 / 30) < 0.02, `${reading.fuse}`);
-  assert.equal(reading.seconds, '29s');
+  assert.equal(reading.seconds, '29초');
 });
 
 void test('an aura that ends keeps its sign while it eases out, then drops it', (): void => {
@@ -38,7 +38,7 @@ void test('an aura that ends keeps its sign while it eases out, then drops it', 
   for (let frame: number = 0; frame < 90; frame += 1) readAuraSign(state, [held(5)], DT);
   const fading: AuraChipReading = only(readAuraSign(state, [], DT));
   assert.equal(fading.up, false);
-  assert.equal(fading.seconds, '5s');
+  assert.equal(fading.seconds, '5초');
   let left: readonly AuraChipReading[] = [fading];
   let frames: number = 1;
   for (; frames < 120 && left.length > 0; frames += 1) left = readAuraSign(state, [], DT);

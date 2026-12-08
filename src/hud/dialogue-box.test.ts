@@ -3,10 +3,10 @@ import test from 'node:test';
 import { autoAdvanceDelayMs, dialogueHint, skipsVoice } from './dialogue-box.ts';
 
 void test('the dialogue hint says click on a desk and tap on a phone', (): void => {
-  assert.equal(dialogueHint(false, false), 'Click to continue');
-  assert.equal(dialogueHint(true, false), 'Click to close');
-  assert.equal(dialogueHint(false, true), 'Tap to continue');
-  assert.equal(dialogueHint(true, true), 'Tap to close');
+  assert.equal(dialogueHint(false, false), '클릭: 계속');
+  assert.equal(dialogueHint(true, false), '클릭: 닫기');
+  assert.equal(dialogueHint(false, true), '터치: 계속');
+  assert.equal(dialogueHint(true, true), '터치: 닫기');
 });
 
 void test('closing a talk on purpose fades the line, and a talk broken off by walking, a hit or a new zone lets the line finish', (): void => {

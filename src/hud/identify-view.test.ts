@@ -46,8 +46,8 @@ void test('the view lists each hidden item with its price, its shortfall and the
   assert.equal(view.total, priceOne + priceTwo);
   assert.equal(view.allShort, priceTwo);
   assert.equal(view.gold, priceOne);
-  assert.match(must(view.rows[0], 'row').kind, /^Rare /);
-  assert.equal(IDENTIFY_TEXT.short(view.allShort), `${priceTwo} gold short`);
+  assert.match(must(view.rows[0], 'row').kind, /^희귀 /);
+  assert.equal(IDENTIFY_TEXT.short(view.allShort), `${priceTwo} 골드 부족`);
 });
 
 void test('with nothing hidden the view is empty and costs nothing', (): void => {

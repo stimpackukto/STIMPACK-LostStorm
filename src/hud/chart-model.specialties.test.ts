@@ -33,6 +33,6 @@ void test('common places wear the common tint and are found by the word common o
   assert.ok(common !== undefined);
   assert.equal(placeTint(content, common), content.chart.common.tint);
   assert.equal(placeTint(content, place('maelstrom_1')), pathTint(content, 'blade'));
-  assert.equal(chartMatches(content, 'common')?.has(common.id), true);
-  assert.equal(chartMatches(content, 'maelstrom')?.has('maelstrom_1'), true);
+  assert.equal(chartMatches(content, '공통')?.has(common.id), true);
+  assert.equal(chartMatches(content, '대소용돌이')?.has('maelstrom_1'), true);
 });

@@ -33,7 +33,7 @@ function causeText(world: World): string {
 function costText(world: World): string {
   const death = world.player.death;
   if (death === null || death.xpLost <= 0) return '';
-  return `${death.xpLost.toLocaleString('en-US')} experience lost`;
+  return `경험치 ${death.xpLost.toLocaleString('en-US')} 손실`;
 }
 
 export function createDeathPanel(parent: HTMLElement, api: HudApi): WorldStatus {

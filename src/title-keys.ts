@@ -21,11 +21,11 @@ export const TITLE_KEYS = {
   movesJoiner: ' ',
   zoom: { keys: '마우스 휠', does: '확대·축소' },
   panelsPerRow: 3,
-  or: ' or ',
+  or: ' 또는 ',
   joiner: ' · ',
   listClass: 'title-keys-desk',
   reboundClass: 'rebound',
-  mouse: { [BINDING.leftMouse]: 'left mouse', [BINDING.rightMouse]: 'right mouse', mouse_middle: 'middle mouse' } as Readonly<Record<string, string>>,
+  mouse: { [BINDING.leftMouse]: '마우스 왼쪽 버튼', [BINDING.rightMouse]: '마우스 오른쪽 버튼', mouse_middle: '마우스 휠 버튼' } as Readonly<Record<string, string>>,
 } as const;
 
 export function skillSlots(content: Content): readonly SlotDefault[] {

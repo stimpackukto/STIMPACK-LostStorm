@@ -20,7 +20,7 @@ export function wireTreeSearch(search: HTMLInputElement, viewport: HTMLElement, 
   search.addEventListener('keydown', (event: KeyboardEvent): void => {
     if (event.code === 'Escape') return;
     event.stopPropagation();
-    if (event.code !== 'Enter') return;
+    if (event.isComposing || event.code !== 'Enter') return;
     const found: readonly SearchPlace[] = places.filter((place: SearchPlace): boolean => place.button.classList.contains('match'));
     const next: SearchPlace | undefined = found[findIndex % Math.max(1, found.length)];
     if (next === undefined) return;

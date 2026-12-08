@@ -39,7 +39,7 @@ export function createAuraSignState(): AuraSignState {
 }
 
 function secondsLeft(timeLeft: number): string {
-  return `${Math.max(0, Math.ceil(timeLeft))}s`;
+  return `${Math.max(0, Math.ceil(timeLeft))}초`;
 }
 
 function fuseOf(reading: AuraReading): number {

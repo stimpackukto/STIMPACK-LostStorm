@@ -23,25 +23,25 @@ function rowFor(rows: readonly TitleKeyRow[], does: string): TitleKeyRow | undef
 
 void test('without a server the list has no Ladder key, and it lists the minimap, the pause menu and the frame rate from the binding table', (): void => {
   const rows: readonly TitleKeyRow[] = titleKeyRows(defaultKeys(content, false), names);
-  assert.equal(rowFor(rows, 'Ladder'), undefined);
-  assert.equal(rowFor(rows, 'Minimap')?.keys.includes('Tab'), true);
-  assert.deepEqual(rowFor(rows, 'Menu'), { keys: 'Esc · F3 · Alt', does: 'Menu · Frame rate · Show item names' });
+  assert.equal(rowFor(rows, '순위표'), undefined);
+  assert.equal(rowFor(rows, '미니맵')?.keys.includes('Tab'), true);
+  assert.deepEqual(rowFor(rows, '메뉴'), { keys: 'Esc · F3 · Alt', does: '메뉴 · 프레임률 · 아이템 이름 표시' });
   assert.deepEqual(rows[0], TITLE_KEYS.primary);
   assert.deepEqual(rows.at(-1), TITLE_KEYS.zoom);
 });
 
 void test('with a server the Ladder key joins the panel row', (): void => {
-  const panels: TitleKeyRow | undefined = rowFor(titleKeyRows(defaultKeys(content, true), names), 'Ladder');
+  const panels: TitleKeyRow | undefined = rowFor(titleKeyRows(defaultKeys(content, true), names), '순위표');
   assert.ok(panels !== undefined);
   assert.equal(panels.keys, 'M · Tab · L');
-  assert.equal(panels.does, 'World map · Minimap · Ladder');
+  assert.equal(panels.does, '월드 지도 · 미니맵 · 순위표');
 });
 
 void test('a skill bound to a key and the right mouse reads as one row, and flasks carry their own names', (): void => {
   const rows: readonly TitleKeyRow[] = titleKeyRows(defaultKeys(content, false), fullNames);
-  const bolt: TitleKeyRow | undefined = rows.find((row: TitleKeyRow): boolean => row.keys.includes('right mouse'));
+  const bolt: TitleKeyRow | undefined = rows.find((row: TitleKeyRow): boolean => row.keys.includes('마우스 오른쪽 버튼'));
   assert.ok(bolt !== undefined);
-  assert.match(bolt.keys, / or right mouse$/);
+  assert.match(bolt.keys, / 또는 마우스 오른쪽 버튼$/);
   const flasks: TitleKeyRow | undefined = rowFor(rows, flaskNames[0] ?? '');
   assert.equal(flasks?.does, flaskNames.join(TITLE_KEYS.joiner));
 });
@@ -49,7 +49,7 @@ void test('a skill bound to a key and the right mouse reads as one row, and flas
 void test('a rebound key shows on the title as the player bound it', (): void => {
   const table = actionTable(skillSlots(content), shippedKeys(content, false));
   const rows: readonly TitleKeyRow[] = titleKeyRows(resolveKeys(table, { inventory: ['KeyB'] }), names);
-  assert.match(rowFor(rows, 'Inventory')?.keys ?? '', /^B · /);
+  assert.match(rowFor(rows, '인벤토리')?.keys ?? '', /^B · /);
 });
 
 void test('the rows become escaped definition-list markup', (): void => {
@@ -63,7 +63,7 @@ void test('a fresh hero lists only the skills on its bar, and empty slots get no
   assert.ok(unlearned.length > 0);
   for (const name of unlearned) assert.equal(rowFor(rows, name), undefined, name);
   for (const name of learnedRows) assert.ok(rowFor(rows, name) !== undefined, name);
-  assert.equal(rows.some((row: TitleKeyRow): boolean => row.does.includes('Skill slot')), false);
+  assert.equal(rows.some((row: TitleKeyRow): boolean => row.does.includes('스킬 슬롯')), false);
 });
 
 void test('a hero whose bar is full sees every slot by its skill name', (): void => {
@@ -82,6 +82,6 @@ void test('a skill placed off its home slot is named in the slot it sits in', ()
 void test('with the keys moving the hero the list leads with the move keys, the left mouse attacks and picks up, and Shift still attacks in place', (): void => {
   const table = actionTable(skillSlots(content), shippedKeys(content, false), 'keys');
   const rows: readonly TitleKeyRow[] = titleKeyRows(resolveKeys(table, { moveUp: ['ArrowUp'] }), fullNames);
-  assert.deepEqual(rows.slice(0, 3), [{ keys: 'Up A S D', does: 'Move' }, TITLE_KEYS.primaryByKeys, TITLE_KEYS.inPlace]);
+  assert.deepEqual(rows.slice(0, 3), [{ keys: '↑ A S D', does: '이동' }, TITLE_KEYS.primaryByKeys, TITLE_KEYS.inPlace]);
   assert.equal(rows.some((row: TitleKeyRow): boolean => /(^| )W( |$)/.test(row.keys)), false);
 });

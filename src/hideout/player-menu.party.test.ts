@@ -35,8 +35,8 @@ void test('Invite to party sends an invite only when the player may invite them'
 });
 
 void test('the party entry says why it is closed, and a member reads as In your party', (): void => {
-  assert.equal(partyEntry({ ...FACTS, party: 'member' }).label, 'In your party');
-  assert.equal(partyEntry({ ...FACTS, party: 'not_leader' }).detail, 'Only the leader invites');
-  assert.equal(partyEntry({ ...FACTS, party: 'full' }).detail, 'Your party is full');
+  assert.equal(partyEntry({ ...FACTS, party: 'member' }).label, '같은 파티');
+  assert.equal(partyEntry({ ...FACTS, party: 'not_leader' }).detail, '파티장만 초대 가능');
+  assert.equal(partyEntry({ ...FACTS, party: 'full' }).detail, '파티 인원이 가득 찼습니다.');
   assert.equal(partyEntry({ ...FACTS, party: 'unsupported' }).soon, true);
 });

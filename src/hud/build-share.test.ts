@@ -63,8 +63,8 @@ void test('buildShareUrl and captureSharedBuild persist a shared build and summa
   const summary: BuildSummary = summarizeBuild(content, captured);
   assert.ok(summary.title.includes('Ash'));
   assert.equal(summary.points, sampleNodes.length);
-  assert.ok(summary.skills.includes('Fire Burst'));
-  assert.ok(summary.skills.includes('Bellows'));
+  assert.ok(summary.skills.includes('화염 폭발'));
+  assert.ok(summary.skills.includes('풀무'));
 
   assert.equal(captureSharedBuild('?build=v1.invalid', content, store), null);
   assert.equal(readStoredBuild(content, store), null);

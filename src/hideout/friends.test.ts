@@ -50,7 +50,7 @@ void test('requests come first, then friends in the Hideout, then the rest, then
 
 void test('the header says who is here and how many are asking', (): void => {
   assert.equal(friendsSummary(LIST), '1 here · 1 request');
-  assert.equal(friendsSummary({ friends: [], incoming: ['A', 'B'], outgoing: [] }), '2 requests');
+  assert.equal(friendsSummary({ friends: [], incoming: ['A', 'B'], outgoing: [] }), '친구 요청 2개');
   assert.equal(friendsSummary({ friends: [{ name: 'A', here: false }], incoming: [], outgoing: [] }), '');
   assert.equal(friendsSummary(null), '');
 });

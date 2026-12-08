@@ -10,10 +10,10 @@ const content: Content = loadContent();
 void test('a search finds places by name, effect, path or the skill a place changes, and a short query finds nothing to dim', (): void => {
   assert.equal(chartMatches(content, ''), null);
   assert.equal(chartMatches(content, 'a'), null);
-  assert.equal(chartMatches(content, 'Forked')?.has('forked_bolt'), true);
-  assert.equal(chartMatches(content, 'storm bolt')?.has('storm_lance'), true);
-  assert.equal(chartMatches(content, 'the turning tide')?.has('heavy_hands'), true);
-  const life: ReadonlySet<string> | null = chartMatches(content, 'maximum life');
+  assert.equal(chartMatches(content, '갈래 화살')?.has('forked_bolt'), true);
+  assert.equal(chartMatches(content, '폭풍 화살')?.has('storm_lance'), true);
+  assert.equal(chartMatches(content, '회전하는 조수')?.has('heavy_hands'), true);
+  const life: ReadonlySet<string> | null = chartMatches(content, '최대 생명력');
   assert.ok(life !== null && life.has('tempered_body') && !life.has('forked_bolt'));
   assert.equal(chartMatches(content, 'zzzz')?.size, 0);
 });

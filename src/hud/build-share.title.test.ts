@@ -13,9 +13,9 @@ void test('sharedBuildLine names the build from its summary and says where to fo
   const build: SharedBuild | null = decodeBuild(content, FIREWALKER_LINK);
   assert.ok(build !== null);
   const title: string = summarizeBuild(content, build).title;
-  assert.ok(title.startsWith('Firewalker · Level 20 '));
-  assert.equal(sharedBuildLine(content, build, false), `Shared build: ${title}. Open the Skill Tree (T) in game to follow it`);
-  assert.equal(sharedBuildLine(content, build, true), `Shared build: ${title}. Open Skills in game to follow it`);
+  assert.ok(title.startsWith('Firewalker · 레벨 20 '));
+  assert.equal(sharedBuildLine(content, build, false), `공유 빌드: ${title}. 게임에서 스킬 트리(T)를 열어 따라 하세요.`);
+  assert.equal(sharedBuildLine(content, build, true), `공유 빌드: ${title}. 게임에서 스킬 화면을 열어 따라 하세요.`);
 });
 
 void test('sharedBuildLine says nothing for a build with no tree nodes to follow', (): void => {

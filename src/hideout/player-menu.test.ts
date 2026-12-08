@@ -58,11 +58,11 @@ void test('the friend entry follows the friendship: add, sent, accept, friends',
   assert.equal(friendStanding(LIST, 'Dun Moss'), 'none');
   assert.equal(friendStanding(null, 'Dun Moss'), 'unknown');
   assert.deepEqual(act(FACTS, 'friend'), { type: 'befriend' });
-  assert.equal(entry({ ...FACTS, friend: 'requested' }, 'friend').label, 'Request sent');
+  assert.equal(entry({ ...FACTS, friend: 'requested' }, 'friend').label, '요청 보냄');
   assert.equal(act({ ...FACTS, friend: 'requested' }, 'friend'), null);
-  assert.equal(entry({ ...FACTS, friend: 'incoming' }, 'friend').label, 'Accept request');
+  assert.equal(entry({ ...FACTS, friend: 'incoming' }, 'friend').label, '요청 수락');
   assert.deepEqual(act({ ...FACTS, friend: 'incoming' }, 'friend'), { type: 'accept' });
-  assert.equal(entry({ ...FACTS, friend: 'friends' }, 'friend').label, 'Friends');
+  assert.equal(entry({ ...FACTS, friend: 'friends' }, 'friend').label, '친구');
   assert.equal(act({ ...FACTS, friend: 'friends' }, 'friend'), null);
   assert.equal(entry({ ...FACTS, friend: 'unknown' }, 'friend').enabled, false);
   assert.equal(entry({ ...FACTS, friendsAvailable: false }, 'friend').enabled, false);
@@ -70,13 +70,13 @@ void test('the friend entry follows the friendship: add, sent, accept, friends',
 });
 
 void test('Mute and Block say in a few words what each does, and toggle', (): void => {
-  assert.equal(entry(FACTS, 'mute').detail, 'Hide their chat');
-  assert.equal(entry(FACTS, 'block').detail, 'Hide them and refuse their requests');
+  assert.equal(entry(FACTS, 'mute').detail, '상대방 채팅 숨기기');
+  assert.equal(entry(FACTS, 'block').detail, '상대방을 숨기고 요청 거절');
   assert.deepEqual(act(FACTS, 'mute'), { type: 'mute' });
-  assert.equal(entry({ ...FACTS, muted: true }, 'mute').label, 'Unmute');
+  assert.equal(entry({ ...FACTS, muted: true }, 'mute').label, '채팅 숨김 해제');
   assert.deepEqual(act({ ...FACTS, muted: true }, 'mute'), { type: 'unmute' });
   assert.deepEqual(act(FACTS, 'block'), { type: 'ask_block' });
-  assert.equal(entry({ ...FACTS, blocked: true }, 'block').label, 'Unblock');
+  assert.equal(entry({ ...FACTS, blocked: true }, 'block').label, '차단 해제');
   assert.deepEqual(act({ ...FACTS, blocked: true }, 'block'), { type: 'unblock' });
   assert.equal(entry({ ...FACTS, blocksAvailable: false }, 'block').enabled, false);
 });
@@ -84,16 +84,16 @@ void test('Mute and Block say in a few words what each does, and toggle', (): vo
 void test('a blocked player cannot be befriended, messaged or traded with from the menu', (): void => {
   const blocked: MenuFacts = { ...FACTS, blocked: true, canMessage: true, trade: 'ready' };
   assert.equal(act(blocked, 'friend'), null);
-  assert.equal(entry(blocked, 'friend').detail, 'Unblock them first');
+  assert.equal(entry(blocked, 'friend').detail, '먼저 차단을 해제하세요.');
   assert.equal(act(blocked, 'message'), null);
   assert.equal(act(blocked, 'trade'), null);
-  assert.equal(entry(blocked, 'trade').detail, 'Unblock them first');
+  assert.equal(entry(blocked, 'trade').detail, '먼저 차단을 해제하세요.');
 });
 
 void test('Report asks for a reason, and once sent says Reported and cannot be sent again', (): void => {
   assert.deepEqual(act(FACTS, 'report'), { type: 'ask_report' });
   const done: MenuFacts = { ...FACTS, reported: true };
-  assert.equal(entry(done, 'report').label, 'Reported');
+  assert.equal(entry(done, 'report').label, '신고 완료');
   assert.equal(act(done, 'report'), null);
   assert.equal(act({ ...FACTS, reportAvailable: false }, 'report'), null);
 });
@@ -160,6 +160,6 @@ void test('when Trade cannot be asked the entry says why and does nothing', (): 
     const facts: MenuFacts = { ...FACTS, trade: standing };
     assert.deepEqual([entry(facts, 'trade').detail, entry(facts, 'trade').soon, act(facts, 'trade')], [detail, false, null]);
   }
-  assert.equal(entry({ ...FACTS, trade: 'ready' }, 'trade').detail, 'Offer items and gold');
+  assert.equal(entry({ ...FACTS, trade: 'ready' }, 'trade').detail, '아이템 및 골드 거래');
   assert.equal(act({ ...FACTS, trade: 'ready', busy: new Set<EntryId>(['trade']) }, 'trade'), null);
 });

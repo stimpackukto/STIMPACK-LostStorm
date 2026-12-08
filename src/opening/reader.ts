@@ -9,7 +9,7 @@ export const READER = {
   hintDelayMs: 2800,
   leaveMs: 520,
   nameSlot: '{name}',
-  hint: 'close',
+  hint: '닫기',
   hintKey: 'Enter',
 } as const;
 

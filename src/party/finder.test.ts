@@ -36,8 +36,8 @@ void test('the list is asked for only while the box is open, at once and then on
 });
 
 void test('a listing reads as its level and zone, its size out of four, and the summary counts the open parties', (): void => {
-  assert.equal(placeText(ASH, names), 'Level 7 · Ashen Caves');
-  assert.equal(placeText({ ...ASH, zone: 'unknown' }, names), 'Level 7');
+  assert.equal(placeText(ASH, names), '레벨 7 · Ashen Caves');
+  assert.equal(placeText({ ...ASH, zone: 'unknown' }, names), '레벨 7');
   assert.equal(placeText({ ...ASH, level: null, zone: null }, names), '');
   assert.equal(sizeText(ASH), '2/4');
   assert.equal(summaryText([]), '');

@@ -6,7 +6,7 @@ import { canCreate, createRefusalText, deleteWording, EMPTY_KEY, removeRefusalTe
 import type { CardView, HeroNames, LiveCharacter, StripFacts } from './character-strip-model.ts';
 import { NAME_MESSAGES } from './lobby-model.ts';
 
-const HEROES: HeroNames = { name: (id: string): string | null => (id === 'woman' ? 'Woman' : id === 'man' ? 'Man' : null) };
+const HEROES: HeroNames = { name: (id: string): string | null => (id === 'woman' ? '여성' : id === 'man' ? '남성' : null) };
 
 function slot(key: string, name: string | null, level: number | null, hero: string | null, id: string | null = null): Slot {
   return { key, id, legacy: false, name, hero, level };
@@ -22,8 +22,8 @@ void test('each character shows its name, level and hero, the one in play is lit
   const roster: Roster = { active: 'b', account: null, slots: [{ ...firstSlot(), name: 'Grey Heron', level: 4, hero: 'man' }, slot('b', 'Bright Reed', null, 'woman')] };
   const cards: readonly CardView[] = stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'woman' } }));
   assert.deepEqual(cards, [
-    { kind: 'character', key: 'first', name: 'Grey Heron', detail: 'Level 4 · Man', active: false, note: null },
-    { kind: 'character', key: 'b', name: 'Bright Reed', detail: 'Not yet woken · Woman', active: true, note: null },
+    { kind: 'character', key: 'first', name: 'Grey Heron', detail: '레벨 4 · 남성', active: false, note: null },
+    { kind: 'character', key: 'b', name: 'Bright Reed', detail: '아직 깨어나지 않음 · 여성', active: true, note: null },
     { kind: 'empty', key: EMPTY_KEY, name: STRIP_TEXT.newCharacter, detail: STRIP_TEXT.newDetail, open: true, note: null },
   ]);
 });
@@ -46,10 +46,10 @@ void test('a new character waits until the first one is on the server, and says 
 void test('the character in play shows the hero picked in the lobby at once, even when the stored entry and the server still say another', (): void => {
   const roster: Roster = { active: 'b', account: 'acc', slots: [{ ...firstSlot(), name: 'Grey Heron', level: 4, hero: 'man' }, slot('b', 'Lotte Sleepless', 1, 'man', 'srv-b')] };
   assert.equal(stripCards(facts(roster))[1]?.detail, STRIP_TEXT.fresh);
-  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'woman' } }))[1]?.detail, 'Not yet woken · Woman');
-  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'man' } }))[1]?.detail, 'Not yet woken · Man');
-  assert.equal(stripCards(facts(roster, { live: { name: null, hero: 'woman', level: 3 } }))[1]?.detail, 'Level 3 · Woman');
-  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'woman' } }))[0]?.detail, 'Level 4 · Man');
+  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'woman' } }))[1]?.detail, '아직 깨어나지 않음 · 여성');
+  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'man' } }))[1]?.detail, '아직 깨어나지 않음 · 남성');
+  assert.equal(stripCards(facts(roster, { live: { name: null, hero: 'woman', level: 3 } }))[1]?.detail, '레벨 3 · 여성');
+  assert.equal(stripCards(facts(roster, { live: { ...UNWOKEN, hero: 'woman' } }))[0]?.detail, '레벨 4 · 남성');
 });
 
 void test('a character made on the device when the account had no room says it is not on the account', (): void => {
@@ -61,7 +61,7 @@ void test('a character made on the device when the account had no room says it i
 void test('refusals read as the same words the name step uses, and deleting the only character reads as starting over', (): void => {
   assert.equal(createRefusalText('name_taken'), NAME_MESSAGES.name_taken);
   assert.equal(createRefusalText('character_limit'), STRIP_TEXT.full);
-  assert.deepEqual(deleteWording('Grey Heron', true), { ask: 'Start over? Grey Heron and everything they carry is gone for good.', yes: STRIP_TEXT.startOverYes });
+  assert.deepEqual(deleteWording('Grey Heron', true), { ask: '다시 시작하시겠습니까? Grey Heron 캐릭터와 소지품이 영구 삭제됩니다.', yes: STRIP_TEXT.startOverYes });
   assert.equal(deleteWording('Grey Heron', false).yes, STRIP_TEXT.deleteYes);
   assert.equal(removeRefusalText('removed', 'Grey Heron'), null);
   assert.equal(removeRefusalText('listed', 'Grey Heron'), `Grey Heron ${STRIP_TEXT.listed}`);

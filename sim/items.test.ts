@@ -130,11 +130,11 @@ void test('item level grows what a base gives', (): void => {
 
 void test('the item name takes one word from its first line in the fixed order', (): void => {
   const plain: ItemInstance = { uid: 1, base: 'rusted_blade', rarity: 'common', level: 1, affixes: [], ledger: null };
-  assert.equal(itemName(content, plain), 'Rusted Blade');
+  assert.equal(itemName(content, plain), '녹슨 검');
   const one: ItemInstance = { ...plain, rarity: 'magic', affixes: [{ affix: 'brimming', value: 9 }] };
-  assert.equal(itemName(content, one), 'Brimming Rusted Blade');
+  assert.equal(itemName(content, one), '충만한 녹슨 검');
   const two: ItemInstance = { ...plain, rarity: 'magic', affixes: [{ affix: 'brimming', value: 9 }, { affix: 'quick', value: 0.06 }] };
-  assert.equal(itemName(content, two), 'Quick Rusted Blade');
+  assert.equal(itemName(content, two), '재빠른 녹슨 검');
   assert.equal(itemName(content, { ...plain, base: 'gone' }), 'gone');
 });
 
@@ -143,7 +143,7 @@ void test('item lines put the damage range first, then every stat in the fixed o
   const lines: ItemLine[] = itemLines(content, item);
   assert.deepEqual(
     lines.map((line: ItemLine): string => line.text),
-    ['5–9 Damage', '+10% Attack Speed', '+3% Critical Strike Chance', '+7% Damage', '+3% Critical Strike Chance', '+8 Maximum Mana'],
+    ['5–9 피해량', '+10% 공격 속도', '+3% 치명타 확률', '+7% 피해량', '+3% 치명타 확률', '+8 최대 마나'],
   );
   assert.deepEqual(
     lines.map((line: ItemLine): string => line.source),
@@ -301,7 +301,7 @@ void test('a Legendary roll with no powered base in reach comes out as the top p
 
 void test('a Legendary keeps its own name whatever lines it rolled', (): void => {
   const mill: ItemInstance = { uid: 1, base: 'the_millwheel', rarity: 'stormtouched', level: 9, affixes: [{ affix: 'honed', value: 0.2 }], ledger: null };
-  assert.equal(itemName(content, mill), 'The Millwheel');
+  assert.equal(itemName(content, mill), '물레바퀴');
 });
 
 function zoneRolls(seed: number, level: number, zone: string | null, count: number = ROLLS): ItemInstance[] {

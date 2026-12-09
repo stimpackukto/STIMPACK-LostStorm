@@ -60,7 +60,7 @@ void test('the owner case: looking ahead through the Act I route the rare token 
     assert.match(verdictNote(verdict) ?? '', /^Storm and frost hit hardest in the Inner Hall: \+\d+% toughness there$/);
   }
   const threat: Threat = threatNear(content, ['under_hall_2'], hideout, 14);
-  assert.deepEqual(verdictParts(verdictOf(blade(14, quickToken), threat, groundedToken)), ['−4% toughness', '−5% damage']);
+  assert.deepEqual(verdictParts(verdictOf(blade(14, quickToken), threat, groundedToken)), ['생존력 −4%', '피해량 −5%']);
   const court: Threat = mixThreat(must(threat.zones.find((entry: ThreatZone): boolean => entry.id === 'ledger_court'), 'court').mix);
   const atBoss: Verdict = verdictOf(blade(14, quickToken), court, groundedToken);
   assert.ok(atBoss.toughness > VERDICT.clear);
@@ -75,8 +75,8 @@ void test('toughness down against what is near and up against what is ahead is a
   const verdict: Verdict = compareBuilds(content, before, withStats(before, [{ stat: 'maxLife', op: 'add', value: -life * 0.05 }, { stat: 'stormResist', op: 'add', value: 0.3 }], subject), threat);
   assert.equal(verdict.kind, 'trade');
   assert.ok(verdict.here < 0 && (verdict.ahead ?? 0) > 0);
-  assert.deepEqual(verdictParts(verdict), [`toughness +${Math.round((verdict.ahead ?? 0) * 100)}% ahead, −${Math.round(-verdict.here * 100)}% here`]);
-  assert.equal(verdictNote(verdict), `Storm hits hardest in the hall: +${Math.round((verdict.ahead ?? 0) * 100)}% toughness there`);
+  assert.deepEqual(verdictParts(verdict), [`생존력: 다음 지역 +${Math.round((verdict.ahead ?? 0) * 100)}%, 현재 지역 −${Math.round(-verdict.here * 100)}%`]);
+  assert.equal(verdictNote(verdict), `hall에서는 폭풍 피해가 가장 위협적입니다: 해당 지역 생존력 +${Math.round((verdict.ahead ?? 0) * 100)}%`);
   const lost: Verdict = compareBuilds(content, before, withStats(before, [{ stat: 'maxLife', op: 'add', value: -life * 0.3 }, { stat: 'stormResist', op: 'add', value: 0.05 }], subject), threat);
   assert.equal(lost.kind, 'worse');
 });
@@ -88,7 +88,7 @@ void test('a resistance to an element nothing here or ahead deals is worth nothi
   assert.deepEqual(verdict.absent, ['frost']);
   assert.equal(verdict.toughness, 0);
   assert.equal(verdict.kind, 'same');
-  assert.equal(verdictNote(verdict), 'No frost here or ahead');
+  assert.equal(verdictNote(verdict), '현재 및 다음 지역에 냉기 피해 없음');
 });
 
 void test('storm resistance counts fully up to the cap and nothing past it', (): void => {
@@ -99,22 +99,22 @@ void test('storm resistance counts fully up to the cap and nothing past it', ():
   assert.ok(Math.abs(near.toughness - (1 - (cap - 0.05)) / (1 - cap) + 1) < 1e-9);
   assert.equal(near.kind, 'better');
   assert.deepEqual(near.against, ['storm']);
-  assert.equal(verdictParts(near)[0], `+${Math.round(near.toughness * 100)}% toughness against storm`);
+  assert.equal(verdictParts(near)[0], `생존력 +${Math.round(near.toughness * 100)}% (폭풍 피해 대비)`);
   const past: Verdict = compareBuilds(content, withStats(before, [{ stat: 'stormResist', op: 'add', value: cap }], subject), withStats(before, [{ stat: 'stormResist', op: 'add', value: cap + 0.2 }], subject), storm);
   assert.equal(past.toughness, 0);
   assert.equal(past.kind, 'same');
   assert.deepEqual(past.capped, ['storm']);
-  assert.equal(verdictNote(past), 'Storm resistance already capped');
+  assert.equal(verdictNote(past), '폭풍 저항이 이미 상한에 도달했습니다');
 });
 
 void test('resistance to an element nobody nearby deals is worth nothing and the note says so', (): void => {
   const verdict: Verdict = verdictOf(blade(14, null), physical, item('tidestone_charm', 'magic', [{ affix: 'hearthwarm', value: 0.1 }]));
   assert.deepEqual(verdict.absent, ['frost']);
   assert.equal(verdict.damage, 0);
-  assert.equal(verdictNote(verdict), 'No frost nearby');
+  assert.equal(verdictNote(verdict), '주변 지역에 냉기 피해 없음');
   const frostless: Verdict = verdictOf(blade(14, null), physical, item('gilded_token', 'magic', [{ affix: 'hearthwarm', value: 0.1 }]));
   assert.ok(frostless.toughness > 0);
-  assert.ok(verdictParts(frostless).every((part: string): boolean => !part.includes('frost')));
+  assert.ok(verdictParts(frostless).every((part: string): boolean => !part.includes('냉기')));
 });
 
 void test('mana regeneration is worth nothing to a build that never runs dry and damage to one that does', (): void => {
@@ -135,11 +135,11 @@ void test('a pure damage upgrade and a pure life upgrade are better and name onl
   const sharper: Verdict = verdictOf(subject, physical, item('stormsteel_sword', 'rare', [{ affix: 'honed', value: 0.2 }]));
   assert.equal(sharper.kind, 'better');
   assert.equal(sharper.toughness, 0);
-  assert.deepEqual(verdictParts(sharper), [`+${Math.round(sharper.damage * 100)}% damage`]);
+  assert.deepEqual(verdictParts(sharper), [`피해량 +${Math.round(sharper.damage * 100)}%`]);
   const hale: Verdict = verdictOf(subject, physical, item('saltworn_shirt', 'magic', [{ affix: 'hale', value: 40 }]));
   assert.equal(hale.kind, 'better');
   assert.equal(hale.damage, 0);
-  assert.deepEqual(verdictParts(hale), [`+${Math.round(hale.toughness * 100)}% toughness`]);
+  assert.deepEqual(verdictParts(hale), [`생존력 +${Math.round(hale.toughness * 100)}%`]);
 });
 
 void test('an item for an empty slot is judged against wearing nothing there, and an unknown base has no verdict', (): void => {
@@ -156,7 +156,7 @@ void test('one side clearly up and the other clearly down with power about level
   const trade: Verdict = compareBuilds(content, before, withStats(before, [{ stat: 'maxLife', op: 'add', value: life * 0.08 }, { stat: 'damagePercent', op: 'add', value: -0.06 }], subject), physical);
   assert.equal(trade.kind, 'trade');
   assert.ok(trade.toughness > 0 && trade.damage < 0);
-  assert.match(verdictParts(trade)[0] ?? '', /toughness$/);
+  assert.match(verdictParts(trade)[0] ?? '', /^생존력 /);
   const lopsided: Verdict = compareBuilds(content, before, withStats(before, [{ stat: 'maxLife', op: 'add', value: life * 0.03 }, { stat: 'damagePercent', op: 'add', value: -0.3 }], subject), physical);
   assert.equal(lopsided.kind, 'worse');
 });

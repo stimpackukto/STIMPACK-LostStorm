@@ -53,7 +53,7 @@ void test('the owner case: the Gyre-Stitched Breeches over the Sturdy Mailed Cha
   assert.deepEqual(verdict.gained, { name: '물레바퀴', count: 2, of: 3 });
   assert.equal(verdict.lost, null);
   assert.deepEqual(verdictParts(verdict), ['이동 속도 +4%', '생존력 −13%', '물레바퀴 효과, 2/3개 장착']);
-  assert.equal(verdictNote(verdict), 'Storm and frost hit hardest in the Inner Hall: −11% toughness there');
+  assert.equal(verdictNote(verdict), '내부 전당에서는 폭풍, 냉기 피해가 가장 위협적입니다: 해당 지역 생존력 −11%');
 });
 
 void test('the owner case standing in the Inner Hall: the resistances count against its own mix and the verdict is still a trade', (): void => {

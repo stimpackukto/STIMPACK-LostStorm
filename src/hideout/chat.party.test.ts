@@ -51,8 +51,8 @@ void test('after /p with no text, plain lines go to the party until the party is
   const aimed: ChatStep = typed(IN_PARTY, '/p');
   assert.deepEqual(aimed.state.target, PARTY);
   assert.equal(aimed.keepOpen, true);
-  assert.equal(readers(aimed.state), 'Only your party reads this.');
-  assert.equal(destination(aimed.state.target), 'To Party');
+  assert.equal(readers(aimed.state), '파티원에게만 표시됩니다.');
+  assert.equal(destination(aimed.state.target), '파티 채팅');
   assert.deepEqual(typed(aimed.state, 'hello').action, { kind: 'party_say', text: 'hello' });
   const left: ChatState = receive(aimed.state, { type: 'party', frame: { type: 'party_state', members: [], open: false } });
   assert.equal(left.party, false);
@@ -67,5 +67,5 @@ void test('invite, kick, lead and leave become party actions', (): void => {
   assert.deepEqual(typed(IN_PARTY, '/leave').action, { kind: 'party_leave' });
   assert.deepEqual(typed(EVERYONE, '/leave').action, { kind: 'none' });
   const named = typed(EVERYONE, '/invite').state.entries.at(-1);
-  assert.ok(named !== undefined && named.kind === 'note' && named.text === 'Name a player: /invite name');
+  assert.ok(named !== undefined && named.kind === 'note' && named.text === '플레이어 이름을 입력하세요: /invite 이름');
 });

@@ -21,8 +21,8 @@ void test('a weapon leads with its damage range and the change in average hit, t
   const blade: ItemInstance = item('rusted_blade', 'magic', [{ affix: 'keen', value: 0.02 }]);
   const reading: ItemReading = readItem(content, sword, blade);
   assert.deepEqual(reading.headline, { kind: 'damage', min: 5, max: 9, delta: 2.5 });
-  assert.deepEqual(texts(reading.rows), ['+7% Damage (+7%)', '+10% Attack Speed (+10%)', '+6% Critical Strike Chance (+4%)', '+8 Maximum Mana (+8)']);
-  assert.deepEqual(texts(reading.lost), ['Movement Speed (−3%)']);
+  assert.deepEqual(texts(reading.rows), ['+7% 피해량 (+7%)', '+10% 공격 속도 (+10%)', '+6% 치명타 확률 (+4%)', '+8 최대 마나 (+8)']);
+  assert.deepEqual(texts(reading.lost), ['이동 속도 (−3%)']);
 });
 
 void test('armour leads an armour piece, a charm leads with its first line, and with nothing equipped no change is shown', (): void => {

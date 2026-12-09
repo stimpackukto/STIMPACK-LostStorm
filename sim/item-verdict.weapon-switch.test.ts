@@ -40,13 +40,13 @@ void test('the owner case: the Honed Warden\'s Arbalest over a Turning Tide broa
   assert.ok(verdict.damage < -VERDICT.clear);
   assert.ok(verdict.speed > VERDICT.sharpSpeed);
   const switched = must(verdict.switched, 'switch');
-  assert.equal(switched.needs, 'a crossbow');
-  assert.equal(switched.path, 'Turning Tide');
+  assert.equal(switched.needs, '석궁');
+  assert.equal(switched.path, '회전하는 조수');
   assert.ok(switched.places > 0);
-  assert.deepEqual(switched.becomes, [{ from: 'Millwheel', to: 'Fanned Quarrel' }]);
+  assert.deepEqual(switched.becomes, [{ from: '물레바퀴', to: '부채꼴 석궁 화살' }]);
   assert.ok(switched.fresh > VERDICT.clear);
   assert.ok(verdictParts(verdict).includes('+12% attack speed'));
-  assert.equal(verdictNote(verdict), `With a crossbow ${switched.places} Turning Tide places stop adding damage and Millwheel becomes Fanned Quarrel · +${Math.round(switched.fresh * 100)}% damage on an unspent tree`);
+  assert.equal(verdictNote(verdict), `석궁 장착 시: 회전하는 조수 노드 ${switched.places}개의 피해량 증가 효과 상실, 물레바퀴 → 부채꼴 석궁 화살 · 미투자 스킬 트리 기준 피해량 +${Math.round(switched.fresh * 100)}%`);
 });
 
 void test('the arbalest\'s toughness loss is the broadsword\'s life regeneration and nothing else', (): void => {
@@ -65,7 +65,7 @@ void test('on an unspent tree the arbalest\'s attack speed and crit raise damage
   assert.equal(verdict.kind, 'trade');
   assert.ok(verdict.damage > VERDICT.clear);
   assert.equal(must(verdict.switched, 'switch').places, 0);
-  assert.match(verdictNote(verdict) ?? '', /^With a crossbow Cleave becomes Quarrel/);
+  assert.match(verdictNote(verdict) ?? '', /^석궁 장착 시: 휩쓸기 → 석궁 화살/);
 });
 
 void test('a weapon of the same kind is no switch', (): void => {

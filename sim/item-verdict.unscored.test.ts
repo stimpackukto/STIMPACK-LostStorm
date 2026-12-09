@@ -50,9 +50,9 @@ void test('the owner case: the Gyre-Stitched Breeches over the Sturdy Mailed Cha
   assert.equal(verdict.kind, 'trade');
   assert.equal(Math.round(verdict.toughness * 100), -13);
   assert.ok(verdict.move > VERDICT.move);
-  assert.deepEqual(verdict.gained, { name: 'Millwheel', count: 2, of: 3 });
+  assert.deepEqual(verdict.gained, { name: '물레바퀴', count: 2, of: 3 });
   assert.equal(verdict.lost, null);
-  assert.deepEqual(verdictParts(verdict), ['+4% movement speed', '−13% toughness', 'Millwheel power, 2/3 worn']);
+  assert.deepEqual(verdictParts(verdict), ['이동 속도 +4%', '생존력 −13%', '물레바퀴 효과, 2/3개 장착']);
   assert.equal(verdictNote(verdict), 'Storm and frost hit hardest in the Inner Hall: −11% toughness there');
 });
 
@@ -64,7 +64,7 @@ void test('the owner case standing in the Inner Hall: the resistances count agai
   assert.ok(verdict.toughness > road.here + VERDICT.clear);
   assert.equal(must(road.peaks[0], 'peak').toughness, verdict.toughness);
   assert.deepEqual(verdict.against, []);
-  assert.equal(verdictNote(verdict), 'Storm and frost hit hardest here');
+  assert.equal(verdictNote(verdict), '현재 지역에서는 폭풍, 냉기 피해가 가장 위협적입니다');
 });
 
 void test('the resistances are worth their share: the same swap with the armour and life kept is better in the Inner Hall', (): void => {
@@ -83,7 +83,7 @@ void test('movement speed alone makes an item better and losing it alone makes o
   const faster: Verdict = compareBuilds(content, before, { ...before, stats: { ...before.stats, moveSpeed: before.stats.moveSpeed * 1.05 } }, physical);
   assert.equal(faster.scored, 'same');
   assert.equal(faster.kind, 'better');
-  assert.deepEqual(verdictParts(faster), ['+5% movement speed']);
+  assert.deepEqual(verdictParts(faster), ['이동 속도 +5%']);
   const slower: Verdict = compareBuilds(content, before, { ...before, stats: { ...before.stats, moveSpeed: before.stats.moveSpeed * 0.95 } }, physical);
   assert.equal(slower.kind, 'worse');
 });
@@ -92,10 +92,10 @@ void test('taking off a legendary for plain armour that scores better is a trade
   const subject: VerdictSubject = owner(breeches);
   const verdict: Verdict = must(itemVerdict(content, subject, nearThe('ledger_hall_3'), chausses), 'verdict');
   assert.equal(verdict.scored, 'better');
-  assert.equal(verdict.lost, 'Millwheel');
+  assert.equal(verdict.lost, '물레바퀴');
   assert.equal(verdict.gained, null);
   assert.equal(verdict.kind, 'trade');
-  assert.equal(verdictParts(verdict).at(-1), 'loses the Millwheel power');
+  assert.equal(verdictParts(verdict).at(-1), '물레바퀴 효과 상실');
 });
 
 void test('a second copy of the piece already worn gains and loses no power', (): void => {

@@ -30,10 +30,10 @@ void test('a block or unblock the server confirmed changes the list, and a refus
 
 void test('every block answer that is not a success says why', (): void => {
   assert.equal(blockText({ kind: 'ok', blocked: true }, 'Ash', true), null);
-  assert.equal(blockText({ kind: 'failed' }, 'Ash', true), 'Ash could not be blocked.');
-  assert.equal(blockText({ kind: 'failed' }, 'Ash', false), 'Ash could not be unblocked.');
-  assert.equal(blockText({ kind: 'refused', reason: 'block_limit' }, 'Ash', true), 'Your block list is full.');
-  assert.equal(blockText({ kind: 'refused', reason: 'own_name' }, 'Ash', true), 'That is one of your own characters.');
-  assert.equal(blockText({ kind: 'refused', reason: 'no_such_character' }, 'Ash', true), 'No one is called Ash.');
-  assert.equal(blockText({ kind: 'unsupported' }, 'Ash', true), 'Blocking is not available here.');
+  assert.equal(blockText({ kind: 'failed' }, 'Ash', true), 'Ash 님을 차단하지 못했습니다.');
+  assert.equal(blockText({ kind: 'failed' }, 'Ash', false), 'Ash 님의 차단을 해제하지 못했습니다.');
+  assert.equal(blockText({ kind: 'refused', reason: 'block_limit' }, 'Ash', true), '차단 목록이 가득 찼습니다.');
+  assert.equal(blockText({ kind: 'refused', reason: 'own_name' }, 'Ash', true), '자신의 캐릭터입니다.');
+  assert.equal(blockText({ kind: 'refused', reason: 'no_such_character' }, 'Ash', true), 'Ash 님을 찾을 수 없습니다.');
+  assert.equal(blockText({ kind: 'unsupported' }, 'Ash', true), '이곳에서는 차단 기능을 사용할 수 없습니다.');
 });

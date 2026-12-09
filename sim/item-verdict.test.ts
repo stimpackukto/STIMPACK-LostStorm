@@ -57,7 +57,7 @@ void test('the owner case: looking ahead through the Act I route the rare token 
     assert.ok(verdict.here < -VERDICT.clear && (verdict.ahead ?? 0) < -VERDICT.clear, `toughness at ${level}`);
     assert.ok((verdict.ahead ?? 0) > verdict.here);
     assert.deepEqual(verdict.absent, []);
-    assert.match(verdictNote(verdict) ?? '', /^Storm and frost hit hardest in the Inner Hall: \+\d+% toughness there$/);
+    assert.match(verdictNote(verdict) ?? '', /^내부 전당에서는 폭풍, 냉기 피해가 가장 위협적입니다: 해당 지역 생존력 \+\d+%$/);
   }
   const threat: Threat = threatNear(content, ['under_hall_2'], hideout, 14);
   assert.deepEqual(verdictParts(verdictOf(blade(14, quickToken), threat, groundedToken)), ['생존력 −4%', '피해량 −5%']);

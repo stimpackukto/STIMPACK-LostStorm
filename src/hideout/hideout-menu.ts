@@ -117,7 +117,7 @@ function signal(): AbortSignal {
 export function reportNote(result: ReportResult): string {
   switch (result) {
     case 'reported':
-      return 'Reported. Thank you.';
+      return '신고가 접수되었습니다. 감사합니다.';
     case 'gone':
       return '해당 플레이어가 떠났습니다.';
     case 'own':

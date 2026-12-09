@@ -71,7 +71,7 @@ void test('tree skill modifiers reach the skill figures and the bonus list', ():
   near(skill(sheet, 'thunderclap').cycle, 3);
   const texts: string[] = sheet.bonuses.filter((bonus): boolean => bonus.source === 'tree').map((bonus): string => bonus.text);
   assert.equal(texts.length, 2);
-  assert.equal(texts[1]?.startsWith('Rolling Thunder'), true);
+  assert.equal(texts[1]?.startsWith('구르는 천둥'), true);
 });
 
 void test('a tree place off the weapon in hand lists only the lines it still gives', (): void => {
@@ -81,8 +81,8 @@ void test('a tree place off the weapon in hand lists only the lines it still giv
   const off: string[] = characterSheet(tagged, held).bonuses.filter((bonus): boolean => bonus.source === 'tree').map((bonus): string => bonus.text);
   const on: string[] = characterSheet(content, held).bonuses.filter((bonus): boolean => bonus.source === 'tree').map((bonus): string => bonus.text);
   assert.notDeepEqual(off, on);
-  assert.ok(off.includes('Heavy Hands'));
-  assert.ok(on.some((text: string): boolean => text.startsWith('Heavy Hands: ')));
+  assert.ok(off.includes('무거운 손'));
+  assert.ok(on.some((text: string): boolean => text.startsWith('무거운 손: ')));
 });
 
 void test('experience reads against the next level and armour reduces by its own curve', (): void => {

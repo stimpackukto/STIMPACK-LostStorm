@@ -10,7 +10,7 @@ void test('every report answer has its own line in the menu', (): void => {
   const results: readonly ReportResult[] = ['reported', 'gone', 'own', 'slow', 'unsupported', 'failed'];
   const notes: ReadonlySet<string> = new Set<string>(results.map(reportNote));
   assert.equal(notes.size, results.length);
-  assert.equal(reportNote('reported'), 'Reported. Thank you.');
+  assert.equal(reportNote('reported'), '신고가 접수되었습니다. 감사합니다.');
 });
 
 const LINE: ChatLine = { id: 41, name: 'Bo Reed', text: 'hello', at: '2026-11-14T10:00:00.000Z', from: null, own: false };

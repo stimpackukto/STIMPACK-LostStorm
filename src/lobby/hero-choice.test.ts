@@ -39,10 +39,10 @@ void test('the chosen hero is kept on the device, and a kept id the game does no
 const OPEN: HeroStanding = { level: 1, xp: 0, equipped: emptyEquipment() };
 
 const OPTIONS: readonly HeroOption[] = [
-  { id: 'man', name: 'Man', finds: 'Rusted Blade' },
-  { id: 'woman', name: 'Woman', finds: 'Worn Crossbow' },
-  { id: 'wight_man', name: 'Wight man', finds: 'Rusted Blade' },
-  { id: 'wight_woman', name: 'Wight woman', finds: 'Worn Crossbow' },
+  { id: 'man', name: '남성', finds: '녹슨 검' },
+  { id: 'woman', name: '여성', finds: '낡은 석궁' },
+  { id: 'wight_man', name: '망령 남성', finds: '녹슨 검' },
+  { id: 'wight_woman', name: '망령 여성', finds: '낡은 석궁' },
 ];
 
 void test('a new character starts with no hero picked, every hero offered with the weapon each finds, and Enter waits for a pick', (): void => {
@@ -72,7 +72,7 @@ void test('picking a hero allows Enter and says the pick can change until then, 
 
 void test('once the character has entered the storm the hero is a fact, not a choice, and nothing previews over it', (): void => {
   const entered: HeroChoice | null = heroChoice(content, { standing: OPEN, chosen: 'woman', entered: true });
-  assert.deepEqual(entered, { kind: 'fixed', id: 'woman', name: 'Woman' });
+  assert.deepEqual(entered, { kind: 'fixed', id: 'woman', name: '여성' });
   assert.equal(canEnter(entered), true);
   assert.equal(heroNote(entered), null);
   assert.equal(shownHero(entered, 'man'), 'woman');
@@ -83,8 +83,8 @@ void test('once the character has entered the storm the hero is a fact, not a ch
 
 void test('a weapon in hand or a level gained locks the hero even before the lobby has seen an entry', (): void => {
   const armed: HeroStanding = { ...OPEN, equipped: { ...emptyEquipment(), weapon: must(generateItem(content, createRng(1), 5, 1, 'rusted_blade', 'common'), 'blade') } };
-  assert.deepEqual(heroChoice(content, { standing: armed, chosen: 'man', entered: false }), { kind: 'fixed', id: 'man', name: 'Man' });
-  assert.deepEqual(heroChoice(content, { standing: { ...OPEN, level: 2 }, chosen: 'woman', entered: false }), { kind: 'fixed', id: 'woman', name: 'Woman' });
+  assert.deepEqual(heroChoice(content, { standing: armed, chosen: 'man', entered: false }), { kind: 'fixed', id: 'man', name: '남성' });
+  assert.deepEqual(heroChoice(content, { standing: { ...OPEN, level: 2 }, chosen: 'woman', entered: false }), { kind: 'fixed', id: 'woman', name: '여성' });
 });
 
 void test('with a single hero there is nothing to choose, Enter is open, and that hero is taken from the start', (): void => {
@@ -102,8 +102,8 @@ void test('names suit the hero once one is picked, and are drawn for either unti
 
 void test('the same hero choice is the same, and a different pick, option or kind is not', (): void => {
   const options: readonly HeroOption[] = [
-    { id: 'man', name: 'Man', finds: 'Rusted Blade' },
-    { id: 'woman', name: 'Woman', finds: null },
+    { id: 'man', name: '남성', finds: '녹슨 검' },
+    { id: 'woman', name: '여성', finds: null },
   ];
   const open: HeroChoice = { kind: 'choose', options, chosen: null };
   assert.equal(sameHeroChoice(null, null), true);
@@ -112,8 +112,8 @@ void test('the same hero choice is the same, and a different pick, option or kin
   assert.equal(sameHeroChoice(open, null), false);
   assert.equal(sameHeroChoice(open, { ...open, chosen: 'man' }), false);
   assert.equal(sameHeroChoice(open, { ...open, options: options.slice(0, 1) }), false);
-  assert.equal(sameHeroChoice(open, { ...open, options: [{ id: 'man', name: 'Man', finds: 'Other' }, ...options.slice(1)] }), false);
-  assert.equal(sameHeroChoice(open, { kind: 'fixed', id: 'man', name: 'Man' }), false);
-  assert.equal(sameHeroChoice({ kind: 'fixed', id: 'man', name: 'Man' }, { kind: 'fixed', id: 'man', name: 'Man' }), true);
-  assert.equal(sameHeroChoice({ kind: 'fixed', id: 'man', name: 'Man' }, { kind: 'fixed', id: 'woman', name: 'Woman' }), false);
+  assert.equal(sameHeroChoice(open, { ...open, options: [{ id: 'man', name: '남성', finds: 'Other' }, ...options.slice(1)] }), false);
+  assert.equal(sameHeroChoice(open, { kind: 'fixed', id: 'man', name: '남성' }), false);
+  assert.equal(sameHeroChoice({ kind: 'fixed', id: 'man', name: '남성' }, { kind: 'fixed', id: 'man', name: '남성' }), true);
+  assert.equal(sameHeroChoice({ kind: 'fixed', id: 'man', name: '남성' }, { kind: 'fixed', id: 'woman', name: '여성' }), false);
 });

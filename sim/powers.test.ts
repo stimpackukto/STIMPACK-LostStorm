@@ -154,10 +154,10 @@ void test('a Legendary reads its power and its family, counting the pieces worn 
   const world: World = hero();
   const crown: ItemInstance = item('crown_of_the_struck_hour', 40);
   const alone = must(familyReading(content, crown, world.player.equipped), 'reading');
-  assert.equal(alone.name, 'Forkweather');
-  assert.equal(alone.text, 'Storm Bolt splits into a Forkline on its first hit.');
+  assert.equal(alone.name, '갈래폭풍');
+  assert.equal(alone.text, '폭풍 화살이 처음 적중할 때 연쇄 번개로 갈라집니다.');
   assert.equal(alone.count, 1);
-  assert.deepEqual(alone.pieces.map((piece): string => `${piece.name}${piece.worn ? '*' : ''}`), ['Wirethread Gloves', 'Lantern of Second Sounds', 'Crown of the Struck Hour*']);
+  assert.deepEqual(alone.pieces.map((piece): string => `${piece.name}${piece.worn ? '*' : ''}`), ['철사실 장갑', '메아리의 등불', '멈춘 시간의 왕관*']);
   wear(world, 'wirethread_gloves');
   wear(world, 'the_millwheel');
   assert.equal(familyReading(content, crown, world.player.equipped)?.count, 2);

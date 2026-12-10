@@ -26,7 +26,7 @@ void test('every weapon kind belongs to one group: axes are blades, maces and gr
   assert.equal(groupOfKind(content, 'blunt')?.id, 'heavy');
   assert.equal(groupOfKind(content, 'greatsword')?.id, 'heavy');
   assert.equal(groupOfKind(content, 'staff')?.id, 'staff');
-  assert.equal(weaponGroup(content, 'crossbow')?.name, 'Crossbow');
+  assert.equal(weaponGroup(content, 'crossbow')?.name, '석궁');
   assert.equal(weaponGroup(content, 'wand'), null);
 });
 

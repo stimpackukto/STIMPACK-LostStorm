@@ -13,7 +13,7 @@ export interface SheetRow {
 
 const whole = (values: readonly number[]): string => String(Math.round(values[0] ?? 0));
 const tenths = (values: readonly number[]): string => (values[0] ?? 0).toFixed(1);
-const perSecond = (values: readonly number[]): string => `${tenths(values)}/s`;
+const perSecond = (values: readonly number[]): string => `초당 ${tenths(values)}`;
 const percent = (values: readonly number[]): string => `${Math.round((values[0] ?? 0) * 100)}%`;
 const bonus = (values: readonly number[]): string => `+${percent(values)}`;
 const percentTenth = (values: readonly number[]): string => `${((values[0] ?? 0) * 100).toFixed(1)}%`;

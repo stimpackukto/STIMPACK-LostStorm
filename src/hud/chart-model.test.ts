@@ -11,7 +11,7 @@ void test('a search finds places by name, effect, path or the skill a place chan
   assert.equal(chartMatches(content, ''), null);
   assert.equal(chartMatches(content, 'a'), null);
   assert.equal(chartMatches(content, '갈래 화살')?.has('forked_bolt'), true);
-  assert.equal(chartMatches(content, '폭풍 화살')?.has('storm_lance'), true);
+  assert.equal(chartMatches(content, '폭풍 창')?.has('storm_lance'), true);
   assert.equal(chartMatches(content, '회전하는 조수')?.has('heavy_hands'), true);
   const life: ReadonlySet<string> | null = chartMatches(content, '최대 생명력');
   assert.ok(life !== null && life.has('tempered_body') && !life.has('forked_bolt'));

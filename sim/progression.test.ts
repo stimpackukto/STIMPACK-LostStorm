@@ -60,7 +60,7 @@ void test('levelling stops at the maximum level', (): void => {
 });
 
 void test('findNode finds shipped nodes and nothing else', (): void => {
-  assert.equal(findNode(content, 'heavy_hands')?.name, 'Heavy Hands');
+  assert.equal(findNode(content, 'heavy_hands')?.name, '무거운 손');
   assert.equal(findNode(content, 'nope'), null);
 });
 

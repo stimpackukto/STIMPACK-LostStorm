@@ -38,7 +38,7 @@ export const CREATOR_HAIR: Readonly<Record<CreatorFrame, readonly CreatorStyle[]
 };
 
 export const CREATOR_BEARD: readonly CreatorStyle[] = [
-  { id: 'beard_stubble', label: '짧은 그루터기 수염' },
+  { id: 'beard_stubble', label: '거뭇한 수염' },
   { id: 'beard_short', label: '짧은 수염' },
   { id: 'beard_full', label: '풍성한 수염' },
 ];
